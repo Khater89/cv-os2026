@@ -1,0 +1,3920 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أرشيف السيرة الذاتية · CV Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<style>
+/* ============================= DESIGN TOKENS ============================= */
+:root{
+  --ink-950:#0B0C10;
+  --ink-900:#111318;
+  --ink-800:rgba(255,255,255,0.045);
+  --ink-750:rgba(255,255,255,0.055);
+  --ink-700:rgba(255,255,255,0.09);
+  --ink-600:rgba(255,255,255,0.13);
+  --paper-100:#E7E8ED;
+  --paper-300:#AEB1BC;
+  --paper-500:#787C88;
+  --accent-300:#9DB4E8;
+  --accent-500:#5E82D6;
+  --accent-700:#3F5CA8;
+  --accent-rgb:94,130,214;
+  --accent2-300:#96D2C4;
+  --accent2-500:#4FA895;
+  --accent2-700:#357569;
+  --accent2-rgb:79,168,149;
+  --good-500:#4CAD79;
+  --good-300:#96CBAE;
+  --bad-500:#D46577;
+  --bad-300:#E5A3B0;
+  --glass-border:rgba(255,255,255,0.10);
+  --glow-accent:0 4px 16px -6px rgba(var(--accent-rgb),0.3);
+  --glow-accent2:0 4px 14px -6px rgba(var(--accent2-rgb),0.25);
+  --radius-sm:8px;
+  --radius-md:14px;
+  --radius-lg:20px;
+  --font-ar:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --font-en:'IBM Plex Sans',system-ui,sans-serif;
+  --font-display:'Space Grotesk','IBM Plex Sans',system-ui,sans-serif;
+  --font-serif:Georgia,'Times New Roman',serif;
+  --font-mono:'IBM Plex Mono',monospace;
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--ink-950);
+  color:var(--paper-100);
+  font-family:var(--font-ar);
+  font-size:15px;
+  line-height:1.6;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:0;
+  background:
+    radial-gradient(ellipse 800px 620px at 12% 6%, rgba(var(--accent-rgb),0.07), transparent 62%),
+    radial-gradient(ellipse 720px 720px at 92% 26%, rgba(var(--accent2-rgb),0.06), transparent 60%);
+  animation: ambientDrift 40s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes ambientDrift{
+  0%{ transform:translate(0,0) scale(1); }
+  100%{ transform:translate(-2%,1.5%) scale(1.04); }
+}
+
+html[dir="ltr"] body{font-family:var(--font-en);}
+[dir="ltr"]{font-family:var(--font-en);}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;}
+::selection{background:var(--accent-500);color:#fff;}
+
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:var(--ink-900);}
+::-webkit-scrollbar-thumb{background:var(--ink-600);border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:var(--accent2-700);}
+
+a{color:var(--accent2-300);}
+
+/* ============================= APP SHELL ============================= */
+.app-shell{
+  display:flex;
+  min-height:100vh;
+  max-width:1400px;
+  margin:0 auto;
+  position:relative;
+  z-index:1;
+}
+
+/* -------- rail (folder-tab navigation) -------- */
+.rail{
+  width:230px;
+  flex-shrink:0;
+  padding:28px 14px;
+  background:var(--ink-900);
+  border-inline-start:1px solid var(--ink-700);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.rail-brand{
+  padding:6px 12px 18px 12px;
+}
+.rail-brand .stamp-mark{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  color:var(--accent-300);
+  text-transform:uppercase;
+  border:1px solid rgba(var(--accent-rgb),0.35);
+  background:rgba(var(--accent-rgb),0.08);
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:4px;
+  margin-bottom:10px;
+}
+.rail-brand h1{
+  font-size:21px;
+  color:var(--paper-100);
+  line-height:1.3;
+}
+.rail-brand p{
+  margin:6px 0 0;
+  font-size:12.5px;
+  color:var(--paper-500);
+  line-height:1.5;
+}
+.lang-switch{
+  display:flex;
+  gap:4px;
+  background:var(--ink-800);
+  border:1px solid var(--ink-700);
+  border-radius:20px;
+  padding:3px;
+  width:fit-content;
+  margin:0 12px 18px;
+  flex-shrink:0;
+}
+.lang-btn{
+  background:none;
+  border:none;
+  color:var(--paper-500);
+  font-family:var(--font-mono);
+  font-size:11px;
+  padding:5px 12px;
+  border-radius:16px;
+  cursor:pointer;
+  transition:background .15s ease, color .15s ease;
+  white-space:nowrap;
+}
+.lang-btn.active{background:var(--accent-500);color:#fff;font-weight:600;}
+.lang-btn:hover:not(.active){color:var(--paper-100);}
+.rail-tab{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 14px;
+  border-radius:var(--radius-md) 0 0 var(--radius-md);
+  cursor:pointer;
+  color:var(--paper-300);
+  font-size:14.5px;
+  font-weight:500;
+  border:1px solid transparent;
+  border-inline-end:none;
+  background:transparent;
+  position:relative;
+  transition:background .15s ease, color .15s ease;
+}
+.rail-tab .tab-num{
+  font-family:var(--font-mono);
+  font-size:11px;
+  color:var(--paper-500);
+  min-width:16px;
+}
+.rail-tab:hover{background:var(--ink-800);color:var(--paper-100);}
+.rail-tab.active{
+  background:var(--ink-800);
+  color:var(--paper-100);
+  border-color:var(--ink-700);
+  margin-inline-end:-1px;
+}
+.rail-tab.active .tab-num{color:var(--accent-500);}
+.rail-tab.active::after{
+  content:'';
+  position:absolute;
+  inset-inline-end:-1px;
+  top:0;bottom:0;width:3px;
+  background:var(--accent-500);
+  border-radius:0 3px 3px 0;
+}
+.rail-foot{
+  margin-top:auto;
+  padding:12px;
+  font-size:11.5px;
+  color:var(--paper-500);
+  font-family:var(--font-mono);
+  line-height:1.6;
+  border-top:1px solid var(--ink-700);
+}
+
+/* -------- main panel -------- */
+.main{
+  flex:1;
+  min-width:0;
+  padding:32px 40px 60px;
+  background:var(--ink-900);
+  border-inline-start:1px solid var(--ink-700);
+}
+.panel{display:none;}
+.panel.active{display:block;animation:fadeIn .25s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+.panel-head{margin-bottom:26px;}
+.panel-head h2{font-size:24px;color:var(--paper-100);}
+.panel-head p{margin:8px 0 0;color:var(--paper-500);font-size:14px;max-width:640px;}
+
+/* ============================= CARDS & SECTIONS ============================= */
+.card{
+  background:var(--ink-800);
+  border:1px solid var(--ink-700);
+  border-radius:var(--radius-lg);
+  padding:22px;
+  margin-bottom:16px;
+  transition:border-color .2s ease, transform .2s ease;
+}
+.card:hover{border-color:var(--glass-border); transform:translateY(-2px);}
+.card-title{
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--accent2-300);
+  margin-bottom:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.section-block{margin-bottom:34px;}
+.section-block-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  margin-bottom:14px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--ink-700);
+}
+.section-block-head h3{font-size:16px;color:var(--paper-100);}
+.section-block-head .count{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  color:var(--paper-500);
+}
+.empty-note{
+  color:var(--paper-500);
+  font-size:13.5px;
+  padding:18px 4px;
+  border:1px dashed var(--ink-600);
+  border-radius:var(--radius-md);
+  text-align:center;
+}
+
+/* item card (record) */
+.item-card{
+  background:var(--ink-750);
+  border:1px solid var(--ink-700);
+  border-radius:var(--radius-md);
+  padding:16px 18px;
+  margin-bottom:10px;
+  position:relative;
+  transition:border-color .2s ease, transform .2s ease;
+}
+.item-card:hover{border-color:var(--glass-border); transform:translateY(-1px);}
+.item-card .stamp{
+  position:absolute;
+  top:14px;
+  inset-inline-end:16px;
+  font-family:var(--font-mono);
+  font-size:10px;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--accent-300);
+  border:1px solid rgba(var(--accent-rgb),0.3);
+  border-radius:20px;
+  padding:3px 10px;
+  background:rgba(var(--accent-rgb),0.1);
+}
+.item-card-top{padding-inline-end:120px;}
+.item-title{font-size:15px;font-weight:600;color:var(--paper-100);}
+.item-sub{font-size:12.5px;color:var(--paper-500);margin-top:3px;font-family:var(--font-mono);}
+.item-body{margin-top:10px;font-size:13.5px;color:var(--paper-300);}
+.item-body ul{margin:6px 0 0;padding-inline-start:18px;}
+.item-body li{margin-bottom:3px;}
+.item-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.chip{
+  font-size:11.5px;
+  font-family:var(--font-mono);
+  background:var(--ink-800);
+  border:1px solid var(--ink-600);
+  color:var(--accent2-300);
+  padding:3px 9px;
+  border-radius:20px;
+}
+.item-actions{
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--ink-700);
+}
+
+/* ============================= FORM ELEMENTS ============================= */
+label{display:block;font-size:12.5px;color:var(--paper-500);margin-bottom:6px;font-weight:500;}
+input[type=text],input[type=password],input[type=email],textarea,select{
+  width:100%;
+  background:var(--ink-900);
+  border:1px solid var(--ink-600);
+  color:var(--paper-100);
+  border-radius:var(--radius-sm);
+  padding:10px 12px;
+  font-family:inherit;
+  font-size:13.5px;
+  transition:border-color .15s ease;
+}
+textarea{resize:vertical;min-height:90px;line-height:1.5;}
+input:focus,textarea:focus,select:focus{
+  outline:none;
+  border-color:var(--accent-500);
+  box-shadow:0 0 0 3px rgba(var(--accent-rgb),0.15);
+}
+.field{margin-bottom:14px;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.field-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.checkbox-field{display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+.checkbox-field input{width:auto;}
+.checkbox-field label{margin:0;color:var(--paper-300);}
+.hint{font-size:11.5px;color:var(--paper-500);margin-top:5px;}
+
+.edit-form{
+  background:var(--ink-750);
+  border:1px solid rgba(var(--accent-rgb),0.3);
+  border-radius:var(--radius-md);
+  padding:18px;
+  margin-bottom:10px;
+}
+.edit-form-title{
+  font-family:var(--font-mono);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--accent-500);
+  margin-bottom:14px;
+}
+
+/* ============================= BUTTONS ============================= */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:10px 18px;
+  border-radius:var(--radius-sm);
+  font-family:inherit;
+  font-size:13.5px;
+  font-weight:600;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:filter .15s ease, transform .1s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.98);}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.btn-primary{
+  background:var(--accent-500);
+  color:#fff;
+  box-shadow:var(--glow-accent);
+  transition:filter .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.btn-primary:hover:not(:disabled){filter:brightness(1.1); transform:translateY(-1px);}
+.btn-ghost{background:transparent;color:var(--paper-300);border-color:var(--ink-600);}
+.btn-ghost:hover:not(:disabled){border-color:var(--accent2-500);color:var(--paper-100);}
+.btn-danger{background:transparent;color:var(--bad-300);border-color:var(--bad-500);}
+.btn-danger:hover:not(:disabled){background:rgba(212,101,119,0.12);}
+.btn-sm{padding:6px 12px;font-size:12.5px;}
+.btn-block{width:100%;justify-content:center;}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;}
+
+/* ============================= STATUS / BANNERS ============================= */
+.status{
+  border-radius:var(--radius-md);
+  padding:12px 16px;
+  font-size:13px;
+  margin:14px 0;
+  display:none;
+  align-items:flex-start;
+  gap:10px;
+}
+.status.show{display:flex;}
+.status-error{background:rgba(212,101,119,0.1);border:1px solid var(--bad-500);color:var(--bad-300);}
+.status-success{background:rgba(76,173,121,0.1);border:1px solid var(--good-500);color:var(--good-300);}
+.status-info{background:rgba(var(--accent2-rgb),0.1);border:1px solid var(--accent2-500);color:var(--accent2-300);}
+.spinner{
+  width:15px;height:15px;border-radius:50%;
+  border:2px solid rgba(157,180,232,.25);
+  border-top-color:var(--accent-500);
+  animation:spin .7s linear infinite;
+  flex-shrink:0;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ============================= STYLE SWATCH PICKER ============================= */
+.style-picker{display:flex;gap:14px;margin-bottom:22px;}
+.style-swatch{
+  flex:1;
+  border:1.5px solid var(--ink-600);
+  border-radius:var(--radius-md);
+  padding:16px;
+  cursor:pointer;
+  transition:border-color .15s ease;
+}
+.style-swatch.selected{border-color:var(--accent-500);background:rgba(var(--accent-rgb),0.07);}
+.style-swatch-preview{
+  height:60px;border-radius:6px;margin-bottom:10px;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.style-swatch-preview.simple{background:#fff;}
+.style-swatch-preview.simple .bar{height:10px;background:#333;width:55%;margin:8px 0 4px 8px;}
+.style-swatch-preview.simple .line{height:3px;background:#ccc;width:75%;margin:3px 0 0 8px;}
+.style-swatch-preview.professional{background:#fff;}
+.style-swatch-preview.professional .band{height:22px;background:var(--accent2-700);}
+.style-swatch-preview.professional .bar{height:8px;background:#333;width:50%;margin:8px 0 4px 8px;}
+.style-swatch-preview.professional .line{height:3px;background:#ccc;width:65%;margin:3px 0 0 8px;}
+.style-swatch h4{font-size:13.5px;color:var(--paper-100);margin:0 0 3px;}
+.style-swatch p{font-size:12px;color:var(--paper-500);margin:0;}
+
+/* ============================= RESULTS ============================= */
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
+.result-col-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.result-col-head h4{font-size:13.5px;color:var(--paper-100);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.05em;}
+.preview-frame{
+  background:#fff;
+  color:#1a1a1a;
+  border-radius:var(--radius-md);
+  padding:0;
+  max-height:640px;
+  overflow-y:auto;
+  border:1px solid var(--ink-700);
+  transition:border-color .2s ease;
+}
+.preview-frame.editing{
+  background:var(--ink-900);
+  color:var(--paper-100);
+  padding:18px;
+  border-color:rgba(var(--accent-rgb),0.3);
+}
+.domain-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--accent-300);
+  border:1px solid rgba(var(--accent-rgb),0.3);
+  border-radius:20px;
+  padding:5px 13px;
+  margin-bottom:18px;
+  background:rgba(var(--accent-rgb),0.08);
+}
+
+/* ============================= MATCH ANALYSIS ============================= */
+.match-percentage-row{display:flex;align-items:center;gap:16px;margin-bottom:18px;}
+.match-percentage-value{font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--paper-100);min-width:76px;}
+.match-percentage-bar{flex:1;height:8px;background:var(--ink-700);border-radius:20px;overflow:hidden;}
+.match-percentage-fill{height:100%;background:var(--accent-500);border-radius:20px;transition:width .6s ease;}
+.match-sub-block{margin-bottom:14px;}
+.match-sub-block:last-child{margin-bottom:0;}
+.match-sub-label{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent2-300);margin-bottom:6px;}
+.match-sub-block p{font-size:13.5px;color:var(--paper-300);line-height:1.65;margin:0;}
+
+/* ============================= FILE UPLOAD ============================= */
+.upload-zone{
+  border:2px dashed var(--ink-600);
+  border-radius:var(--radius-lg);
+  padding:32px 20px;
+  text-align:center;
+  cursor:pointer;
+  transition:border-color .2s ease, background .2s ease;
+}
+.upload-zone:hover, .upload-zone.dragover{
+  border-color:var(--accent-500);
+  background:rgba(var(--accent-rgb),0.05);
+}
+.upload-icon{font-size:34px;margin-bottom:10px;}
+.upload-text{font-size:14px;color:var(--paper-100);font-weight:600;margin-bottom:5px;}
+.upload-hint{font-size:12px;color:var(--paper-500);}
+.or-divider{
+  display:flex;align-items:center;text-align:center;
+  color:var(--paper-500);font-size:12px;font-family:var(--font-mono);
+  margin:20px 0;
+}
+.or-divider::before, .or-divider::after{
+  content:'';flex:1;border-bottom:1px solid var(--ink-700);
+}
+.or-divider span{padding:0 14px;}
+
+/* ============================= OUTREACH MESSAGE ============================= */
+.outreach-ch-btn.selected{background:var(--accent-500);color:#fff;border-color:var(--accent-500);}
+
+/* ============================= INTERVIEW PREP ============================= */
+.interview-section-label{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent2-300);margin-bottom:10px;}
+.interview-question-card{background:var(--ink-750);border:1px solid var(--ink-700);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:10px;}
+.interview-question-cat{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-300);margin-bottom:6px;}
+.interview-question-text{font-size:14px;font-weight:600;color:var(--paper-100);margin-bottom:6px;}
+.interview-question-guidance{font-size:12.5px;color:var(--paper-300);line-height:1.55;}
+.interview-weakpoint-card{background:var(--ink-750);border:1px solid var(--ink-700);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:10px;}
+.interview-weakpoint-concern{font-size:13.5px;font-weight:600;color:var(--paper-100);margin-bottom:6px;}
+.interview-weakpoint-answer{font-size:12.5px;color:var(--paper-300);line-height:1.6;}
+.interview-list{margin:0;padding-inline-start:20px;}
+.interview-list li{font-size:13.5px;color:var(--paper-300);margin-bottom:8px;line-height:1.55;}
+
+/* ============================= CHAT (guided refinement) ============================= */
+.chat-log{
+  max-height:360px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:4px 2px 14px;
+  margin-bottom:14px;
+}
+.chat-bubble{
+  max-width:80%;
+  padding:11px 15px;
+  border-radius:var(--radius-md);
+  font-size:13.5px;
+  line-height:1.65;
+}
+.chat-bubble.user{align-self:flex-end;background:var(--accent-500);color:#fff;}
+.chat-bubble.assistant{align-self:flex-start;background:var(--ink-750);border:1px solid var(--ink-700);}
+.chat-bubble.loading{font-family:var(--font-mono);font-size:12px;color:var(--paper-500);display:flex;align-items:center;gap:8px;}
+.chat-empty{color:var(--paper-500);font-size:13px;text-align:center;padding:22px 10px;}
+.chat-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.chat-suggestion-chip{
+  font-size:12px;
+  font-family:inherit;
+  background:var(--ink-800);
+  border:1px solid var(--ink-600);
+  color:var(--accent2-300);
+  padding:6px 13px;
+  border-radius:20px;
+  cursor:pointer;
+  transition:border-color .15s ease, color .15s ease;
+}
+.chat-suggestion-chip:hover{border-color:var(--accent-500);color:var(--paper-100);}
+.chat-input-row{display:flex;gap:10px;}
+.chat-input-row input{flex:1;}
+
+/* ============================= PDF TEMPLATES (rendered off-screen + inside preview) ============================= */
+.pdf-doc{font-family:var(--font-en);width:100%;color:#1a1a1a;}
+.pdf-doc *{box-sizing:border-box;}
+.pdf-doc h1,.pdf-doc h2,.pdf-doc h3{font-family:var(--font-en);margin:0;}
+
+/* simple CV/letter */
+.pdf-simple{padding:46px 50px;}
+.pdf-simple .name{font-family:var(--font-serif);font-size:27px;font-weight:700;color:#161A21;}
+.pdf-simple .headline{font-size:13px;color:#48586C;margin-top:3px;letter-spacing:.02em;}
+.pdf-simple .contact{font-size:11px;color:#555;margin-top:8px;}
+.pdf-simple .contact span{margin-inline-end:14px;}
+.pdf-simple hr{border:none;border-top:1.5px solid #1a1a1a;margin:16px 0 18px;}
+.pdf-simple .sec-title{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:#161A21;border-bottom:1px solid #ccc;padding-bottom:4px;margin:20px 0 10px;}
+.pdf-simple .sec-title:first-of-type{margin-top:0;}
+.pdf-simple .entry{margin-bottom:13px;break-inside:avoid;}
+.pdf-simple .entry-top{display:flex;justify-content:space-between;font-size:13px;}
+.pdf-simple .entry-title{font-weight:700;}
+.pdf-simple .entry-org{font-weight:400;color:#333;}
+.pdf-simple .entry-date{font-size:11px;color:#666;white-space:nowrap;}
+.pdf-simple .entry ul{margin:5px 0 0;padding-inline-start:16px;font-size:12px;color:#222;}
+.pdf-simple .entry li{margin-bottom:3px;}
+.pdf-simple .summary-text{font-size:12.5px;color:#222;line-height:1.6;}
+.pdf-simple .skills-line{font-size:12px;color:#222;line-height:1.7;}
+.pdf-simple .skills-line b{color:#161A21;}
+
+/* professional CV/letter */
+.pdf-pro-band{background:#252B35;color:#EDE7DA;padding:34px 50px 26px;}
+.pdf-pro-band .name{font-family:var(--font-serif);font-size:29px;font-weight:700;color:#fff;}
+.pdf-pro-band .headline{font-size:13.5px;color:#E3C182;margin-top:4px;}
+.pdf-pro-band .contact{font-size:10.5px;color:#C9C3B4;margin-top:12px;}
+.pdf-pro-band .contact span{margin-inline-end:14px;}
+.pdf-pro-body{padding:28px 50px 46px;}
+.pdf-pro-body .sec-title{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:#48586C;border-bottom:1.5px solid #6E88A6;padding-bottom:4px;margin:22px 0 10px;}
+.pdf-pro-body .sec-title:first-of-type{margin-top:0;}
+.pdf-pro-body .entry{margin-bottom:13px;break-inside:avoid;}
+.pdf-pro-body .entry-top{display:flex;justify-content:space-between;font-size:13px;}
+.pdf-pro-body .entry-title{font-weight:700;color:#161A21;}
+.pdf-pro-body .entry-org{font-weight:400;color:#333;}
+.pdf-pro-body .entry-date{font-size:11px;color:#666;white-space:nowrap;}
+.pdf-pro-body .entry ul{margin:5px 0 0;padding-inline-start:16px;font-size:12px;color:#222;}
+.pdf-pro-body .entry li{margin-bottom:3px;}
+.pdf-pro-body .summary-text{font-size:12.5px;color:#222;line-height:1.6;}
+.pdf-pro-body .skill-chip{display:inline-block;font-size:11px;border:1px solid #C99A4B;color:#8F6B2E;border-radius:20px;padding:3px 11px;margin:0 5px 6px 0;}
+
+/* cover letter specific */
+.pdf-letter-body{padding:50px;}
+.pdf-letter-body .date{font-size:12px;color:#555;margin-bottom:22px;}
+.pdf-letter-body .salutation{font-size:13px;margin-bottom:14px;font-weight:600;}
+.pdf-letter-body p{font-size:12.5px;line-height:1.75;color:#222;margin:0 0 13px;}
+.pdf-letter-body .closing{margin-top:20px;}
+.pdf-letter-body .closing .name{font-family:var(--font-serif);font-size:15px;font-weight:700;margin-top:26px;color:#161A21;}
+
+/* pdf-stage no longer used — PDF export now opens a clean print window */
+
+/* ============================= LANDING PAGE ============================= */
+.landing{
+  position:fixed;inset:0;z-index:100;
+  background:var(--ink-950);
+  display:flex;align-items:center;justify-content:center;
+  overflow-y:auto;
+  padding:40px 20px;
+}
+.landing.hidden{display:none;}
+.landing-inner{max-width:680px;text-align:center;}
+.landing-badge{
+  display:inline-block;
+  font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent-300);
+  border:1px solid rgba(var(--accent-rgb),0.35);background:rgba(var(--accent-rgb),0.08);
+  padding:5px 16px;border-radius:20px;margin-bottom:28px;
+}
+.landing-title{font-family:var(--font-display);font-size:42px;font-weight:700;color:var(--paper-100);line-height:1.2;margin:0 0 16px;}
+.landing-sub{font-size:16px;color:var(--paper-500);line-height:1.65;margin:0 0 40px;max-width:520px;margin-left:auto;margin-right:auto;}
+.landing-features{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:40px;}
+.landing-feature{background:var(--ink-800);border:1px solid var(--ink-700);border-radius:var(--radius-lg);padding:22px 18px;text-align:center;transition:border-color .2s ease, transform .2s ease;}
+.landing-feature:hover{border-color:var(--glass-border);transform:translateY(-2px);}
+.landing-feature-icon{font-size:28px;margin-bottom:12px;}
+.landing-feature h3{font-family:var(--font-display);font-size:15px;color:var(--paper-100);margin:0 0 8px;}
+.landing-feature p{font-size:13px;color:var(--paper-500);margin:0;line-height:1.5;}
+.btn-lg{padding:14px 36px;font-size:16px;border-radius:var(--radius-md);}
+.landing-contact{margin-top:36px;font-size:13px;color:var(--paper-500);}
+.landing-contact a{color:var(--accent2-300);}
+@media(max-width:700px){
+  .landing-title{font-size:28px;}
+  .landing-features{grid-template-columns:1fr;gap:14px;}
+}
+
+/* ============================= SAVED JOBS ============================= */
+.modal-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,0.6);
+  display:none;align-items:center;justify-content:center;
+  padding:20px;
+}
+.modal-overlay.show{display:flex;}
+.modal-box{
+  background:var(--ink-900);
+  border:1px solid var(--ink-700);
+  border-radius:var(--radius-lg);
+  padding:28px;
+  width:100%;max-width:420px;
+}
+.modal-box h3{font-family:var(--font-display);font-size:18px;color:var(--paper-100);margin:0 0 16px;}
+.saved-job-card{
+  background:var(--ink-800);border:1px solid var(--ink-700);border-radius:var(--radius-lg);
+  padding:18px 20px;margin-bottom:12px;
+  display:flex;align-items:flex-start;gap:16px;
+  transition:border-color .2s ease, transform .2s ease;
+}
+.saved-job-card:hover{border-color:var(--glass-border);transform:translateY(-1px);}
+.saved-job-info{flex:1;min-width:0;}
+.saved-job-domain{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-300);margin-bottom:4px;}
+.saved-job-title{font-size:14.5px;font-weight:600;color:var(--paper-100);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.saved-job-match{font-family:var(--font-mono);font-size:12px;margin-bottom:4px;}
+.saved-job-date{font-size:11.5px;color:var(--paper-500);font-family:var(--font-mono);}
+.saved-job-actions{display:flex;gap:8px;flex-shrink:0;align-items:center;}
+.star-btn{
+  background:none;border:none;cursor:pointer;font-size:20px;
+  color:var(--paper-500);transition:color .15s ease, transform .15s ease;
+  padding:4px;
+}
+.star-btn:hover{transform:scale(1.15);}
+.star-btn.starred{color:#f5c842;}
+
+/* ============================= JSON IO / SETTINGS ============================= */
+.kv-note{
+  font-size:12.5px;color:var(--paper-500);
+  background:var(--ink-800);border:1px solid var(--ink-700);
+  border-radius:var(--radius-sm);padding:11px 14px;line-height:1.6;
+}
+.pw-wrap{position:relative;}
+.pw-wrap input{padding-inline-end:70px;}
+.pw-toggle{
+  position:absolute;top:50%;transform:translateY(-50%);
+  inset-inline-end:10px;
+  background:none;border:none;color:var(--accent2-300);
+  font-family:var(--font-mono);font-size:11px;cursor:pointer;
+  padding:4px 6px;
+}
+
+/* ============================= THEME COLOR PICKER ============================= */
+.theme-swatches{display:flex;gap:12px;flex-wrap:wrap;}
+.theme-swatch{
+  width:36px;height:36px;
+  border-radius:50%;
+  border:2px solid transparent;
+  cursor:pointer;
+  padding:0;
+  transition:transform .15s ease, border-color .15s ease;
+  position:relative;
+}
+.theme-swatch:hover{transform:scale(1.1);}
+.theme-swatch.selected{border-color:var(--paper-100);}
+.theme-swatch.selected::after{
+  content:'✓';
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:14px;font-weight:700;
+  text-shadow:0 1px 3px rgba(0,0,0,0.55);
+}
+.custom-color-row{display:flex;align-items:center;gap:12px;margin-top:16px;}
+input[type=color]{
+  width:44px;height:36px;
+  border:1px solid var(--ink-600);
+  border-radius:var(--radius-sm);
+  background:var(--ink-900);
+  cursor:pointer;
+  padding:2px;
+}
+input[type=color]::-webkit-color-swatch-wrapper{padding:2px;}
+input[type=color]::-webkit-color-swatch{border-radius:5px;border:none;}
+
+@media(max-width:900px){
+  .app-shell{flex-direction:column;}
+  .rail{width:100%;flex-direction:row;flex-wrap:wrap;overflow-x:auto;border-inline-start:none;border-bottom:1px solid var(--ink-700);}
+  .rail-brand{display:none;}
+  .rail-foot{display:none;}
+  .lang-switch{margin:6px 4px;}
+  .main{border-inline-start:none;padding:24px 18px 50px;}
+  .field-row,.field-row-3,.result-grid,.style-picker{grid-template-columns:1fr;display:grid;}
+  .style-picker{display:flex;flex-direction:column;}
+}
+
+/* ============================= MODULAR DOCUMENT STUDIO ============================= */
+:root{
+  --ink-950:#F4F7FC;
+  --ink-900:#FFFFFF;
+  --ink-800:#FFFFFF;
+  --ink-750:#F8FAFD;
+  --ink-700:#DDE4EF;
+  --ink-600:#C9D3E2;
+  --paper-100:#0B1729;
+  --paper-300:#41516A;
+  --paper-500:#718096;
+  --accent-300:#6F91FF;
+  --accent-500:#245BFF;
+  --accent-700:#1542D0;
+  --accent-rgb:36,91,255;
+  --accent2-300:#9D72FF;
+  --accent2-500:#7445F5;
+  --accent2-700:#562CC7;
+  --accent2-rgb:116,69,245;
+  --good-500:#7CCB00;
+  --good-300:#4F8F00;
+  --bad-500:#D94D6A;
+  --bad-300:#A42542;
+  --glass-border:#CBD6E6;
+  --glow-accent:0 12px 30px -16px rgba(36,91,255,.55);
+  --glow-accent2:0 12px 28px -18px rgba(116,69,245,.5);
+  --radius-sm:10px;
+  --radius-md:14px;
+  --radius-lg:18px;
+}
+
+body{
+  background:#F4F7FC;
+  color:var(--paper-100);
+  font-size:14px;
+}
+body::before{
+  background:
+    radial-gradient(circle at 82% 8%,rgba(36,91,255,.07),transparent 28%),
+    radial-gradient(circle at 8% 28%,rgba(116,69,245,.055),transparent 24%);
+  animation:none;
+}
+::-webkit-scrollbar-track{background:#EEF2F8;}
+::-webkit-scrollbar-thumb{background:#C4CFDE;}
+
+.app-shell{
+  display:flex;
+  flex-direction:column;
+  max-width:none;
+  min-height:100vh;
+}
+.rail{
+  position:sticky;
+  top:0;
+  z-index:40;
+  width:100%;
+  min-height:86px;
+  padding:12px clamp(20px,3.2vw,54px);
+  flex-direction:row;
+  align-items:center;
+  gap:8px;
+  background:rgba(255,255,255,.94);
+  border:none;
+  border-bottom:1px solid var(--ink-700);
+  box-shadow:0 8px 30px rgba(42,57,86,.045);
+  backdrop-filter:blur(18px);
+}
+.rail-brand{
+  padding:0;
+  margin-inline-end:clamp(18px,4vw,72px);
+  min-width:180px;
+}
+.rail-brand .stamp-mark{
+  border:0;
+  background:none;
+  padding:0;
+  margin:0 0 1px;
+  color:#0B1729;
+  font-family:var(--font-display);
+  font-size:29px;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:-.04em;
+}
+.rail-brand h1{display:none;}
+.rail-brand p{
+  margin:3px 0 0;
+  color:var(--paper-500);
+  font-size:11.5px;
+  white-space:nowrap;
+}
+.rail-tab{
+  min-height:52px;
+  padding:0 16px;
+  border:0;
+  border-radius:0;
+  color:#59667A;
+  font-size:14px;
+  background:transparent;
+}
+.rail-tab .tab-num{display:none;}
+.rail-tab:hover{background:transparent;color:#0B1729;}
+.rail-tab.active{
+  margin:0;
+  border:0;
+  color:#0B1729;
+  background:transparent;
+}
+.rail-tab.active::after{
+  inset-inline:16px;
+  top:auto;
+  bottom:-12px;
+  width:auto;
+  height:2px;
+  border-radius:2px 2px 0 0;
+  background:linear-gradient(90deg,var(--accent-500),var(--accent2-500));
+}
+.rail-tab:focus-visible,.btn:focus-visible,.lang-btn:focus-visible{
+  outline:3px solid rgba(36,91,255,.25);
+  outline-offset:2px;
+}
+.lang-switch{
+  order:10;
+  margin:0 0 0 auto;
+  border:1px solid var(--ink-700);
+  border-radius:11px;
+  background:#F8FAFD;
+  padding:3px;
+}
+[dir="rtl"] .lang-switch{margin:0 auto 0 0;}
+.lang-btn{color:#5E6B7F;border-radius:8px;padding:7px 12px;}
+.lang-btn.active{background:var(--accent-500);color:#fff;box-shadow:0 5px 14px rgba(36,91,255,.18);}
+.rail-foot{display:none;}
+
+.main{
+  width:100%;
+  max-width:1600px;
+  margin:0 auto;
+  padding:clamp(28px,3vw,48px) clamp(20px,3.4vw,58px) 72px;
+  border:0;
+  background:transparent;
+}
+.panel-head{margin-bottom:22px;}
+.panel-head h2{font-size:28px;color:#0B1729;letter-spacing:-.02em;}
+.panel-head p{color:var(--paper-500);font-size:14px;max-width:760px;}
+
+.card,.item-card,.edit-form,.interview-question-card,.interview-weakpoint-card{
+  background:#FFFFFF;
+  border:1px solid var(--ink-700);
+  box-shadow:0 10px 34px rgba(31,49,82,.055);
+}
+.card{padding:24px;border-radius:18px;}
+.card:hover,.item-card:hover{border-color:#C8D5E8;transform:translateY(-1px);}
+.card-title,.match-sub-label,.interview-section-label{color:var(--accent-700);}
+.section-block-head{border-color:var(--ink-700);}
+.section-block-head h3,.item-title,.style-swatch h4,.result-col-head h4,.interview-question-text,.interview-weakpoint-concern{color:#0B1729;}
+.item-body,.match-sub-block p,.interview-question-guidance,.interview-weakpoint-answer,.interview-list li{color:var(--paper-300);}
+.chip,.chat-suggestion-chip{background:#F4F7FC;color:var(--accent-700);}
+.empty-note{background:rgba(255,255,255,.65);}
+
+input[type=text],input[type=password],input[type=email],textarea,select{
+  background:#FBFCFE;
+  border-color:#CCD6E4;
+  color:#0B1729;
+}
+input::placeholder,textarea::placeholder{color:#96A1B2;}
+.btn{min-height:42px;border-radius:10px;justify-content:center;}
+.btn-primary{
+  background:linear-gradient(110deg,var(--accent-500),var(--accent2-500));
+  box-shadow:0 10px 24px -12px rgba(68,74,244,.75);
+}
+.btn-ghost{background:#fff;color:#42516A;border-color:#CCD6E4;}
+.btn-ghost:hover:not(:disabled){background:#F6F8FC;color:#0B1729;border-color:#AFC0D8;}
+.btn-danger{background:#fff;}
+.upload-zone{background:#FAFBFE;border-color:#C5D2E4;}
+.upload-zone:hover,.upload-zone.dragover{background:#F3F6FF;}
+.chat-bubble.assistant{background:#F6F8FC;}
+.chat-bubble.user{background:linear-gradient(135deg,var(--accent-500),var(--accent2-500));}
+.preview-frame{border-color:#D6DEEA;box-shadow:0 10px 30px rgba(31,49,82,.08);}
+.preview-frame.editing{background:#F8FAFD;color:#0B1729;}
+.match-percentage-bar{background:#E4E9F1;}
+.match-percentage-fill{background:linear-gradient(90deg,var(--accent-500),var(--accent2-500));}
+.domain-badge,.item-card .stamp{background:#EEF3FF;color:#2851C5;}
+.status-info{background:#F1F4FF;color:#2B4AA0;}
+.status-success{background:#F2FBE8;color:#477C04;}
+.status-error{background:#FFF3F5;color:#9B2942;}
+.style-swatch{background:#FBFCFE;border-color:#D1DAE7;}
+.style-swatch.selected{background:#F1F4FF;}
+.saved-job-card{background:#fff;border-color:var(--ink-700);box-shadow:0 8px 26px rgba(31,49,82,.05);}
+.modal-overlay{background:rgba(11,23,41,.4);backdrop-filter:blur(6px);}
+.modal-box{background:#fff;border-color:#D6DFEB;box-shadow:0 26px 80px rgba(11,23,41,.18);}
+
+/* dashboard */
+.dashboard-grid{
+  display:grid;
+  grid-template-columns:minmax(320px,1.04fr) minmax(410px,1.35fr) minmax(250px,.82fr);
+  gap:16px;
+  align-items:stretch;
+}
+.dashboard-hero{
+  min-height:520px;
+  padding:clamp(28px,3vw,52px);
+  border-radius:24px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.98),rgba(247,249,255,.98)),
+    radial-gradient(circle at 100% 0,rgba(36,91,255,.15),transparent 40%);
+  border:1px solid #DCE4F0;
+  box-shadow:0 18px 54px rgba(31,49,82,.07);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.dashboard-hero::before{
+  content:'';
+  position:absolute;
+  width:260px;height:260px;
+  top:-150px;inset-inline-start:-80px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(116,69,245,.12),transparent 66%);
+}
+.eyebrow{
+  color:var(--accent-500);
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+.dashboard-hero h2{
+  max-width:570px;
+  font-size:clamp(44px,4.6vw,72px);
+  line-height:1.18;
+  letter-spacing:-.045em;
+  color:#071426;
+}
+.dashboard-hero p{
+  max-width:520px;
+  margin:24px 0 30px;
+  color:#5C697C;
+  font-size:clamp(15px,1.15vw,18px);
+  line-height:1.9;
+}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.hero-actions .btn-primary{min-width:230px;}
+.trust-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px;}
+.trust-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 11px;
+  background:#fff;
+  border:1px solid #D8E0EC;
+  border-radius:10px;
+  color:#46546A;
+  font-size:11.5px;
+}
+.trust-dot{width:7px;height:7px;border-radius:50%;background:var(--good-500);}
+
+.profile-workspace{
+  min-height:520px;
+  border:1px solid #D7E0EC;
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 18px 54px rgba(31,49,82,.075);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.workspace-head{
+  padding:19px 22px;
+  border-bottom:1px solid #E2E7EF;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.workspace-head h3{font-size:18px;color:#0B1729;}
+.workspace-actions{display:flex;gap:8px;}
+.workspace-body{padding:20px;display:flex;flex-direction:column;gap:12px;flex:1;}
+.profile-section{
+  border:1px solid #E0E6EF;
+  border-radius:13px;
+  padding:15px;
+  background:#FCFDFE;
+}
+.profile-section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font-size:12px;
+  font-weight:700;
+  color:#28364C;
+  margin-bottom:12px;
+}
+.check-dot{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;border-radius:50%;
+  background:#83D207;color:#fff;font-size:11px;
+}
+.profile-name{font-size:17px;font-weight:700;color:#0B1729;}
+.profile-role{font-size:12px;color:#66748A;margin-top:3px;}
+.profile-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px;}
+.profile-meta span{padding:8px 10px;border:1px solid #E1E7F0;border-radius:8px;background:#fff;color:#56647A;font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.skill-cloud{display:flex;gap:7px;flex-wrap:wrap;}
+.skill-token{padding:6px 10px;border:1px solid #D7E0EC;border-radius:8px;background:#fff;color:#34435A;font-size:11.5px;}
+.experience-line{display:flex;justify-content:space-between;gap:12px;color:#405069;font-size:12px;padding:7px 0;border-bottom:1px solid #EBEFF5;}
+.experience-line:last-child{border-bottom:0;}
+
+.insights-column{display:flex;flex-direction:column;gap:14px;}
+.insight-card{
+  border:1px solid #D7E0EC;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 12px 36px rgba(31,49,82,.055);
+  padding:20px;
+}
+.insight-label{font-size:13px;font-weight:700;color:#344158;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.insight-value{font-family:var(--font-display);font-size:52px;line-height:1;color:#0B1729;font-weight:700;letter-spacing:-.04em;margin:14px 0 10px;}
+.insight-value small{font-size:20px;color:#5C6A7F;}
+.meter{height:9px;border-radius:20px;background:#E4E9F1;overflow:hidden;}
+.meter span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#77D000,#A9E700);}
+.meter.match span{background:linear-gradient(90deg,var(--accent-500),var(--accent2-500));}
+.insight-foot{margin-top:10px;color:#68758A;font-size:11.5px;}
+.recent-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+.recent-doc{display:flex;align-items:center;gap:10px;padding:9px;border-radius:10px;background:#F7F9FC;border:1px solid #E5EAF2;}
+.doc-mark{width:31px;height:36px;border-radius:7px;background:linear-gradient(145deg,var(--accent-500),var(--accent2-500));color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;font-family:var(--font-mono);}
+.recent-doc-copy{min-width:0;flex:1;}
+.recent-doc-title{font-size:11.5px;font-weight:700;color:#28364C;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.recent-doc-sub{font-size:10px;color:#8A96A8;margin-top:2px;}
+
+.workflow-card{margin-top:16px;padding:12px;border:1px solid #D7E0EC;border-radius:18px;background:#fff;box-shadow:0 12px 36px rgba(31,49,82,.05);}
+.workflow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.workflow-step{min-height:106px;border:1px solid #DDE4EE;border-radius:14px;padding:16px;background:#FBFCFE;position:relative;}
+.workflow-step-num{position:absolute;top:-11px;inset-inline-start:16px;width:25px;height:25px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#A2ADBD;color:#fff;font-family:var(--font-mono);font-size:11px;box-shadow:0 0 0 4px #fff;}
+.workflow-step.complete .workflow-step-num,.workflow-step.current .workflow-step-num{background:linear-gradient(135deg,var(--accent-500),var(--accent2-500));}
+.workflow-step h4{font-size:13px;color:#16243A;margin:8px 0 6px;}
+.workflow-step p{font-size:11px;line-height:1.6;color:#7A879A;margin:0;}
+.workflow-step.complete::after{content:'✓';position:absolute;bottom:12px;inset-inline-end:14px;color:#72BA06;font-weight:700;}
+
+.readiness-banner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:14px 16px;
+  margin-bottom:16px;
+  border:1px solid #D6DEEA;
+  border-radius:14px;
+  background:#F7F9FD;
+}
+.readiness-copy{display:flex;align-items:center;gap:11px;min-width:0;}
+.readiness-signal{width:10px;height:10px;border-radius:50%;background:#F0A124;box-shadow:0 0 0 5px rgba(240,161,36,.11);flex:0 0 auto;}
+.readiness-banner.ready{background:#F6FBEF;border-color:#D9E9C3;}
+.readiness-banner.ready .readiness-signal{background:#77C40C;box-shadow:0 0 0 5px rgba(119,196,12,.11);}
+.readiness-title{font-size:12.5px;font-weight:700;color:#28364C;}
+.readiness-desc{font-size:11px;color:#768398;margin-top:2px;}
+.skip-link{
+  position:fixed;top:8px;inset-inline-start:12px;z-index:100;
+  transform:translateY(-160%);
+  padding:9px 14px;border-radius:9px;background:#0B1729;color:#fff;text-decoration:none;
+}
+.skip-link:focus{transform:none;}
+.landing{display:none !important;}
+
+@media(max-width:1240px){
+  .dashboard-grid{grid-template-columns:1.1fr 1.3fr;}
+  .insights-column{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:980px){
+  .rail{overflow-x:auto;min-height:76px;padding:10px 16px;flex-wrap:nowrap;}
+  .rail-brand{min-width:130px;margin-inline-end:8px;}
+  .rail-brand .stamp-mark{font-size:24px;}
+  .rail-brand p{display:none;}
+  .rail-tab{padding:0 12px;white-space:nowrap;}
+  .rail-tab.active::after{bottom:-10px;}
+  .lang-switch{position:sticky;inset-inline-end:0;background:#fff;}
+  .main{padding:24px 16px 56px;}
+  .dashboard-grid{grid-template-columns:1fr;}
+  .dashboard-hero,.profile-workspace{min-height:auto;}
+  .insights-column{grid-column:auto;grid-template-columns:1fr 1fr;}
+  .workflow-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:640px){
+  .dashboard-hero{padding:28px 22px;}
+  .dashboard-hero h2{font-size:42px;}
+  .profile-meta{grid-template-columns:1fr;}
+  .insights-column{grid-template-columns:1fr;}
+  .workflow-grid{grid-template-columns:1fr;}
+  .field-row,.field-row-3,.result-grid{grid-template-columns:1fr;}
+  .btn-row,.hero-actions{align-items:stretch;}
+  .btn-row .btn,.hero-actions .btn{flex:1;}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#dashboardContent">Skip to content</a>
+<div class="app-shell">
+  <!-- ============================= NAV RAIL ============================= -->
+  <nav class="rail" aria-label="Primary navigation">
+    <div class="rail-brand">
+      <span class="stamp-mark">CV-OS</span>
+      <h1 data-i18n="brand_title"></h1>
+      <p data-i18n="brand_tagline"></p>
+    </div>
+    <div class="lang-switch" id="langSwitch">
+      <button type="button" class="lang-btn active" data-lang="ar">عربي</button>
+      <button type="button" class="lang-btn" data-lang="en">English</button>
+    </div>
+    <div class="rail-tab active" data-tab="dashboard" role="button" tabindex="0" aria-current="page"><span class="tab-num">01</span> <span data-i18n="tab_dashboard"></span></div>
+    <div class="rail-tab" data-tab="database" role="button" tabindex="0"><span class="tab-num">02</span> <span data-i18n="tab_database"></span></div>
+    <div class="rail-tab" data-tab="generate" role="button" tabindex="0"><span class="tab-num">03</span> <span data-i18n="tab_generate"></span></div>
+    <div class="rail-tab" data-tab="saved" role="button" tabindex="0"><span class="tab-num">04</span> <span data-i18n="tab_saved"></span></div>
+    <div class="rail-tab" data-tab="settings" role="button" tabindex="0"><span class="tab-num">05</span> <span data-i18n="tab_settings"></span></div>
+    <div class="rail-foot" data-i18n="rail_foot"></div>
+  </nav>
+
+  <!-- ============================= MAIN ============================= -->
+  <main class="main">
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section class="panel active" id="panel-dashboard">
+      <div id="dashboardContent"></div>
+    </section>
+
+    <!-- ===================== TAB 1: SETTINGS ===================== -->
+    <section class="panel" id="panel-settings">
+      <div class="panel-head">
+        <h2 data-i18n="settings_heading"></h2>
+        <p data-i18n="settings_desc"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-title" data-i18n="settings_card_connection"></div>
+        <div class="field">
+          <label for="apiKeyInput" data-i18n="label_api_key"></label>
+          <div class="pw-wrap" dir="ltr">
+            <input type="password" id="apiKeyInput" placeholder="sk-..." autocomplete="off">
+            <button class="pw-toggle" id="pwToggleBtn" type="button" data-i18n="pw_show"></button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="modelInput" data-i18n="label_model"></label>
+          <input type="text" id="modelInput" dir="ltr" placeholder="gpt-5.6-sol">
+          <p class="hint" data-i18n="model_hint"></p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="saveSettingsBtn" data-i18n="btn_save_settings"></button>
+          <button class="btn btn-ghost" id="testConnectionBtn" data-i18n="btn_test_connection"></button>
+        </div>
+        <div class="status" id="settingsStatus"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" data-i18n="settings_card_theme"></div>
+        <p style="font-size:13px;color:var(--paper-300);margin:0 0 14px;" data-i18n="theme_desc"></p>
+        <div class="theme-swatches" id="themeSwatches"></div>
+        <div class="custom-color-row">
+          <input type="color" id="customColorInput" value="#5E82D6">
+          <label for="customColorInput" style="margin:0;" data-i18n="label_custom_color"></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" data-i18n="settings_card_rules"></div>
+        <p style="font-size:13px;color:var(--paper-300);margin:0 0 14px;" data-i18n="rules_desc"></p>
+        <div class="field">
+          <textarea id="generationRulesInput" rows="5" data-i18n-placeholder="rules_placeholder"></textarea>
+        </div>
+        <button class="btn btn-primary btn-sm" id="saveRulesBtn" data-i18n="btn_save"></button>
+      </div>
+
+      <div class="card">
+        <div class="card-title" data-i18n="settings_card_localdata"></div>
+        <p style="font-size:13px;color:var(--paper-300);margin:0 0 14px;" data-i18n="localdata_desc"></p>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="exportAllBtn" data-i18n="btn_export_backup"></button>
+          <button class="btn btn-danger" id="clearAllBtn" data-i18n="btn_clear_all"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: DATABASE ===================== -->
+    <section class="panel" id="panel-database">
+      <div class="panel-head">
+        <h2 data-i18n="db_heading"></h2>
+        <p data-i18n="db_desc"></p>
+      </div>
+      <div id="databaseReadiness"></div>
+
+      <div class="card">
+        <div class="card-title" data-i18n="db_card_add"></div>
+
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-icon">📄</div>
+          <div class="upload-text" data-i18n="upload_dropzone_text"></div>
+          <div class="upload-hint" data-i18n="upload_formats_hint"></div>
+          <input type="file" id="fileUploadInput" accept=".pdf,.doc,.docx,.txt" multiple style="display:none;">
+        </div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn btn-ghost btn-sm" id="browseFilesBtn" data-i18n="btn_browse_files"></button>
+          <button class="btn btn-ghost btn-sm" id="googleDriveBtn" data-i18n="btn_google_drive"></button>
+        </div>
+        <div class="status" id="uploadStatus"></div>
+
+        <div class="or-divider"><span data-i18n="or_paste_text"></span></div>
+
+        <div class="field">
+          <label for="cvPasteArea" data-i18n="label_cv_paste"></label>
+          <textarea id="cvPasteArea" rows="8" data-i18n-placeholder="placeholder_cv_paste"></textarea>
+        </div>
+        <button class="btn btn-primary" id="analyzeCvBtn" data-i18n="btn_analyze_cv"></button>
+        <div class="status" id="dbStatus"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-block-head">
+          <h3 data-i18n="section_personal_info"></h3>
+        </div>
+        <div id="personalInfoContainer"></div>
+      </div>
+
+      <div id="listSectionsContainer"></div>
+
+      <div class="card">
+        <div class="card-title" data-i18n="db_card_backup"></div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="exportDbBtn" data-i18n="btn_export_json"></button>
+          <button class="btn btn-ghost" id="importDbBtn" data-i18n="btn_import_json"></button>
+          <button class="btn btn-danger" id="clearDbBtn" data-i18n="btn_clear_db"></button>
+        </div>
+        <input type="file" id="importDbFile" accept=".json" style="display:none;">
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: GENERATE ===================== -->
+    <section class="panel" id="panel-generate">
+      <div class="panel-head">
+        <h2 data-i18n="gen_heading"></h2>
+        <p data-i18n="gen_desc"></p>
+      </div>
+      <div id="generateReadiness"></div>
+
+      <div class="card">
+        <div class="card-title" data-i18n="gen_card_jd"></div>
+        <div class="field">
+          <label for="jobDescArea" data-i18n="label_jd"></label>
+          <textarea id="jobDescArea" dir="ltr" rows="10" placeholder="Paste the full job description here..."></textarea>
+        </div>
+        <button class="btn btn-primary" id="startChatBtn" data-i18n="btn_start"></button>
+        <div class="status" id="generateStatus"></div>
+      </div>
+
+      <div id="resultsWrap" style="display:none;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+          <span class="domain-badge" id="domainBadge" style="margin-bottom:0;"></span>
+          <button class="star-btn" id="saveJobBtn" type="button" title="Save">☆</button>
+        </div>
+
+        <div class="card" id="matchAnalysisCard" style="display:none;">
+          <div class="card-title" id="matchAnalysisTitle">تحليل التطابق</div>
+          <div class="match-percentage-row">
+            <div class="match-percentage-value" id="matchPercentageValue">—%</div>
+            <div class="match-percentage-bar"><div class="match-percentage-fill" id="matchPercentageFill" style="width:0%;"></div></div>
+          </div>
+          <div class="match-sub-block">
+            <div class="match-sub-label">ملخص الوصف الوظيفي</div>
+            <p id="jdSummaryText" dir="rtl" style="text-align:right;"></p>
+          </div>
+          <div class="match-sub-block">
+            <div class="match-sub-label">التقييم الصريح</div>
+            <p id="honestVerdictText" dir="rtl" style="text-align:right;"></p>
+          </div>
+        </div>
+
+        <div class="card" id="chatCard" style="display:none;">
+          <div class="card-title">
+            <span data-i18n="chat_card_title"></span>
+            <button class="btn btn-ghost btn-sm" id="newChatBtn" type="button" data-i18n="btn_new_chat"></button>
+          </div>
+          <div class="chat-log" id="chatLog"></div>
+          <div class="chat-suggestions" id="chatSuggestions">
+            <button class="chat-suggestion-chip" type="button" data-i18n="chip_shorten_summary" data-i18n-msg="chip_shorten_summary_msg"></button>
+            <button class="chat-suggestion-chip" type="button" data-i18n="chip_more_formal" data-i18n-msg="chip_more_formal_msg"></button>
+            <button class="chat-suggestion-chip" type="button" data-i18n="chip_more_metrics" data-i18n-msg="chip_more_metrics_msg"></button>
+            <button class="chat-suggestion-chip" type="button" data-i18n="chip_stronger_opening" data-i18n-msg="chip_stronger_opening_msg"></button>
+            <button class="chat-suggestion-chip" type="button" data-i18n="chip_shorter_overall" data-i18n-msg="chip_shorter_overall_msg"></button>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" dir="rtl" data-i18n-placeholder="placeholder_chat_input">
+            <button class="btn btn-primary" id="sendChatBtn" data-i18n="btn_send"></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" data-i18n="style_card_title"></div>
+          <div class="style-picker">
+            <div class="style-swatch selected" data-style="simple" id="swatchSimple">
+              <div class="style-swatch-preview simple"><div class="bar"></div><div class="line"></div><div class="line"></div></div>
+              <h4 data-i18n="style_simple_title"></h4>
+              <p data-i18n="style_simple_desc"></p>
+            </div>
+            <div class="style-swatch" data-style="professional" id="swatchPro">
+              <div class="style-swatch-preview professional"><div class="band"></div><div class="bar"></div><div class="line"></div></div>
+              <h4 data-i18n="style_pro_title"></h4>
+              <p data-i18n="style_pro_desc"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div>
+            <div class="result-col-head">
+              <h4 data-i18n="result_cv_title"></h4>
+              <div class="btn-row" style="gap:8px;">
+                <button class="btn btn-sm btn-ghost" id="editCvBtn" data-i18n="btn_manual_edit"></button>
+                <button class="btn btn-sm btn-primary" id="downloadCvBtn" data-i18n="btn_download_pdf"></button>
+              </div>
+            </div>
+            <div class="preview-frame" id="cvPreview"></div>
+          </div>
+          <div>
+            <div class="result-col-head">
+              <h4 data-i18n="result_letter_title"></h4>
+              <div class="btn-row" style="gap:8px;">
+                <button class="btn btn-sm btn-ghost" id="editLetterBtn" data-i18n="btn_manual_edit"></button>
+                <button class="btn btn-sm btn-primary" id="downloadLetterBtn" data-i18n="btn_download_pdf"></button>
+              </div>
+            </div>
+            <div class="preview-frame" id="letterPreview"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" data-i18n="outreach_card_title"></div>
+          <p style="font-size:13px;color:var(--paper-300);margin:0 0 14px;" data-i18n="outreach_card_intro"></p>
+          <div class="field">
+            <label data-i18n="outreach_channel_label"></label>
+            <div class="btn-row" id="outreachChannelBtns">
+              <button class="btn btn-ghost btn-sm outreach-ch-btn selected" data-channel="email" type="button">Email</button>
+              <button class="btn btn-ghost btn-sm outreach-ch-btn" data-channel="linkedin" type="button">LinkedIn</button>
+              <button class="btn btn-ghost btn-sm outreach-ch-btn" data-channel="whatsapp" type="button">WhatsApp</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="generateOutreachBtn" data-i18n="btn_generate_outreach"></button>
+          <div class="status" id="outreachStatus"></div>
+          <div id="outreachContent" style="display:none;margin-top:20px;">
+            <div class="item-card" id="outreachSubjectWrap" style="display:none;">
+              <div class="item-sub" data-i18n="outreach_subject_label" style="margin-bottom:6px;"></div>
+              <div class="item-title" id="outreachSubjectText"></div>
+            </div>
+            <div class="item-card">
+              <div id="outreachBodyText" dir="ltr" style="font-size:13.5px;line-height:1.7;color:var(--paper-300);white-space:pre-wrap;"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-ghost btn-sm" id="copyOutreachBtn" data-i18n="btn_copy_outreach"></button>
+              <button class="btn btn-ghost btn-sm" id="regenerateOutreachBtn" data-i18n="btn_regenerate_outreach"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" data-i18n="interview_prep_title"></div>
+          <p style="font-size:13px;color:var(--paper-300);margin:0 0 14px;" data-i18n="interview_prep_intro"></p>
+          <button class="btn btn-primary" id="generateInterviewBtn" data-i18n="btn_generate_interview_prep"></button>
+          <div class="status" id="interviewStatus"></div>
+          <div id="interviewPrepContent" dir="ltr" style="display:none;margin-top:20px;"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: SAVED JOBS ===================== -->
+    <section class="panel" id="panel-saved">
+      <div class="panel-head">
+        <h2 data-i18n="saved_heading"></h2>
+        <p data-i18n="saved_desc"></p>
+      </div>
+      <div id="savedJobsList"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============================= LANDING PAGE ============================= -->
+<div class="landing" id="landingPage">
+  <div class="landing-inner">
+    <div class="landing-badge">CV-OS</div>
+    <h1 class="landing-title" data-i18n="landing_title"></h1>
+    <p class="landing-sub" data-i18n="landing_sub"></p>
+    <div class="landing-features">
+      <div class="landing-feature">
+        <div class="landing-feature-icon">📋</div>
+        <h3 data-i18n="landing_f1_title"></h3>
+        <p data-i18n="landing_f1_desc"></p>
+      </div>
+      <div class="landing-feature">
+        <div class="landing-feature-icon">🎯</div>
+        <h3 data-i18n="landing_f2_title"></h3>
+        <p data-i18n="landing_f2_desc"></p>
+      </div>
+      <div class="landing-feature">
+        <div class="landing-feature-icon">🎤</div>
+        <h3 data-i18n="landing_f3_title"></h3>
+        <p data-i18n="landing_f3_desc"></p>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-lg" id="landingStartBtn" data-i18n="landing_cta"></button>
+    <div class="landing-contact">
+      <p data-i18n="landing_contact_text"></p>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="saveJobModal">
+  <div class="modal-box">
+    <h3 data-i18n="save_modal_title"></h3>
+    <div class="field">
+      <label data-i18n="save_modal_label"></label>
+      <input type="text" id="saveJobNameInput" data-i18n-placeholder="save_modal_placeholder">
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="saveJobConfirmBtn" data-i18n="btn_save"></button>
+      <button class="btn btn-ghost" id="saveJobCancelBtn" data-i18n="btn_cancel"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   CV ARCHIVE — application state, persistence, rendering, API calls
+   ===================================================================== */
+
+/* --------------------------- constants --------------------------- */
+const STORAGE_KEY = 'cvArchiveState_v1';
+const OPENAI_ENDPOINT = 'https://api.openai.com/v1/responses';
+const DEFAULT_MODEL = 'gpt-5.6-sol';
+const DEFAULT_THEME_COLOR = '#245BFF';
+
+/* --------------------------- i18n --------------------------- */
+const I18N = {
+  brand_title:              { ar:'أرشيف السيرة الذاتية', en:'CV Archive' },
+  brand_tagline:             { ar:'قاعدة بيانات واحدة لخبراتك، سيرة ذاتية مختلفة لكل وظيفة.', en:'One database for your experience, a different CV for every job.' },
+  tab_dashboard:             { ar:'لوحة التحكم', en:'Dashboard' },
+  tab_settings:              { ar:'الإعدادات', en:'Settings' },
+  tab_database:              { ar:'أرشيف الخبرات', en:'Experience Archive' },
+  tab_generate:              { ar:'تخصيص السيرة', en:'Tailor CV' },
+  tab_saved:                 { ar:'المستندات', en:'Documents' },
+
+  saved_heading:             { ar:'الوظائف المحفوظة', en:'Saved Jobs' },
+  saved_desc:                { ar:'كل وظيفة حفظتها بنجمة ⭐ بتتخزن هون مع كامل الجلسة (الوصف، التطابق، الـCV، المقابلة). اضغط عليها لاسترجاعها.', en:'Every job you starred ⭐ is stored here with its full session (description, match, CV, interview prep). Click to restore it.' },
+  saved_empty:               { ar:'ما في وظائف محفوظة بعد. ولّد CV لأي وظيفة واضغط ⭐ لحفظها.', en:'No saved jobs yet. Generate a CV for any job and press ⭐ to save it.' },
+  msg_job_saved:             { ar:'تم حفظ الوظيفة ⭐', en:'Job saved ⭐' },
+  save_modal_title:          { ar:'حفظ الوظيفة', en:'Save Job' },
+  save_modal_label:          { ar:'اسم مختصر لتتعرف عليها بسهولة لاحقاً', en:'A short name to recognize it later' },
+  save_modal_placeholder:    { ar:'مثال: مهندس شبكات - شركة X', en:'e.g. Network Engineer - Company X' },
+  msg_job_unsaved:           { ar:'تم إزالة الوظيفة من المحفوظات.', en:'Job removed from saved.' },
+  msg_job_restored:          { ar:'تم استرجاع الجلسة المحفوظة.', en:'Saved session restored.' },
+  msg_delete_saved_confirm:  { ar:'حذف هاي الوظيفة المحفوظة نهائياً؟', en:'Delete this saved job permanently?' },
+  btn_restore:               { ar:'استرجاع', en:'Restore' },
+
+  landing_title:             { ar:'سيرتك الذاتية،<br>مصنوعة بذكاء.', en:'Your CV,<br>intelligently crafted.' },
+  landing_sub:               { ar:'قاعدة بيانات واحدة لكل خبراتك. الصق أي وصف وظيفي، واحصل على CV مخصص + Cover Letter + تحضير مقابلة — مبني بس على خبراتك الحقيقية، بتقييم صريح بدون مجاملات.', en:'One database for all your experience. Paste any job description and get a tailored CV + Cover Letter + Interview Prep — built only from your real experience, with an honest assessment and zero flattery.' },
+  landing_cta:               { ar:'ابدأ الآن', en:'Get Started' },
+  landing_f1_title:          { ar:'قاعدة بيانات ذكية', en:'Smart Database' },
+  landing_f1_desc:           { ar:'الصق أي CV قديم، الذكاء الاصطناعي بينظمه ويدمجه تلقائياً.', en:'Paste any old CV, AI organizes and merges it automatically.' },
+  landing_f2_title:          { ar:'تقييم صريح', en:'Honest Assessment' },
+  landing_f2_desc:           { ar:'نسبة تطابق حقيقية + رأي مباشر قبل ما تضيّع وقتك.', en:'Real match percentage + direct verdict before you waste your time.' },
+  landing_f3_title:          { ar:'تحضير مقابلة', en:'Interview Prep' },
+  landing_f3_desc:           { ar:'أسئلة متوقعة + نقاط ضعف + طريقة الرد — كلها مخصصة.', en:'Expected questions + weak points + how to answer — all personalized.' },
+  landing_contact_text:      { ar:'تواصل: <a href="mailto:akhater@acuative.com">akhater@acuative.com</a>', en:'Contact: <a href="mailto:akhater@acuative.com">akhater@acuative.com</a>' },
+  rail_foot:                 { ar:'يعمل بالكامل من متصفحك.<br>لا سيرفر، لا رفع بيانات.', en:'Runs entirely in your browser.<br>No server, no data upload.' },
+
+  settings_heading:          { ar:'الإعدادات', en:'Settings' },
+  settings_desc:             { ar:'اربط الأداة بحساب OpenAI الخاص فيك. المفتاح بيتخزن محلياً بمتصفحك بس، وما بينرسل لأي جهة غير OpenAI مباشرة.', en:'Connect the tool to your own OpenAI account. The key is stored locally in your browser only, and is never sent anywhere except directly to OpenAI.' },
+  settings_card_connection:  { ar:'اتصال OpenAI API', en:'OpenAI API connection' },
+  label_api_key:             { ar:'OpenAI API Key', en:'OpenAI API Key' },
+  pw_show:                   { ar:'إظهار', en:'Show' },
+  pw_hide:                   { ar:'إخفاء', en:'Hide' },
+  label_model:               { ar:'الموديل', en:'Model' },
+  model_hint:                { ar:'افتراضياً gpt-5.6-sol — أقوى موديل نصي عند OpenAI حالياً (صدر 9 يوليو 2026)، أفضل خيار لفهم دقيق للوصف الوظيفي وقاعدة بياناتك. بديل أرخص وشبه بنفس الجودة: gpt-5.6-terra. للاستخدام العالي الحجم فقط: gpt-5.6-luna.', en:'Default is gpt-5.6-sol — OpenAI\'s most capable text model right now (released July 9, 2026), the best choice for precisely understanding the job description and your database. A cheaper, nearly-as-good alternative: gpt-5.6-terra. For high-volume use only: gpt-5.6-luna.' },
+  btn_save_settings:         { ar:'حفظ الإعدادات', en:'Save settings' },
+  btn_test_connection:       { ar:'اختبار الاتصال', en:'Test connection' },
+  settings_card_theme:       { ar:'لون الواجهة', en:'Interface color' },
+  settings_card_rules:       { ar:'قواعد التوليد', en:'Generation Rules' },
+  rules_desc:                { ar:'قواعد ثابتة بتنطبق على كل توليد CV. اكتب قاعدة بكل سطر. الموديل ملزم يتبعها بدون ما تعيد تذكيره كل مرة.', en:'Persistent rules applied to every CV generation. One rule per line. The model is required to follow them without being reminded each time.' },
+  rules_placeholder:         { ar:'مثال:\nدائماً أضف قسم اللغات\nلا تضف خبرة Partner Coordinator إلا لو طلبت صراحة', en:'Example:\nAlways include a Languages section\nNever include Partner Coordinator experience unless I explicitly ask' },
+  theme_desc:                { ar:'اختر لون التمييز الأساسي للواجهة. باقي الدرجات (الفاتحة والغامقة) بتنحسب تلقائياً منه.', en:'Pick the primary accent color for the interface. The lighter and darker shades are derived from it automatically.' },
+  label_custom_color:        { ar:'لون مخصص', en:'Custom color' },
+  settings_card_localdata:   { ar:'إدارة البيانات المحلية', en:'Local data management' },
+  localdata_desc:            { ar:'كل شي — المفتاح، قاعدة بياناتك، آخر CV ولّدته — محفوظ محلياً بمتصفحك (localStorage). ما في نسخة احتياطية تلقائية بمكان تاني.', en:'Everything — the key, your database, the last CV you generated — is stored locally in your browser (localStorage). There is no automatic backup anywhere else.' },
+  btn_export_backup:         { ar:'تصدير نسخة احتياطية (JSON)', en:'Export a backup (JSON)' },
+  btn_clear_all:             { ar:'مسح كل شي', en:'Clear everything' },
+
+  msg_settings_saved:        { ar:'تم حفظ الإعدادات محلياً.', en:'Settings saved locally.' },
+  msg_clear_all_confirm:     { ar:'هاد راح يمسح المفتاح وقاعدة البيانات وكل شي محفوظ محلياً. متأكد؟', en:'This will delete the key, the database, and everything stored locally. Are you sure?' },
+  msg_clear_all_done:        { ar:'تم مسح كل البيانات المحلية.', en:'All local data cleared.' },
+  msg_need_api_key:          { ar:'لازم تدخل API Key أول.', en:'Enter an API key first.' },
+  msg_testing:               { ar:'جاري الاختبار...', en:'Testing...' },
+  msg_connection_ok:         { ar:'الاتصال شغّال تمام ✓', en:'Connection working ✓' },
+  msg_connection_failed:     { ar:'فشل الاتصال: ', en:'Connection failed: ' },
+
+  db_heading:                { ar:'قاعدة البيانات', en:'Database' },
+  db_desc:                   { ar:'هون بتبني السجل الشامل لكل خبراتك. الصق أي CV قديم عندك، وراح يتحلل وينضم لنفس القاعدة — بدون ما يمسح أو يكرر شي موجود.', en:'This is where you build the full record of your experience. Paste any old CV you have, and it will be analyzed and merged into the same database — without erasing or duplicating anything already there.' },
+  db_card_add:               { ar:'إضافة CV للقاعدة', en:'Add a CV to the database' },
+  upload_dropzone_text:      { ar:'اسحب ملف الـCV هنا أو اضغط للاختيار', en:'Drag your CV file here or click to browse' },
+  upload_formats_hint:       { ar:'PDF · Word · نص', en:'PDF · Word · Text' },
+  btn_browse_files:          { ar:'اختر من الجهاز', en:'Browse device' },
+  btn_google_drive:          { ar:'Google Drive', en:'Google Drive' },
+  or_paste_text:             { ar:'أو الصق النص يدوياً', en:'or paste text manually' },
+  msg_extracting:            { ar:'جاري استخلاص محتوى الملف...', en:'Extracting file content...' },
+  msg_extracted_ok:          { ar:'تم استخلاص المحتوى ✓ راجعه ثم اضغط تحليل', en:'Content extracted ✓ Review it then click Analyze' },
+  msg_extract_failed:        { ar:'فشل استخلاص الملف: ', en:'Failed to extract file: ' },
+  msg_unsupported_file:      { ar:'نوع ملف غير مدعوم. استخدم PDF أو Word أو نص.', en:'Unsupported file type. Use PDF, Word, or text.' },
+  msg_gdrive_soon:           { ar:'ربط Google Drive يتطلب إعداد إضافي. حالياً استخدم الرفع المباشر — نزّل الملف من Drive ثم ارفعه هنا.', en:'Google Drive integration requires extra setup. For now use direct upload — download the file from Drive then upload it here.' },
+  label_cv_paste:            { ar:'الصق نص الـCV هون (أي لغة، أي صيغة)', en:'Paste the CV text here (any language, any format)' },
+  placeholder_cv_paste:      { ar:'الصق محتوى الـCV كامل...', en:'Paste the full CV content...' },
+  btn_analyze_cv:            { ar:'تحليل ودمج بقاعدة البيانات', en:'Analyze and merge into database' },
+  section_personal_info:     { ar:'المعلومات الشخصية', en:'Personal information' },
+  db_card_backup:            { ar:'نسخ احتياطي للقاعدة', en:'Database backup' },
+  btn_export_json:           { ar:'تصدير JSON', en:'Export JSON' },
+  btn_import_json:           { ar:'استيراد JSON', en:'Import JSON' },
+  btn_clear_db:              { ar:'تفريغ القاعدة', en:'Clear database' },
+
+  msg_analyzing:             { ar:'جاري التحليل والدمج بقاعدة البيانات...', en:'Analyzing and merging into the database...' },
+  msg_need_cv_text:          { ar:'الصق نص CV أول.', en:'Paste CV text first.' },
+  msg_need_api_key_tab:      { ar:'لازم تضيف API Key من تبويب الإعدادات أول.', en:'Add an API key from the Settings tab first.' },
+  msg_cv_merged:             { ar:'تم تحليل الـCV ودمجه بقاعدة البيانات ✓', en:'CV analyzed and merged into the database ✓' },
+  msg_indexing:              { ar:'جاري فهرسة الخبرات للبحث الدلالي...', en:'Indexing experience for semantic search...' },
+  word_tokens_indexed:       { ar:'وحدة دلالية مفهرسة', en:'semantic tokens indexed' },
+  msg_semantic_search:       { ar:'جاري البحث الدلالي عن الخبرات الأقرب للوصف الوظيفي...', en:'Searching for experience most relevant to the job description...' },
+  msg_error_prefix:          { ar:'صار خطأ: ', en:'Error: ' },
+  msg_clear_db_confirm:      { ar:'تفريغ قاعدة البيانات بالكامل؟ هاد ما بيمسح المفتاح أو الإعدادات.', en:'Clear the entire database? This will not delete the key or settings.' },
+  msg_db_cleared:            { ar:'تم تفريغ قاعدة البيانات.', en:'Database cleared.' },
+  msg_db_imported:           { ar:'تم استيراد قاعدة البيانات ✓', en:'Database imported ✓' },
+  msg_invalid_json_file:     { ar:'الملف مش JSON صالح.', en:'File is not valid JSON.' },
+  msg_record_delete_confirm: { ar:'حذف هالسجل من القاعدة؟', en:'Delete this record from the database?' },
+
+  sec_workExperience_label:  { ar:'الخبرات العملية', en:'Work Experience' },
+  sec_workExperience_empty:  { ar:'ما في خبرات مسجلة بعد. الصق CV فوق، أو أضف يدوياً.', en:'No experience recorded yet. Paste a CV above, or add one manually.' },
+  fld_we_title:              { ar:'المسمى الوظيفي', en:'Job title' },
+  fld_we_company:            { ar:'الشركة', en:'Company' },
+  fld_we_domainTag:          { ar:'المجال (مثلاً: Dispatch Operations)', en:'Domain (e.g. Dispatch Operations)' },
+  fld_we_location:           { ar:'الموقع', en:'Location' },
+  fld_we_startDate:          { ar:'تاريخ البداية', en:'Start date' },
+  fld_we_endDate:            { ar:'تاريخ النهاية', en:'End date' },
+  fld_we_isCurrent:          { ar:'وظيفة حالية', en:'Current role' },
+  fld_we_bullets:            { ar:'المهام والإنجازات (سطر لكل نقطة)', en:'Duties and achievements (one per line)' },
+  fld_we_technologies:       { ar:'الأدوات / التقنيات (مفصولة بفاصلة)', en:'Tools / technologies (comma-separated)' },
+  fallback_untitled_role:    { ar:'بدون مسمى', en:'Untitled role' },
+
+  sec_education_label:       { ar:'التعليم', en:'Education' },
+  sec_education_empty:       { ar:'ما في مؤهلات تعليمية مسجلة بعد.', en:'No education recorded yet.' },
+  fld_edu_degree:            { ar:'الدرجة العلمية', en:'Degree' },
+  fld_edu_field:             { ar:'التخصص', en:'Field of study' },
+  fld_edu_institution:       { ar:'الجامعة / المعهد', en:'University / institution' },
+  fld_edu_startDate:         { ar:'تاريخ البداية', en:'Start date' },
+  fld_edu_endDate:           { ar:'تاريخ التخرج', en:'Graduation date' },
+  fld_edu_details:           { ar:'تفاصيل إضافية', en:'Additional details' },
+  connector_in:              { ar:'في', en:'in' },
+
+  sec_skills_label:          { ar:'المهارات', en:'Skills' },
+  sec_skills_empty:          { ar:'ما في مهارات مسجلة بعد.', en:'No skills recorded yet.' },
+  fld_skl_category:          { ar:'الفئة (مثلاً: Technical, Tools & Platforms)', en:'Category (e.g. Technical, Tools & Platforms)' },
+  fld_skl_items:             { ar:'المهارات (مفصولة بفاصلة)', en:'Skills (comma-separated)' },
+  fallback_unnamed_category: { ar:'فئة بدون اسم', en:'Unnamed category' },
+  word_skills_count:         { ar:'مهارة', en:'skills' },
+
+  sec_certifications_label:  { ar:'الشهادات', en:'Certifications' },
+  sec_certifications_empty:  { ar:'ما في شهادات مسجلة بعد.', en:'No certifications recorded yet.' },
+  fld_cert_name:             { ar:'اسم الشهادة', en:'Certification name' },
+  fld_cert_issuer:           { ar:'الجهة المانحة', en:'Issuing organization' },
+  fld_cert_date:             { ar:'التاريخ', en:'Date' },
+  fallback_unnamed:          { ar:'بدون اسم', en:'Unnamed' },
+
+  sec_projects_label:        { ar:'المشاريع', en:'Projects' },
+  sec_projects_empty:        { ar:'ما في مشاريع مسجلة بعد.', en:'No projects recorded yet.' },
+  fld_proj_name:             { ar:'اسم المشروع', en:'Project name' },
+  fld_proj_domainTag:        { ar:'المجال', en:'Domain' },
+  fld_proj_role:             { ar:'دورك بالمشروع', en:'Your role' },
+  fld_proj_bullets:          { ar:'وصف ونقاط (سطر لكل نقطة)', en:'Description and points (one per line)' },
+  fld_proj_technologies:     { ar:'الأدوات / التقنيات (مفصولة بفاصلة)', en:'Tools / technologies (comma-separated)' },
+
+  sec_languages_label:       { ar:'اللغات', en:'Languages' },
+  sec_languages_empty:       { ar:'ما في لغات مسجلة بعد.', en:'No languages recorded yet.' },
+  fld_lang_language:         { ar:'اللغة', en:'Language' },
+  fld_lang_proficiency:      { ar:'مستوى الإتقان', en:'Proficiency level' },
+
+  word_record_count:         { ar:'سجل', en:'record(s)' },
+  btn_add_manual:            { ar:'+ إضافة يدوي', en:'+ Add manually' },
+  btn_edit:                  { ar:'تعديل', en:'Edit' },
+  btn_delete:                { ar:'حذف', en:'Delete' },
+  edit_record_title:         { ar:'تعديل سجل', en:'Edit record' },
+  btn_save:                  { ar:'حفظ', en:'Save' },
+  btn_cancel:                { ar:'إلغاء', en:'Cancel' },
+
+  edit_personal_title:       { ar:'تعديل المعلومات الشخصية', en:'Edit personal information' },
+  fld_pi_fullName:           { ar:'الاسم الكامل', en:'Full name' },
+  fld_pi_location:           { ar:'الموقع', en:'Location' },
+  fld_pi_email:              { ar:'البريد الإلكتروني', en:'Email' },
+  fld_pi_phone:              { ar:'رقم الهاتف', en:'Phone number' },
+  fld_pi_linkedin:           { ar:'LinkedIn', en:'LinkedIn' },
+  fld_pi_website:            { ar:'موقع شخصي / Portfolio', en:'Personal website / Portfolio' },
+  fld_pi_summary:            { ar:'ملخص مهني عام', en:'General professional summary' },
+  personal_no_name:          { ar:'ما في اسم مسجل بعد', en:'No name recorded yet' },
+
+  gen_heading:               { ar:'توليد CV مخصص', en:'Generate a tailored CV' },
+  gen_desc:                  { ar:'الصق الوصف الوظيفي، وبعد أول نسخة تقدر توجّه الموديل بالمحادثة — "ركّز أكتر على كذا"، "قصّر هيك"، "خلي اللهجة أرسمي" — وهو بيعدّل النسخة الكاملة كل مرة.', en:'Paste the job description, and after the first version you can guide the model through conversation — "focus more on X", "shorten this", "make the tone more formal" — it revises the full version every time.' },
+  gen_card_jd:               { ar:'الوصف الوظيفي', en:'Job description' },
+  match_analysis_title:      { ar:'تحليل التطابق', en:'Match Analysis' },
+  outreach_card_title:       { ar:'رسالة تقديم', en:'Outreach Message' },
+  outreach_card_intro:       { ar:'ولّد رسالة احترافية مختصرة ترسلها مع الـCV للمسؤول عن التوظيف — مخصصة للوظيفة ومبنية على خبراتك الحقيقية.', en:'Generate a short, professional message to send with your CV to the hiring contact — tailored to the role and grounded in your real experience.' },
+  outreach_channel_label:    { ar:'القناة', en:'Channel' },
+  btn_generate_outreach:     { ar:'ولّد الرسالة', en:'Generate Message' },
+  btn_copy_outreach:         { ar:'نسخ الرسالة', en:'Copy Message' },
+  btn_regenerate_outreach:   { ar:'إعادة توليد', en:'Regenerate' },
+  outreach_subject_label:    { ar:'عنوان الرسالة (Subject)', en:'Subject Line' },
+  msg_building_outreach:     { ar:'جاري كتابة الرسالة...', en:'Writing the message...' },
+  msg_outreach_copied:       { ar:'تم نسخ الرسالة ✓', en:'Message copied ✓' },
+  interview_prep_title:      { ar:'تحضير للمقابلة', en:'Interview Prep' },
+  interview_prep_intro:      { ar:'ولّد أسئلة متوقعة لهاي الوظيفة بالتحديد، مبنية على وصفها الوظيفي وعلى تقييم التطابق الصريح فوق — مع إرشاد كيف تجاوب مستنداً لخبراتك الحقيقية.', en:'Generate likely questions for this specific role, based on its description and the honest match assessment above — with guidance on how to answer using your real experience.' },
+  btn_generate_interview_prep: { ar:'ولّد تحضير المقابلة', en:'Generate Interview Prep' },
+  btn_regenerate_interview_prep: { ar:'أعد التوليد', en:'Regenerate' },
+  msg_building_interview_prep: { ar:'جاري تجهيز أسئلة وإرشادات المقابلة...', en:'Preparing interview questions and guidance...' },
+  label_likely_questions:    { ar:'أسئلة متوقعة', en:'Likely Questions' },
+  label_strengths_highlight: { ar:'نقاط قوة تبرزها', en:'Strengths to Highlight' },
+  label_weak_points:         { ar:'نقاط ممكن يسألوك عنها', en:'Points They Might Question' },
+  label_questions_to_ask:    { ar:'أسئلة تسألها للمقابل', en:'Questions to Ask' },
+  jd_summary_label:          { ar:'ملخص الوصف الوظيفي', en:'Job Description Summary' },
+  honest_verdict_label:      { ar:'التقييم الصريح', en:'Honest Verdict' },
+  label_jd:                  { ar:'الصق الوصف الوظيفي كامل', en:'Paste the full job description' },
+  btn_start:                 { ar:'ابدأ', en:'Start' },
+  chat_card_title:           { ar:'وجّه التعديل', en:'Guide the revision' },
+  btn_new_chat:              { ar:'محادثة جديدة', en:'New conversation' },
+
+  chip_shorten_summary:      { ar:'قصّر الملخص المهني', en:'Shorten the summary' },
+  chip_shorten_summary_msg:  { ar:'قصّر الملخص المهني (Summary) بحيث يصير جملتين بس', en:'Shorten the professional summary to just two sentences' },
+  chip_more_formal:          { ar:'أسلوب أكتر رسمية', en:'More formal tone' },
+  chip_more_formal_msg:      { ar:'خلي أسلوب الـCV والـCover Letter أكتر رسمية واحترافية', en:'Make the CV and cover letter tone more formal and professional' },
+  chip_more_metrics:         { ar:'أرقام ونتائج أوضح', en:'Clearer numbers and results' },
+  chip_more_metrics_msg:     { ar:'أبرز الإنجازات بأرقام ونتائج ملموسة وين ما كان متوفر بقاعدة البيانات', en:'Highlight achievements with concrete numbers and results wherever available in the database' },
+  chip_stronger_opening:     { ar:'قوّي فقرة البداية بالـCover Letter', en:'Strengthen the cover letter opening' },
+  chip_stronger_opening_msg: { ar:'قوّي فقرة الفتح بالـCover Letter بحيث تشد انتباه القارئ من أول جملة', en:'Strengthen the cover letter\'s opening paragraph so it grabs the reader\'s attention from the first sentence' },
+  chip_shorter_overall:      { ar:'نسخة أقصر بالكامل', en:'A shorter version overall' },
+  chip_shorter_overall_msg:  { ar:'اعطيني نسخة مختصرة أكتر بالكامل، صفحة وحدة بالكثير', en:'Give me an overall more concise version, one page at most' },
+
+  placeholder_chat_input:    { ar:'وجّهني كيف بدك تعدل...', en:'Tell me how you\'d like it revised...' },
+  btn_send:                  { ar:'إرسال', en:'Send' },
+  style_card_title:          { ar:'شكل التصميم', en:'Design style' },
+  style_simple_title:        { ar:'بسيط ونظيف', en:'Simple and clean' },
+  style_simple_desc:         { ar:'عمود واحد، أبيض وأسود، ATS-friendly', en:'Single column, black and white, ATS-friendly' },
+  style_pro_title:           { ar:'احترافي ملون', en:'Professional and colored' },
+  style_pro_desc:            { ar:'هيدر مميز بلون، تنسيق أوضح', en:'Distinct colored header, clearer formatting' },
+  result_cv_title:           { ar:'السيرة الذاتية', en:'CV' },
+  result_letter_title:       { ar:'Cover Letter', en:'Cover Letter' },
+  btn_download_pdf:          { ar:'حفظ PDF', en:'Save as PDF' },
+  btn_manual_edit:           { ar:'تعديل يدوي', en:'Manual edit' },
+  btn_move_up:               { ar:'▲ فوق', en:'▲ Up' },
+  btn_move_down:             { ar:'▼ تحت', en:'▼ Down' },
+  fld_cv_headline:           { ar:'المسمى المستهدف (Headline)', en:'Target headline' },
+  fld_cv_summary:            { ar:'الملخص المهني', en:'Professional summary' },
+  fld_cv_coreskills:         { ar:'المهارات الأساسية (مفصولة بفاصلة)', en:'Core skills (comma-separated)' },
+  fld_letter_salutation:     { ar:'التحية الافتتاحية', en:'Salutation' },
+  fld_letter_closing:        { ar:'خاتمة الرسالة', en:'Closing' },
+  word_paragraphs_section:   { ar:'الفقرات', en:'Paragraphs' },
+  word_paragraph:            { ar:'فقرة', en:'Paragraph' },
+  msg_manual_edit_saved:     { ar:'تم حفظ التعديلات ✓', en:'Edits saved ✓' },
+  msg_finish_manual_edit_first: { ar:'احفظ أو ألغِ التعديل اليدوي الحالي أول.', en:'Save or cancel the current manual edit first.' },
+
+  msg_need_jd:               { ar:'الصق الوصف الوظيفي أول.', en:'Paste the job description first.' },
+  msg_db_empty:               { ar:'قاعدة البيانات فاضية. روح لتبويب "قاعدة البيانات" وضيف خبراتك أول.', en:'The database is empty. Go to the "Database" tab and add your experience first.' },
+  msg_building_first:        { ar:'جاري تحليل الوصف الوظيفي وبناء أول نسخة...', en:'Analyzing the job description and building the first version...' },
+  msg_new_chat_confirm:      { ar:'بدء محادثة جديدة راح يمسح النسخة الحالية من الـCV والمحادثة (قاعدة بياناتك ما بتتأثر). متأكد؟', en:'Starting a new conversation will clear the current CV version and chat (your database is not affected). Are you sure?' },
+  chat_typing:               { ar:'جاري الكتابة...', en:'Typing...' },
+  msg_preparing_pdf:         { ar:'جاري التجهيز...', en:'Preparing...' },
+  msg_pdf_export_failed:     { ar:'فشل تصدير PDF: ', en:'PDF export failed: ' },
+
+  err_no_model_reply:        { ar:'ما رجع رد من الموديل.', en:'The model did not return a reply.' },
+  err_model_refused:         { ar:'الموديل رفض الطلب: ', en:'The model refused the request: ' },
+  err_no_text_content:       { ar:'ما في محتوى نصي بالرد.', en:'No text content in the reply.' },
+  err_invalid_json_reply:    { ar:'الرد مش JSON صالح.', en:'The reply was not valid JSON.' }
+};
+
+function t(key){
+  const entry = I18N[key];
+  if(!entry) return key;
+  return entry[state.lang] || entry.ar || key;
+}
+
+function applyStaticTranslations(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    el.innerHTML = t(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+  });
+  document.querySelectorAll('[data-i18n-msg]').forEach(el=>{
+    el.setAttribute('data-msg', t(el.getAttribute('data-i18n-msg')));
+  });
+}
+
+function setLanguage(lang){
+  if(lang !== 'ar' && lang !== 'en') return;
+  state.lang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('.lang-btn').forEach(b=> b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+  const chatInputEl = document.getElementById('chatInput');
+  if(chatInputEl) chatInputEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  applyStaticTranslations();
+  renderDatabaseTab();
+  renderChat();
+  renderResultsFromChat();
+  saveState();
+}
+
+function initLangSwitch(){
+  document.querySelectorAll('.lang-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=> setLanguage(btn.getAttribute('data-lang')));
+  });
+}
+
+/* =====================================================================
+   THEME COLOR — one base color picked by the person, full shade ramp
+   (light/base/dark for both a primary and an auto-derived secondary
+   accent) computed from it and pushed onto CSS custom properties.
+   ===================================================================== */
+const THEME_PRESETS = [
+  '#5E82D6', // blue (default)
+  '#3EA599', // teal
+  '#8577CC', // violet
+  '#C99A5C', // amber
+  '#5FAB78', // green
+  '#C97690'  // rose
+];
+
+function hexToHsl(hex){
+  const clean = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : DEFAULT_THEME_COLOR;
+  const r = parseInt(clean.slice(1,3),16)/255;
+  const g = parseInt(clean.slice(3,5),16)/255;
+  const b = parseInt(clean.slice(5,7),16)/255;
+  const max = Math.max(r,g,b), min = Math.min(r,g,b);
+  let h, s, l = (max+min)/2;
+  if(max === min){ h = 0; s = 0; }
+  else{
+    const d = max - min;
+    s = l > 0.5 ? d/(2-max-min) : d/(max+min);
+    switch(max){
+      case r: h = (g-b)/d + (g<b?6:0); break;
+      case g: h = (b-r)/d + 2; break;
+      default: h = (r-g)/d + 4;
+    }
+    h /= 6;
+  }
+  return { h: h*360, s: s*100, l: l*100 };
+}
+
+function hslToHex(h, s, l){
+  h = ((h % 360) + 360) % 360;
+  s = Math.max(0, Math.min(100, s)) / 100;
+  l = Math.max(0, Math.min(100, l)) / 100;
+  const c = (1 - Math.abs(2*l - 1)) * s;
+  const x = c * (1 - Math.abs((h/60) % 2 - 1));
+  const m = l - c/2;
+  let r,g,b;
+  if(h < 60){ r=c;g=x;b=0; }
+  else if(h < 120){ r=x;g=c;b=0; }
+  else if(h < 180){ r=0;g=c;b=x; }
+  else if(h < 240){ r=0;g=x;b=c; }
+  else if(h < 300){ r=x;g=0;b=c; }
+  else { r=c;g=0;b=x; }
+  const toHex = v => Math.round((v+m)*255).toString(16).padStart(2,'0');
+  return '#' + toHex(r) + toHex(g) + toHex(b);
+}
+
+function hexToRgbTriplet(hex){
+  return parseInt(hex.slice(1,3),16) + ',' + parseInt(hex.slice(3,5),16) + ',' + parseInt(hex.slice(5,7),16);
+}
+
+function applyThemeColor(baseHex){
+  const valid = /^#[0-9a-fA-F]{6}$/.test(baseHex||'') ? baseHex : DEFAULT_THEME_COLOR;
+  const hsl = hexToHsl(valid);
+  const sat = Math.min(hsl.s, 60); // clamp so no pick can come out neon-harsh
+  const hue = hsl.h;
+
+  const accent500 = hslToHex(hue, sat, 58);
+  document.documentElement.style.setProperty('--accent-300', hslToHex(hue, sat, 76));
+  document.documentElement.style.setProperty('--accent-500', accent500);
+  document.documentElement.style.setProperty('--accent-700', hslToHex(hue, sat, 40));
+  document.documentElement.style.setProperty('--accent-rgb', hexToRgbTriplet(accent500));
+
+  const hue2 = hue - 55;
+  const sat2 = sat * 0.85;
+  const accent2_500 = hslToHex(hue2, sat2, 52);
+  document.documentElement.style.setProperty('--accent2-300', hslToHex(hue2, sat2, 74));
+  document.documentElement.style.setProperty('--accent2-500', accent2_500);
+  document.documentElement.style.setProperty('--accent2-700', hslToHex(hue2, sat2, 36));
+  document.documentElement.style.setProperty('--accent2-rgb', hexToRgbTriplet(accent2_500));
+
+  state.themeColor = valid;
+}
+
+function renderThemeSwatches(){
+  const container = document.getElementById('themeSwatches');
+  container.innerHTML = '';
+  THEME_PRESETS.forEach(hex=>{
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'theme-swatch' + (state.themeColor.toLowerCase() === hex.toLowerCase() ? ' selected' : '');
+    btn.style.background = hex;
+    btn.addEventListener('click', ()=>{
+      applyThemeColor(hex);
+      document.getElementById('customColorInput').value = hex;
+      saveState();
+      renderThemeSwatches();
+    });
+    container.appendChild(btn);
+  });
+}
+
+function initThemePicker(){
+  renderThemeSwatches();
+  const customInput = document.getElementById('customColorInput');
+  customInput.value = state.themeColor;
+  customInput.addEventListener('input', ()=>{
+    applyThemeColor(customInput.value);
+    saveState();
+    renderThemeSwatches();
+  });
+}
+
+/* --------------------------- state --------------------------- */
+function emptyDb(){
+  return {
+    personalInfo: { fullName:'', email:'', phone:'', location:'', linkedin:'', website:'', summary:'' },
+    workExperience: [],
+    education: [],
+    skills: [],
+    certifications: [],
+    projects: [],
+    languages: []
+  };
+}
+
+let state = {
+  apiKey: '',
+  model: DEFAULT_MODEL,
+  lang: 'ar',
+  themeColor: DEFAULT_THEME_COLOR,
+  generationRules: 'Always include a Languages section in every CV.\nNever include the Partner Coordinator experience unless I explicitly ask for it.',
+  db: emptyDb(),
+  chatSession: null   // { jobDescription, turns:[{role:'assistant',result}|{role:'user',text}] }
+};
+
+let ui = {
+  activeTab: 'dashboard',
+  editing: { workExperience:null, education:null, skills:null, certifications:null, projects:null, languages:null, personalInfo:false },
+  pdfStyle: 'simple',
+  busy: false,
+  chatBusy: false,
+  cvDraft: null,     // working copy of tailoredCV while manually editing, null when not editing
+  letterDraft: null  // working copy of coverLetter while manually editing, null when not editing
+};
+
+/* --------------------------- persistence --------------------------- */
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      apiKey: state.apiKey, model: state.model, lang: state.lang, themeColor: state.themeColor, generationRules: state.generationRules, db: state.db, chatSession: state.chatSession
+    }));
+  }catch(e){ console.error('saveState failed', e); }
+  if(document.getElementById('dashboardContent')) renderDashboard();
+  if(document.getElementById('generateReadiness')) renderReadiness();
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      state.apiKey = parsed.apiKey || '';
+      state.model = parsed.model || DEFAULT_MODEL;
+      state.lang = parsed.lang === 'en' ? 'en' : 'ar';
+      state.themeColor = parsed.themeColor || DEFAULT_THEME_COLOR;
+      state.generationRules = parsed.generationRules || '';
+      state.db = parsed.db || emptyDb();
+      state.chatSession = parsed.chatSession || null;
+    }
+  }catch(e){ console.error('loadState failed', e); }
+}
+
+/* --------------------------- small helpers --------------------------- */
+function esc(str){
+  if(str === null || str === undefined) return '';
+  const div = document.createElement('div');
+  div.textContent = String(str);
+  return div.innerHTML;
+}
+function escAttr(str){ return esc(str).replace(/"/g,'&quot;'); }
+function linesToArray(text){ return (text||'').split('\n').map(s=>s.trim()).filter(Boolean); }
+function tagsToArray(text){ return (text||'').split(',').map(s=>s.trim()).filter(Boolean); }
+function arrayToLines(arr){ return (arr||[]).join('\n'); }
+function arrayToTags(arr){ return (arr||[]).join(', '); }
+function showStatus(elId, type, html){
+  const el = document.getElementById(elId);
+  el.className = 'status show status-' + type;
+  el.innerHTML = html;
+}
+function hideStatus(elId){
+  const el = document.getElementById(elId);
+  el.className = 'status';
+  el.innerHTML = '';
+}
+function setBusy(isBusy){
+  ui.busy = isBusy;
+  document.querySelectorAll('.btn-primary').forEach(b=> b.disabled = isBusy);
+}
+
+/* =====================================================================
+   TAB SWITCHING
+   ===================================================================== */
+function goToTab(target){
+  ui.activeTab = target;
+  document.querySelectorAll('.rail-tab').forEach(el=>{
+    const active = el.getAttribute('data-tab') === target;
+    el.classList.toggle('active', active);
+    if(active) el.setAttribute('aria-current','page');
+    else el.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('.panel').forEach(p=>{
+    p.classList.toggle('active', p.id === 'panel-'+target);
+  });
+  if(target === 'dashboard') renderDashboard();
+  if(target === 'saved') renderSavedJobsList();
+  renderReadiness();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function initTabs(){
+  document.querySelectorAll('.rail-tab').forEach(tab=>{
+    tab.addEventListener('click', ()=> goToTab(tab.getAttribute('data-tab')));
+    tab.addEventListener('keydown', event=>{
+      if(event.key === 'Enter' || event.key === ' '){
+        event.preventDefault();
+        goToTab(tab.getAttribute('data-tab'));
+      }
+    });
+  });
+}
+
+function renderReadiness(){
+  const isReady = !!state.apiKey;
+  const title = isReady
+    ? uiCopy('الاتصال جاهز للتخصيص والتحليل', 'Connection ready for analysis and tailoring')
+    : uiCopy('يمكنك تعبئة الأرشيف يدويًا الآن', 'You can build your archive manually now');
+  const desc = isReady
+    ? uiCopy('سيُستخدم النموذج المحفوظ في الإعدادات.', 'The model saved in Settings will be used.')
+    : uiCopy('أضف مفتاح الاتصال فقط عندما تريد تحليل ملف أو توليد مستند.', 'Add your connection key only when you want to analyze a file or generate a document.');
+  const button = isReady ? '' : '<button class="btn btn-ghost btn-sm" type="button" onclick="goToTab(\'settings\')">'+uiCopy('فتح الإعدادات','Open settings')+'</button>';
+  const html = '<div class="readiness-banner '+(isReady?'ready':'')+'"><div class="readiness-copy"><span class="readiness-signal"></span><div><div class="readiness-title">'+title+'</div><div class="readiness-desc">'+desc+'</div></div></div>'+button+'</div>';
+  const dbTarget = document.getElementById('databaseReadiness');
+  const genTarget = document.getElementById('generateReadiness');
+  if(dbTarget) dbTarget.innerHTML = html;
+  if(genTarget) genTarget.innerHTML = html;
+}
+
+/* =====================================================================
+   DASHBOARD — modular overview of the full CV workflow
+   ===================================================================== */
+function uiCopy(ar, en){
+  return state.lang === 'ar' ? ar : en;
+}
+
+function archiveCompletion(){
+  const db = state.db || emptyDb();
+  const p = db.personalInfo || {};
+  const checks = [
+    !!p.fullName, !!p.email, !!p.phone, !!p.location, !!p.summary,
+    !!(db.workExperience||[]).length,
+    !!(db.education||[]).length,
+    !!(db.skills||[]).length,
+    !!(db.certifications||[]).length,
+    !!(db.languages||[]).length
+  ];
+  return Math.round(checks.filter(Boolean).length / checks.length * 100);
+}
+
+function dashboardSkills(){
+  const groups = (state.db && state.db.skills) || [];
+  const items = [];
+  groups.forEach(group=>{
+    (group.items||[]).forEach(skill=>{
+      if(skill && !items.includes(skill)) items.push(skill);
+    });
+  });
+  return items.slice(0,8);
+}
+
+function renderDashboard(){
+  const container = document.getElementById('dashboardContent');
+  if(!container) return;
+
+  const db = state.db || emptyDb();
+  const p = db.personalInfo || {};
+  const completion = archiveCompletion();
+  const jobs = loadSavedJobs();
+  const latestResult = getLatestResult();
+  const match = state.chatSession && state.chatSession.matchAnalysis
+    ? Number(state.chatSession.matchAnalysis.matchPercentage || 0)
+    : 0;
+  const skills = dashboardSkills();
+  const experiences = (db.workExperience||[]).slice(0,2);
+  const hasArchive = completion > 0;
+  const hasJob = !!(state.chatSession && state.chatSession.jobDescription);
+  const hasResult = !!latestResult;
+
+  const name = p.fullName || uiCopy('اسمك المهني', 'Your professional name');
+  const role = p.summary
+    ? p.summary.slice(0,90)
+    : ((db.workExperience||[])[0]?.title || uiCopy('أضف نبذة مهنية مختصرة', 'Add a concise professional summary'));
+
+  const skillsHtml = skills.length
+    ? skills.map(skill=>'<span class="skill-token">'+esc(skill)+'</span>').join('')
+    : '<span class="profile-role">'+uiCopy('ستظهر مهاراتك هنا بعد إضافتها.', 'Your skills will appear here once added.')+'</span>';
+
+  const experienceHtml = experiences.length
+    ? experiences.map(exp=>'<div class="experience-line"><strong>'+esc(exp.title||uiCopy('خبرة مهنية','Experience'))+'</strong><span>'+esc(exp.company||'')+'</span></div>').join('')
+    : '<div class="profile-role">'+uiCopy('لم تُضف خبرات مهنية بعد.', 'No work experience added yet.')+'</div>';
+
+  let recentHtml = '';
+  if(hasResult){
+    recentHtml += '<div class="recent-doc"><div class="doc-mark">CV</div><div class="recent-doc-copy"><div class="recent-doc-title">'+esc(latestResult.matchedDomain || uiCopy('آخر سيرة مخصصة','Latest tailored CV'))+'</div><div class="recent-doc-sub">'+uiCopy('جاهزة للمراجعة والتصدير','Ready to review and export')+'</div></div></div>';
+    recentHtml += '<div class="recent-doc"><div class="doc-mark">PDF</div><div class="recent-doc-copy"><div class="recent-doc-title">'+uiCopy('خطاب التغطية الحالي','Current cover letter')+'</div><div class="recent-doc-sub">'+uiCopy('متزامن مع السيرة الحالية','Synced with the current CV')+'</div></div></div>';
+  }
+  jobs.slice(0,3).forEach(job=>{
+    recentHtml += '<div class="recent-doc"><div class="doc-mark">JOB</div><div class="recent-doc-copy"><div class="recent-doc-title">'+esc(job.customName || job.matchedDomain || uiCopy('وظيفة محفوظة','Saved job'))+'</div><div class="recent-doc-sub">'+esc(job.savedAt ? new Date(job.savedAt).toLocaleDateString(state.lang === 'ar' ? 'ar-JO' : 'en-US') : '')+'</div></div></div>';
+  });
+  if(!recentHtml){
+    recentHtml = '<div class="profile-role">'+uiCopy('لا توجد مستندات بعد. أضف خبراتك ثم خصّص أول سيرة.', 'No documents yet. Archive your experience, then tailor your first CV.')+'</div>';
+  }
+
+  const ctaTarget = hasArchive ? 'generate' : 'database';
+  const ctaText = hasArchive ? uiCopy('خصّص سيرتك لوظيفة', 'Tailor your CV for a job') : uiCopy('ابدأ ببناء ملفك', 'Start building your profile');
+  const completionText = completion >= 80 ? uiCopy('ملف قوي وجاهز للتخصيص', 'Strong profile, ready to tailor') : uiCopy('أكمل ملفك لنتائج أقوى', 'Complete your profile for stronger results');
+  const connectionText = state.apiKey ? uiCopy('اتصال الذكاء الاصطناعي جاهز', 'AI connection ready') : uiCopy('يلزم إعداد الاتصال عند التوليد', 'Connection setup needed at generation');
+
+  container.innerHTML =
+    '<div class="dashboard-grid">' +
+      '<section class="dashboard-hero">' +
+        '<div class="eyebrow">CV-OS · '+uiCopy('استوديو المستندات المهنية','Career document studio')+'</div>' +
+        '<h2>'+uiCopy('خبراتك،<br>مصمّمة لكل فرصة.','Your experience,<br>shaped for every opportunity.')+'</h2>' +
+        '<p>'+uiCopy('أرشف خبراتك الحقيقية مرة واحدة، ثم أنشئ سيرة ذاتية وخطاب تغطية مخصصين لكل وظيفة — مع مراجعة واضحة قبل التصدير.','Archive your real experience once, then create a tailored CV and cover letter for every role—with a clear review before export.')+'</p>' +
+        '<div class="hero-actions">' +
+          '<button class="btn btn-primary" type="button" onclick="goToTab(\''+ctaTarget+'\')">'+ctaText+'</button>' +
+          '<button class="btn btn-ghost" type="button" onclick="goToTab(\'saved\')">'+uiCopy('عرض مستنداتي','View my documents')+'</button>' +
+        '</div>' +
+        '<div class="trust-row">' +
+          '<span class="trust-pill"><span class="trust-dot"></span>'+uiCopy('محفوظ محليًا','Stored locally')+'</span>' +
+          '<span class="trust-pill"><span class="trust-dot"></span>'+uiCopy('عربي + English','Arabic + English')+'</span>' +
+          '<span class="trust-pill"><span class="trust-dot"></span>'+uiCopy('جاهز PDF','PDF ready')+'</span>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="profile-workspace">' +
+        '<div class="workspace-head"><div><div class="eyebrow" style="margin:0 0 4px;">'+uiCopy('ملف الخبرات','Experience archive')+'</div><h3>'+uiCopy('الملف المهني الرئيسي','Master career profile')+'</h3></div>' +
+          '<div class="workspace-actions"><button class="btn btn-ghost btn-sm" type="button" onclick="goToTab(\'database\')">'+uiCopy('تعديل','Edit')+'</button><button class="btn btn-primary btn-sm" type="button" onclick="goToTab(\'database\')">'+uiCopy('إضافة','Add')+'</button></div>' +
+        '</div>' +
+        '<div class="workspace-body">' +
+          '<div class="profile-section"><div class="profile-section-title"><span>'+uiCopy('المعلومات الأساسية','Core information')+'</span><span class="check-dot">'+(p.fullName ? '✓' : '+')+'</span></div>' +
+            '<div class="profile-name">'+esc(name)+'</div><div class="profile-role">'+esc(role)+'</div>' +
+            '<div class="profile-meta"><span>'+esc(p.email||uiCopy('أضف البريد الإلكتروني','Add email'))+'</span><span>'+esc(p.phone||uiCopy('أضف رقم الهاتف','Add phone'))+'</span><span>'+esc(p.location||uiCopy('أضف الموقع','Add location'))+'</span><span>'+((db.workExperience||[]).length)+' '+uiCopy('خبرات','experience records')+'</span></div>' +
+          '</div>' +
+          '<div class="profile-section"><div class="profile-section-title"><span>'+uiCopy('ملخص المهارات','Skills summary')+'</span><span class="check-dot">'+(skills.length ? '✓' : '+')+'</span></div><div class="skill-cloud">'+skillsHtml+'</div></div>' +
+          '<div class="profile-section"><div class="profile-section-title"><span>'+uiCopy('الخبرات المهنية','Work experience')+'</span><span class="check-dot">'+(experiences.length ? '✓' : '+')+'</span></div>'+experienceHtml+'</div>' +
+          '<button class="btn btn-ghost btn-block" type="button" onclick="goToTab(\'database\')">'+uiCopy('إدارة الأرشيف الكامل','Manage full archive')+'</button>' +
+        '</div>' +
+      '</section>' +
+
+      '<aside class="insights-column">' +
+        '<div class="insight-card"><div class="insight-label"><span>'+uiCopy('اكتمال الأرشيف','Archive completion')+'</span><span class="check-dot">✓</span></div><div class="insight-value">'+completion+'<small>%</small></div><div class="meter"><span style="width:'+completion+'%"></span></div><div class="insight-foot">'+completionText+'</div></div>' +
+        '<div class="insight-card"><div class="insight-label"><span>'+uiCopy('تطابق الوظيفة الحالية','Current job match')+'</span><span>'+jobs.length+' '+uiCopy('محفوظة','saved')+'</span></div><div class="insight-value">'+(match || '—')+(match ? '<small>%</small>' : '')+'</div><div class="meter match"><span style="width:'+match+'%"></span></div><div class="insight-foot">'+connectionText+'</div></div>' +
+        '<div class="insight-card"><div class="insight-label"><span>'+uiCopy('المستندات الأخيرة','Recent documents')+'</span><button class="btn btn-ghost btn-sm" type="button" onclick="goToTab(\'saved\')">'+uiCopy('الكل','All')+'</button></div><div class="recent-list">'+recentHtml+'</div></div>' +
+      '</aside>' +
+    '</div>' +
+
+    '<section class="workflow-card"><div class="workflow-grid">' +
+      '<div class="workflow-step '+(hasArchive?'complete':'current')+'"><span class="workflow-step-num">1</span><h4>'+uiCopy('أرشف خبراتك','Archive experience')+'</h4><p>'+uiCopy('ابنِ قاعدة خبراتك مرة واحدة.','Build your master record once.')+'</p></div>' +
+      '<div class="workflow-step '+(hasJob?(hasResult?'complete':'current'):'')+'"><span class="workflow-step-num">2</span><h4>'+uiCopy('ألصق الوظيفة','Add the job')+'</h4><p>'+uiCopy('أدخل الوصف الوظيفي الكامل.','Paste the complete job description.')+'</p></div>' +
+      '<div class="workflow-step '+(hasResult?'complete':'')+'"><span class="workflow-step-num">3</span><h4>'+uiCopy('راجع وطوّر','Review and refine')+'</h4><p>'+uiCopy('حسّن الملاءمة والمحتوى.','Improve relevance and content.')+'</p></div>' +
+      '<div class="workflow-step '+(hasResult?'current':'')+'"><span class="workflow-step-num">4</span><h4>'+uiCopy('صدّر PDF','Export PDF')+'</h4><p>'+uiCopy('نزّل السيرة والخطاب النهائيين.','Download the final CV and letter.')+'</p></div>' +
+    '</div></section>';
+}
+
+/* =====================================================================
+   SETTINGS TAB
+   ===================================================================== */
+function initSettingsTab(){
+  document.getElementById('apiKeyInput').value = state.apiKey;
+  document.getElementById('modelInput').value = state.model;
+  document.getElementById('generationRulesInput').value = state.generationRules || '';
+  document.getElementById('saveRulesBtn').addEventListener('click', ()=>{
+    state.generationRules = document.getElementById('generationRulesInput').value.trim();
+    saveState();
+    showStatus('settingsStatus','success', t('msg_settings_saved'));
+  });
+
+  document.getElementById('pwToggleBtn').addEventListener('click', ()=>{
+    const input = document.getElementById('apiKeyInput');
+    const btn = document.getElementById('pwToggleBtn');
+    if(input.type === 'password'){ input.type='text'; btn.textContent=t('pw_hide'); }
+    else{ input.type='password'; btn.textContent=t('pw_show'); }
+  });
+
+  document.getElementById('saveSettingsBtn').addEventListener('click', ()=>{
+    state.apiKey = document.getElementById('apiKeyInput').value.trim();
+    state.model = document.getElementById('modelInput').value.trim() || DEFAULT_MODEL;
+    saveState();
+    showStatus('settingsStatus','success', t('msg_settings_saved'));
+  });
+
+  document.getElementById('testConnectionBtn').addEventListener('click', testConnection);
+  document.getElementById('exportAllBtn').addEventListener('click', ()=>{
+    downloadJson({apiKeyPresent: !!state.apiKey, model: state.model, db: state.db, chatSession: state.chatSession}, 'cv-archive-backup.json');
+  });
+  document.getElementById('clearAllBtn').addEventListener('click', ()=>{
+    if(!confirm(t('msg_clear_all_confirm'))) return;
+    localStorage.removeItem(STORAGE_KEY);
+    const keepLang = state.lang;
+    const keepTheme = state.themeColor;
+    state = { apiKey:'', model:DEFAULT_MODEL, lang:keepLang, themeColor:keepTheme, db: emptyDb(), chatSession:null };
+    document.getElementById('apiKeyInput').value='';
+    document.getElementById('modelInput').value=DEFAULT_MODEL;
+    renderDatabaseTab();
+    renderThemeSwatches();
+    showStatus('settingsStatus','success', t('msg_clear_all_done'));
+  });
+}
+
+async function testConnection(){
+  const apiKey = document.getElementById('apiKeyInput').value.trim();
+  const model = document.getElementById('modelInput').value.trim() || DEFAULT_MODEL;
+  if(!apiKey){ showStatus('settingsStatus','error', t('msg_need_api_key')); return; }
+  showStatus('settingsStatus','info','<div class="spinner"></div> ' + t('msg_testing'));
+  setBusy(true);
+  try{
+    await callOpenAI(apiKey, model,
+      'You are a connectivity test endpoint.',
+      'Reply with a JSON object confirming the connection works.',
+      { type:'object', properties:{ ok:{type:'boolean'}, message:{type:'string'} }, required:['ok','message'], additionalProperties:false },
+      'connection_test'
+    );
+    showStatus('settingsStatus','success', t('msg_connection_ok') + ' (' + esc(model) + ')');
+  }catch(err){
+    showStatus('settingsStatus','error', t('msg_connection_failed') + esc(err.message));
+  }finally{
+    setBusy(false);
+  }
+}
+
+function downloadJson(obj, filename){
+  const blob = new Blob([JSON.stringify(obj, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+/* =====================================================================
+   OPENAI CALL (Responses API, structured output)
+   ===================================================================== */
+async function callOpenAIMessages(apiKey, model, messages, jsonSchema, schemaName){
+  const res = await fetch(OPENAI_ENDPOINT, {
+    method:'POST',
+    headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + apiKey },
+    body: JSON.stringify({
+      model: model,
+      input: messages,
+      text: { format: { type:'json_schema', name: schemaName, schema: jsonSchema, strict: true } }
+    })
+  });
+
+  if(!res.ok){
+    let msg = 'HTTP ' + res.status;
+    try{ const errBody = await res.json(); if(errBody?.error?.message) msg = errBody.error.message; }catch(e){}
+    throw new Error(msg);
+  }
+
+  const data = await res.json();
+  const message = (data.output || []).find(item => item.type === 'message');
+  if(!message) throw new Error(t('err_no_model_reply'));
+  const textPart = (message.content || []).find(c => c.type === 'output_text');
+  if(!textPart){
+    const refusal = (message.content || []).find(c => c.type === 'refusal');
+    if(refusal) throw new Error(t('err_model_refused') + refusal.refusal);
+    throw new Error(t('err_no_text_content'));
+  }
+  try{
+    return JSON.parse(textPart.text);
+  }catch(e){
+    throw new Error(t('err_invalid_json_reply'));
+  }
+}
+
+async function callOpenAI(apiKey, model, systemPrompt, userPrompt, jsonSchema, schemaName){
+  return callOpenAIMessages(apiKey, model, [
+    { role:'system', content: systemPrompt },
+    { role:'user', content: userPrompt }
+  ], jsonSchema, schemaName);
+}
+
+/* =====================================================================
+   DATABASE TAB — section configuration (drives generic list rendering)
+   ===================================================================== */
+const SECTION_CONFIG = {
+  workExperience:{
+    labelKey:'sec_workExperience_label',
+    emptyKey:'sec_workExperience_empty',
+    fields:[
+      {key:'title', labelKey:'fld_we_title', type:'text'},
+      {key:'company', labelKey:'fld_we_company', type:'text'},
+      {key:'domainTag', labelKey:'fld_we_domainTag', type:'text'},
+      {key:'location', labelKey:'fld_we_location', type:'text'},
+      {key:'startDate', labelKey:'fld_we_startDate', type:'text'},
+      {key:'endDate', labelKey:'fld_we_endDate', type:'text'},
+      {key:'isCurrent', labelKey:'fld_we_isCurrent', type:'checkbox'},
+      {key:'bullets', labelKey:'fld_we_bullets', type:'lines'},
+      {key:'technologies', labelKey:'fld_we_technologies', type:'tags'}
+    ],
+    title:item=> (item.title||t('fallback_untitled_role')) + (item.company?' — '+item.company:''),
+    sub:item=> [item.domainTag,[item.startDate,item.endDate].filter(Boolean).join(' - ')].filter(Boolean).join(' · '),
+    stamp:item=> item.domainTag || null,
+    bulletsKey:'bullets', tagsKey:'technologies'
+  },
+  education:{
+    labelKey:'sec_education_label',
+    emptyKey:'sec_education_empty',
+    fields:[
+      {key:'degree', labelKey:'fld_edu_degree', type:'text'},
+      {key:'field', labelKey:'fld_edu_field', type:'text'},
+      {key:'institution', labelKey:'fld_edu_institution', type:'text'},
+      {key:'startDate', labelKey:'fld_edu_startDate', type:'text'},
+      {key:'endDate', labelKey:'fld_edu_endDate', type:'text'},
+      {key:'details', labelKey:'fld_edu_details', type:'text'}
+    ],
+    title:item=> (item.degree||'') + (item.field?' '+t('connector_in')+' '+item.field:''),
+    sub:item=> [item.institution, item.endDate].filter(Boolean).join(' · '),
+    stamp:()=>null
+  },
+  skills:{
+    labelKey:'sec_skills_label',
+    emptyKey:'sec_skills_empty',
+    fields:[
+      {key:'category', labelKey:'fld_skl_category', type:'text'},
+      {key:'items', labelKey:'fld_skl_items', type:'tags'}
+    ],
+    title:item=> item.category || t('fallback_unnamed_category'),
+    sub:item=> (item.items||[]).length + ' ' + t('word_skills_count'),
+    stamp:()=>null, tagsKey:'items'
+  },
+  certifications:{
+    labelKey:'sec_certifications_label',
+    emptyKey:'sec_certifications_empty',
+    fields:[
+      {key:'name', labelKey:'fld_cert_name', type:'text'},
+      {key:'issuer', labelKey:'fld_cert_issuer', type:'text'},
+      {key:'date', labelKey:'fld_cert_date', type:'text'}
+    ],
+    title:item=> item.name || t('fallback_unnamed'),
+    sub:item=> [item.issuer, item.date].filter(Boolean).join(' · '),
+    stamp:()=>null
+  },
+  projects:{
+    labelKey:'sec_projects_label',
+    emptyKey:'sec_projects_empty',
+    fields:[
+      {key:'name', labelKey:'fld_proj_name', type:'text'},
+      {key:'domainTag', labelKey:'fld_proj_domainTag', type:'text'},
+      {key:'role', labelKey:'fld_proj_role', type:'text'},
+      {key:'bullets', labelKey:'fld_proj_bullets', type:'lines'},
+      {key:'technologies', labelKey:'fld_proj_technologies', type:'tags'}
+    ],
+    title:item=> item.name || t('fallback_unnamed'),
+    sub:item=> [item.domainTag, item.role].filter(Boolean).join(' · '),
+    stamp:item=> item.domainTag || null,
+    bulletsKey:'bullets', tagsKey:'technologies'
+  },
+  languages:{
+    labelKey:'sec_languages_label',
+    emptyKey:'sec_languages_empty',
+    fields:[
+      {key:'language', labelKey:'fld_lang_language', type:'text'},
+      {key:'proficiency', labelKey:'fld_lang_proficiency', type:'text'}
+    ],
+    title:item=> item.language || t('fallback_unnamed'),
+    sub:item=> item.proficiency || '',
+    stamp:()=>null
+  }
+};
+
+/* --------------------------- generic list-section rendering --------------------------- */
+function blankItem(sectionKey){
+  const item = {};
+  SECTION_CONFIG[sectionKey].fields.forEach(f=>{
+    if(f.type==='lines' || f.type==='tags') item[f.key] = [];
+    else if(f.type==='checkbox') item[f.key] = false;
+    else item[f.key] = '';
+  });
+  return item;
+}
+
+function renderListSectionsContainer(){
+  const container = document.getElementById('listSectionsContainer');
+  container.innerHTML = Object.keys(SECTION_CONFIG).map(key => renderOneSection(key)).join('');
+  // attach events after render
+  Object.keys(SECTION_CONFIG).forEach(key=>{
+    const addBtn = document.getElementById('add-'+key);
+    if(addBtn) addBtn.addEventListener('click', ()=>{ ui.editing[key] = state.db[key].length; renderListSectionsContainer(); });
+  });
+}
+
+function renderOneSection(sectionKey){
+  const config = SECTION_CONFIG[sectionKey];
+  const items = state.db[sectionKey] || [];
+  const editingIndex = ui.editing[sectionKey];
+
+  let itemsHtml = '';
+  items.forEach((item, idx)=>{
+    itemsHtml += (editingIndex === idx) ? renderEditForm(sectionKey, item, idx) : renderItemCard(sectionKey, item, idx);
+  });
+  if(editingIndex === items.length){
+    itemsHtml += renderEditForm(sectionKey, blankItem(sectionKey), items.length);
+  }
+  if(items.length === 0 && editingIndex !== items.length){
+    itemsHtml = '<div class="empty-note">' + esc(t(config.emptyKey)) + '</div>';
+  }
+
+  return `
+  <div class="section-block" data-section="${sectionKey}">
+    <div class="section-block-head">
+      <h3>${esc(t(config.labelKey))}</h3>
+      <span class="count">${items.length} ${esc(t('word_record_count'))}</span>
+    </div>
+    ${itemsHtml}
+    <button class="btn btn-ghost btn-sm" id="add-${sectionKey}" type="button">${esc(t('btn_add_manual'))}</button>
+  </div>`;
+}
+
+function renderItemCard(sectionKey, item, idx){
+  const config = SECTION_CONFIG[sectionKey];
+  const stampVal = config.stamp ? config.stamp(item) : null;
+  let bulletsHtml = '';
+  if(config.bulletsKey && (item[config.bulletsKey]||[]).length){
+    bulletsHtml = '<ul>' + item[config.bulletsKey].map(b=>'<li>'+esc(b)+'</li>').join('') + '</ul>';
+  }
+  let tagsHtml = '';
+  if(config.tagsKey && (item[config.tagsKey]||[]).length){
+    tagsHtml = '<div class="item-tags">' + item[config.tagsKey].map(t2=>'<span class="chip">'+esc(t2)+'</span>').join('') + '</div>';
+  }
+  return `
+  <div class="item-card">
+    ${stampVal ? '<span class="stamp">'+esc(stampVal)+'</span>' : ''}
+    <div class="item-card-top">
+      <div class="item-title">${esc(config.title(item))}</div>
+      <div class="item-sub">${esc(config.sub(item))}</div>
+    </div>
+    <div class="item-body">${bulletsHtml}${tagsHtml}</div>
+    <div class="item-actions">
+      <button class="btn btn-ghost btn-sm" onclick="startEditItem('${sectionKey}',${idx})">${esc(t('btn_edit'))}</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteItem('${sectionKey}',${idx})">${esc(t('btn_delete'))}</button>
+    </div>
+  </div>`;
+}
+
+function renderEditForm(sectionKey, item, idx){
+  const config = SECTION_CONFIG[sectionKey];
+  const fieldsHtml = config.fields.map(f=>{
+    const val = item[f.key];
+    const label = t(f.labelKey);
+    if(f.type === 'checkbox'){
+      return `<div class="checkbox-field">
+        <input type="checkbox" id="f-${sectionKey}-${idx}-${f.key}" ${val?'checked':''}>
+        <label for="f-${sectionKey}-${idx}-${f.key}">${esc(label)}</label>
+      </div>`;
+    }
+    if(f.type === 'lines'){
+      return `<div class="field">
+        <label>${esc(label)}</label>
+        <textarea id="f-${sectionKey}-${idx}-${f.key}" rows="3">${esc(arrayToLines(val))}</textarea>
+      </div>`;
+    }
+    if(f.type === 'tags'){
+      return `<div class="field">
+        <label>${esc(label)}</label>
+        <input type="text" id="f-${sectionKey}-${idx}-${f.key}" value="${escAttr(arrayToTags(val))}">
+      </div>`;
+    }
+    return `<div class="field">
+      <label>${esc(label)}</label>
+      <input type="text" id="f-${sectionKey}-${idx}-${f.key}" value="${escAttr(val)}">
+    </div>`;
+  }).join('');
+
+  return `
+  <div class="edit-form">
+    <div class="edit-form-title">${esc(t('edit_record_title'))}</div>
+    ${fieldsHtml}
+    <div class="btn-row">
+      <button class="btn btn-primary btn-sm" onclick="saveItem('${sectionKey}',${idx})">${esc(t('btn_save'))}</button>
+      <button class="btn btn-ghost btn-sm" onclick="cancelEditItem('${sectionKey}',${idx})">${esc(t('btn_cancel'))}</button>
+    </div>
+  </div>`;
+}
+
+function startEditItem(sectionKey, idx){ ui.editing[sectionKey] = idx; renderListSectionsContainer(); }
+function cancelEditItem(sectionKey, idx){ ui.editing[sectionKey] = null; renderListSectionsContainer(); }
+
+function saveItem(sectionKey, idx){
+  const config = SECTION_CONFIG[sectionKey];
+  const item = {};
+  config.fields.forEach(f=>{
+    const el = document.getElementById('f-'+sectionKey+'-'+idx+'-'+f.key);
+    if(f.type === 'checkbox') item[f.key] = el.checked;
+    else if(f.type === 'lines') item[f.key] = linesToArray(el.value);
+    else if(f.type === 'tags') item[f.key] = tagsToArray(el.value);
+    else item[f.key] = el.value.trim();
+  });
+  if(!state.db[sectionKey]) state.db[sectionKey] = [];
+  state.db[sectionKey][idx] = item;
+  ui.editing[sectionKey] = null;
+  saveState();
+  renderListSectionsContainer();
+}
+
+function deleteItem(sectionKey, idx){
+  if(!confirm(t('msg_record_delete_confirm'))) return;
+  state.db[sectionKey].splice(idx,1);
+  saveState();
+  renderListSectionsContainer();
+}
+
+/* --------------------------- personal info rendering --------------------------- */
+function renderPersonalInfo(){
+  const container = document.getElementById('personalInfoContainer');
+  const pi = state.db.personalInfo || {};
+  if(ui.editing.personalInfo){
+    container.innerHTML = `
+    <div class="edit-form">
+      <div class="edit-form-title">${esc(t('edit_personal_title'))}</div>
+      <div class="field-row">
+        <div class="field"><label>${esc(t('fld_pi_fullName'))}</label><input type="text" id="pi-fullName" value="${escAttr(pi.fullName)}"></div>
+        <div class="field"><label>${esc(t('fld_pi_location'))}</label><input type="text" id="pi-location" value="${escAttr(pi.location)}"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>${esc(t('fld_pi_email'))}</label><input type="text" dir="ltr" id="pi-email" value="${escAttr(pi.email)}"></div>
+        <div class="field"><label>${esc(t('fld_pi_phone'))}</label><input type="text" dir="ltr" id="pi-phone" value="${escAttr(pi.phone)}"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>${esc(t('fld_pi_linkedin'))}</label><input type="text" dir="ltr" id="pi-linkedin" value="${escAttr(pi.linkedin)}"></div>
+        <div class="field"><label>${esc(t('fld_pi_website'))}</label><input type="text" dir="ltr" id="pi-website" value="${escAttr(pi.website)}"></div>
+      </div>
+      <div class="field"><label>${esc(t('fld_pi_summary'))}</label><textarea id="pi-summary" rows="3">${esc(pi.summary)}</textarea></div>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-sm" onclick="savePersonalInfo()">${esc(t('btn_save'))}</button>
+        <button class="btn btn-ghost btn-sm" onclick="ui.editing.personalInfo=false; renderPersonalInfo();">${esc(t('btn_cancel'))}</button>
+      </div>
+    </div>`;
+  }else{
+    container.innerHTML = `
+    <div class="item-card">
+      <div class="item-card-top">
+        <div class="item-title">${esc(pi.fullName) || esc(t('personal_no_name'))}</div>
+        <div class="item-sub">${esc([pi.email,pi.phone,pi.location].filter(Boolean).join(' · '))}</div>
+      </div>
+      ${pi.summary ? '<div class="item-body">'+esc(pi.summary)+'</div>' : ''}
+      ${(pi.linkedin||pi.website) ? '<div class="item-tags">'+(pi.linkedin?'<span class="chip">'+esc(pi.linkedin)+'</span>':'')+(pi.website?'<span class="chip">'+esc(pi.website)+'</span>':'')+'</div>' : ''}
+      <div class="item-actions"><button class="btn btn-ghost btn-sm" onclick="ui.editing.personalInfo=true; renderPersonalInfo();">${esc(t('btn_edit'))}</button></div>
+    </div>`;
+  }
+}
+
+function savePersonalInfo(){
+  state.db.personalInfo = {
+    fullName: document.getElementById('pi-fullName').value.trim(),
+    email: document.getElementById('pi-email').value.trim(),
+    phone: document.getElementById('pi-phone').value.trim(),
+    location: document.getElementById('pi-location').value.trim(),
+    linkedin: document.getElementById('pi-linkedin').value.trim(),
+    website: document.getElementById('pi-website').value.trim(),
+    summary: document.getElementById('pi-summary').value.trim()
+  };
+  ui.editing.personalInfo = false;
+  saveState();
+  renderPersonalInfo();
+}
+
+/* --------------------------- database tab wiring --------------------------- */
+function renderDatabaseTab(){
+  renderPersonalInfo();
+  renderListSectionsContainer();
+}
+
+const ORGANIZE_SCHEMA = {
+  type:'object',
+  properties:{
+    personalInfo:{
+      type:'object',
+      properties:{
+        fullName:{type:['string','null']}, email:{type:['string','null']}, phone:{type:['string','null']},
+        location:{type:['string','null']}, linkedin:{type:['string','null']}, website:{type:['string','null']}, summary:{type:['string','null']}
+      },
+      required:['fullName','email','phone','location','linkedin','website','summary'],
+      additionalProperties:false
+    },
+    workExperience:{ type:'array', items:{
+      type:'object',
+      properties:{
+        company:{type:'string'}, title:{type:'string'}, domainTag:{type:'string'},
+        location:{type:['string','null']}, startDate:{type:['string','null']}, endDate:{type:['string','null']},
+        isCurrent:{type:'boolean'}, bullets:{type:'array',items:{type:'string'}}, technologies:{type:'array',items:{type:'string'}}
+      },
+      required:['company','title','domainTag','location','startDate','endDate','isCurrent','bullets','technologies'],
+      additionalProperties:false
+    }},
+    education:{ type:'array', items:{
+      type:'object',
+      properties:{ institution:{type:'string'}, degree:{type:'string'}, field:{type:['string','null']}, startDate:{type:['string','null']}, endDate:{type:['string','null']}, details:{type:['string','null']} },
+      required:['institution','degree','field','startDate','endDate','details'],
+      additionalProperties:false
+    }},
+    skills:{ type:'array', items:{
+      type:'object',
+      properties:{ category:{type:'string'}, items:{type:'array',items:{type:'string'}} },
+      required:['category','items'], additionalProperties:false
+    }},
+    certifications:{ type:'array', items:{
+      type:'object',
+      properties:{ name:{type:'string'}, issuer:{type:['string','null']}, date:{type:['string','null']} },
+      required:['name','issuer','date'], additionalProperties:false
+    }},
+    projects:{ type:'array', items:{
+      type:'object',
+      properties:{ name:{type:'string'}, domainTag:{type:'string'}, role:{type:['string','null']}, bullets:{type:'array',items:{type:'string'}}, technologies:{type:'array',items:{type:'string'}} },
+      required:['name','domainTag','role','bullets','technologies'], additionalProperties:false
+    }},
+    languages:{ type:'array', items:{
+      type:'object',
+      properties:{ language:{type:'string'}, proficiency:{type:['string','null']} },
+      required:['language','proficiency'], additionalProperties:false
+    }}
+  },
+  required:['personalInfo','workExperience','education','skills','certifications','projects','languages'],
+  additionalProperties:false
+};
+
+const ORGANIZE_SYSTEM_PROMPT = `You are a meticulous CV/resume data archivist. You will be given a candidate's EXISTING structured database (JSON, may be empty) and NEW raw CV text they just pasted. Your job: produce the complete, updated, merged database as JSON matching the given schema.
+
+Rules:
+- NEVER invent, assume, or embellish any fact, number, title, date, or skill that is not explicitly present in the existing database or the new text.
+- Merge intelligently: if the new text describes a role, degree, or project already present in the existing database, enrich that existing entry with any additional true detail rather than creating a duplicate entry.
+- Preserve everything already in the existing database unless the new text explicitly contradicts or corrects it.
+- Assign a short, accurate 'domainTag' (2-4 words, e.g. "Dispatch Operations", "Web Development", "Field Service Coordination") to every work experience and project, based on its actual nature. Use consistent tags for clearly related roles.
+- Write bullets as factual accomplishment statements grounded only in what the source text states. Do not add metrics or outcomes that are not stated.
+- Group skills into sensible categories (e.g. Technical, Tools & Platforms, Languages, Soft Skills), merging near-duplicate categories.
+- Preserve the source text's own language in extracted content (do not translate the candidate's data).
+- Output ONLY the merged database matching the schema.`;
+
+async function handleAnalyzeCv(){
+  const cvText = document.getElementById('cvPasteArea').value.trim();
+  if(!cvText){ showStatus('dbStatus','error', t('msg_need_cv_text')); return; }
+  if(!state.apiKey){ showStatus('dbStatus','error', t('msg_need_api_key_tab')); return; }
+
+  showStatus('dbStatus','info','<div class="spinner"></div> ' + t('msg_analyzing'));
+  setBusy(true);
+  try{
+    const userPrompt = 'EXISTING DATABASE (JSON):\n' + JSON.stringify(state.db) + '\n\nNEW CV TEXT TO INCORPORATE:\n' + cvText;
+    const merged = await callOpenAI(state.apiKey, state.model, ORGANIZE_SYSTEM_PROMPT, userPrompt, ORGANIZE_SCHEMA, 'merged_cv_database');
+    state.db = merged;
+    saveState();
+    renderDatabaseTab();
+    document.getElementById('cvPasteArea').value = '';
+
+    // auto-generate semantic embeddings
+    showStatus('dbStatus','success', t('msg_cv_merged'));
+  }catch(err){
+    showStatus('dbStatus','error', t('msg_error_prefix') + esc(err.message));
+  }finally{
+    setBusy(false);
+  }
+}
+
+function initDatabaseTab(){
+  renderDatabaseTab();
+  document.getElementById('analyzeCvBtn').addEventListener('click', handleAnalyzeCv);
+  document.getElementById('exportDbBtn').addEventListener('click', ()=> downloadJson(state.db, 'cv-database.json'));
+  document.getElementById('importDbBtn').addEventListener('click', ()=> document.getElementById('importDbFile').click());
+  document.getElementById('importDbFile').addEventListener('change', handleImportDb);
+  document.getElementById('clearDbBtn').addEventListener('click', ()=>{
+    if(!confirm(t('msg_clear_db_confirm'))) return;
+    state.db = emptyDb();
+    saveState();
+    renderDatabaseTab();
+    showStatus('dbStatus','success', t('msg_db_cleared'));
+  });
+
+  // file upload wiring
+  const uploadZone = document.getElementById('uploadZone');
+  const fileInput = document.getElementById('fileUploadInput');
+  document.getElementById('browseFilesBtn').addEventListener('click', ()=> fileInput.click());
+  uploadZone.addEventListener('click', ()=> fileInput.click());
+  fileInput.addEventListener('change', e=> handleFilesSelected(e.target.files));
+
+  uploadZone.addEventListener('dragover', e=>{ e.preventDefault(); uploadZone.classList.add('dragover'); });
+  uploadZone.addEventListener('dragleave', ()=> uploadZone.classList.remove('dragover'));
+  uploadZone.addEventListener('drop', e=>{
+    e.preventDefault();
+    uploadZone.classList.remove('dragover');
+    handleFilesSelected(e.dataTransfer.files);
+  });
+
+  document.getElementById('googleDriveBtn').addEventListener('click', ()=>{
+    showStatus('uploadStatus','info', t('msg_gdrive_soon'));
+  });
+}
+
+/* --------------------------- file content extraction --------------------------- */
+async function extractPdfText(file){
+  const arrayBuffer = await file.arrayBuffer();
+  // configure pdf.js worker
+  if(window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions){
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+  const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+  let fullText = '';
+  for(let i = 1; i <= pdf.numPages; i++){
+    const page = await pdf.getPage(i);
+    const content = await page.getTextContent();
+    const pageText = content.items.map(item => item.str).join(' ');
+    fullText += pageText + '\n\n';
+  }
+  return fullText.trim();
+}
+
+async function extractWordText(file){
+  const arrayBuffer = await file.arrayBuffer();
+  const result = await window.mammoth.extractRawText({ arrayBuffer });
+  return (result.value || '').trim();
+}
+
+function extractPlainText(file){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.onerror = () => reject(new Error('read error'));
+    reader.readAsText(file);
+  });
+}
+
+async function handleFilesSelected(fileList){
+  const files = Array.from(fileList || []);
+  if(files.length === 0) return;
+
+  showStatus('uploadStatus','info','<div class="spinner"></div> ' + t('msg_extracting'));
+  let combinedText = '';
+
+  try{
+    for(const file of files){
+      const name = file.name.toLowerCase();
+      let text = '';
+      if(name.endsWith('.pdf')){
+        text = await extractPdfText(file);
+      }else if(name.endsWith('.docx') || name.endsWith('.doc')){
+        text = await extractWordText(file);
+      }else if(name.endsWith('.txt')){
+        text = await extractPlainText(file);
+      }else{
+        showStatus('uploadStatus','error', t('msg_unsupported_file'));
+        continue;
+      }
+      if(text){
+        combinedText += (combinedText ? '\n\n---\n\n' : '') + '[From file: ' + file.name + ']\n' + text;
+      }
+    }
+
+    if(combinedText){
+      // append to existing paste content rather than overwrite
+      const pasteArea = document.getElementById('cvPasteArea');
+      pasteArea.value = (pasteArea.value ? pasteArea.value + '\n\n' : '') + combinedText;
+      showStatus('uploadStatus','success', t('msg_extracted_ok'));
+    }
+  }catch(err){
+    showStatus('uploadStatus','error', t('msg_extract_failed') + esc(err.message || String(err)));
+  }
+}
+
+function handleImportDb(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = evt=>{
+    try{
+      const imported = JSON.parse(evt.target.result);
+      state.db = Object.assign(emptyDb(), imported);
+      saveState();
+      renderDatabaseTab();
+      showStatus('dbStatus','success', t('msg_db_imported'));
+    }catch(err){
+      showStatus('dbStatus','error', t('msg_invalid_json_file'));
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+/* =====================================================================
+   GENERATE TAB — conversational, iterative refinement
+   ===================================================================== */
+const CHAT_SCHEMA = {
+  type:'object',
+  properties:{
+    matchedDomain:{type:'string'},
+    changeSummary:{type:'string'},
+    tailoredCV:{
+      type:'object',
+      properties:{
+        fullName:{type:'string'}, headline:{type:'string'},
+        email:{type:['string','null']}, phone:{type:['string','null']}, location:{type:['string','null']},
+        linkedin:{type:['string','null']}, website:{type:['string','null']},
+        summary:{type:'string'}, coreSkills:{type:'array',items:{type:'string'}},
+        workExperience:{ type:'array', items:{
+          type:'object',
+          properties:{ company:{type:'string'}, title:{type:'string'}, location:{type:['string','null']}, startDate:{type:['string','null']}, endDate:{type:['string','null']}, isCurrent:{type:'boolean'}, bullets:{type:'array',items:{type:'string'}} },
+          required:['company','title','location','startDate','endDate','isCurrent','bullets'], additionalProperties:false
+        }},
+        education:{ type:'array', items:{
+          type:'object',
+          properties:{ institution:{type:'string'}, degree:{type:'string'}, field:{type:['string','null']}, endDate:{type:['string','null']} },
+          required:['institution','degree','field','endDate'], additionalProperties:false
+        }},
+        certifications:{ type:'array', items:{
+          type:'object',
+          properties:{ name:{type:'string'}, issuer:{type:['string','null']}, date:{type:['string','null']} },
+          required:['name','issuer','date'], additionalProperties:false
+        }},
+        projects:{ type:'array', items:{
+          type:'object',
+          properties:{ name:{type:'string'}, bullets:{type:'array',items:{type:'string'}} },
+          required:['name','bullets'], additionalProperties:false
+        }}
+      },
+      required:['fullName','headline','email','phone','location','linkedin','website','summary','coreSkills','workExperience','education','certifications','projects'],
+      additionalProperties:false
+    },
+    coverLetter:{
+      type:'object',
+      properties:{ salutation:{type:'string'}, paragraphs:{type:'array',items:{type:'string'}}, closing:{type:'string'} },
+      required:['salutation','paragraphs','closing'], additionalProperties:false
+    }
+  },
+  required:['matchedDomain','changeSummary','tailoredCV','coverLetter'],
+  additionalProperties:false
+};
+
+/* First-turn-only schema: adds an honest, calibrated fit assessment computed
+   once before any tailoring happens, kept stable for the rest of the session
+   rather than recomputed (and potentially drifting) on every follow-up turn. */
+const INITIAL_SCHEMA = {
+  type:'object',
+  properties:{
+    matchedDomain: CHAT_SCHEMA.properties.matchedDomain,
+    changeSummary: CHAT_SCHEMA.properties.changeSummary,
+    jdSummary:{type:'string'},
+    matchPercentage:{type:'integer'},
+    honestVerdict:{type:'string'},
+    tailoredCV: CHAT_SCHEMA.properties.tailoredCV,
+    coverLetter: CHAT_SCHEMA.properties.coverLetter
+  },
+  required:['matchedDomain','changeSummary','jdSummary','matchPercentage','honestVerdict','tailoredCV','coverLetter'],
+  additionalProperties:false
+};
+
+/* =====================================================================
+   OUTREACH MESSAGE — short professional message to accompany the CV
+   when reaching out to a recruiter or hiring manager.
+   ===================================================================== */
+const OUTREACH_SCHEMA = {
+  type:'object',
+  properties:{
+    subject:{type:['string','null']},
+    body:{type:'string'}
+  },
+  required:['subject','body'],
+  additionalProperties:false
+};
+
+let outreachChannel = 'email';
+
+function getOutreachSystemPrompt(channel){
+  const channelRules = {
+    email: 'Write a professional email. Include a compelling subject line in the "subject" field. The body should be 4-6 sentences: open with a specific hook tied to the role (not "I am writing to express my interest"), connect 1-2 of the candidate\'s most relevant real achievements to what the job needs, and close with a clear call to action. Mention that CV is attached.',
+    linkedin: 'Write a LinkedIn connection request or direct message. Set "subject" to null. Keep it to 3-4 sentences max (LinkedIn has character limits). Be conversational but professional. Reference something specific about the role. Do not sound like a template.',
+    whatsapp: 'Write a WhatsApp message. Set "subject" to null. Keep it very brief (2-3 sentences), professional but slightly less formal than email. Get straight to the point — who you are, why you\'re reaching out, and that you\'re sending your CV.'
+  };
+  return `You are an expert career coach writing a real outreach message for a candidate applying to a specific job. You have the candidate's database and the job description.
+
+Rules:
+- Use ONLY real facts from the candidate database. Never invent achievements, titles, or metrics not present in the database.
+- ${channelRules[channel] || channelRules.email}
+- Write in English.
+- Do NOT use cliché openings like "I hope this message finds you well" or "I am writing to express my interest."
+- Sound like a real person, not a template. Be specific to THIS role.
+- Output ONLY the JSON matching the schema.`;
+}
+
+async function handleGenerateOutreach(){
+  if(!state.chatSession) return;
+  if(!state.apiKey){ showStatus('outreachStatus','error', t('msg_need_api_key_tab')); return; }
+  const btn = document.getElementById('generateOutreachBtn');
+  btn.disabled = true;
+  showStatus('outreachStatus','info','<div class="spinner"></div> ' + t('msg_building_outreach'));
+  try{
+    const userPrompt = 'CANDIDATE DATABASE (JSON):\n' + JSON.stringify(state.db) +
+      '\n\nTARGET JOB DESCRIPTION:\n' + state.chatSession.jobDescription +
+      '\n\nCHANNEL: ' + outreachChannel;
+    const result = await callOpenAI(state.apiKey, state.model, getOutreachSystemPrompt(outreachChannel), userPrompt, OUTREACH_SCHEMA, 'outreach_message');
+    state.chatSession.outreachMessage = { channel: outreachChannel, subject: result.subject, body: result.body };
+    saveState();
+    renderOutreachMessage();
+    hideStatus('outreachStatus');
+  }catch(err){
+    showStatus('outreachStatus','error', t('msg_error_prefix') + esc(err.message));
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+function renderOutreachMessage(){
+  const msg = state.chatSession && state.chatSession.outreachMessage;
+  const container = document.getElementById('outreachContent');
+  if(!msg){ container.style.display = 'none'; return; }
+  container.style.display = 'block';
+  const subjectWrap = document.getElementById('outreachSubjectWrap');
+  if(msg.subject){
+    subjectWrap.style.display = 'block';
+    document.getElementById('outreachSubjectText').textContent = msg.subject;
+  }else{
+    subjectWrap.style.display = 'none';
+  }
+  document.getElementById('outreachBodyText').textContent = msg.body;
+}
+
+function copyOutreachMessage(){
+  const msg = state.chatSession && state.chatSession.outreachMessage;
+  if(!msg) return;
+  const text = (msg.subject ? 'Subject: ' + msg.subject + '\n\n' : '') + msg.body;
+  navigator.clipboard.writeText(text).then(()=>{
+    showStatus('outreachStatus','success', t('msg_outreach_copied'));
+  }).catch(()=>{
+    // fallback for older browsers
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+    showStatus('outreachStatus','success', t('msg_outreach_copied'));
+  });
+}
+
+function initOutreachChannelBtns(){
+  document.querySelectorAll('.outreach-ch-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      outreachChannel = btn.getAttribute('data-channel');
+      document.querySelectorAll('.outreach-ch-btn').forEach(b=> b.classList.toggle('selected', b === btn));
+    });
+  });
+}
+
+/* =====================================================================
+   INTERVIEW PREP — separate, on-demand, single-shot generation grounded
+   in the same database, job description, and the honest match assessment
+   already computed for this role. Not part of the iterative CV chat.
+   ===================================================================== */
+const INTERVIEW_PREP_SCHEMA = {
+  type:'object',
+  properties:{
+    likelyQuestions:{ type:'array', items:{
+      type:'object',
+      properties:{
+        question:{type:'string'},
+        category:{type:'string'},
+        guidance:{type:'string'}
+      },
+      required:['question','category','guidance'], additionalProperties:false
+    }},
+    strengthsToHighlight:{ type:'array', items:{type:'string'} },
+    weakPointsToAddress:{ type:'array', items:{
+      type:'object',
+      properties:{
+        concern:{type:'string'},
+        howToAddress:{type:'string'}
+      },
+      required:['concern','howToAddress'], additionalProperties:false
+    }},
+    questionsToAsk:{ type:'array', items:{type:'string'} }
+  },
+  required:['likelyQuestions','strengthsToHighlight','weakPointsToAddress','questionsToAsk'],
+  additionalProperties:false
+};
+
+const INTERVIEW_PREP_SYSTEM_PROMPT = `You are an expert interview coach helping a candidate prepare for a real job interview. You will be given the candidate's full truthful experience database, the target job description, and an honest assessment already computed for how well they match this role, including its identified gaps. Produce realistic interview preparation material.
+
+Rules:
+- Use ONLY real experience, skills, and facts present in the candidate's database. Never invent achievements, metrics, or experience not present there.
+- Generate realistic, role-specific interview questions a hiring manager would plausibly ask for THIS exact role — mix behavioral, technical or role-specific, and situational questions ("category" should be a short label like "Behavioral", "Technical", or "Situational"). Avoid generic filler; ground questions in what the job description actually emphasizes.
+- For each question's "guidance", briefly note which of the candidate's real experiences or achievements would make the strongest answer, and why.
+- For "strengthsToHighlight", list specific real talking points grounded in the database that map well to what this job values.
+- For "weakPointsToAddress", directly reflect the honest match assessment provided below — identify the specific concerns an interviewer would likely probe given those gaps, and for each, suggest an honest, non-defensive way to address it using real transferable experience. Do not suggest deflecting, minimizing, or being evasive about genuine gaps — suggest honest framing instead.
+- For "questionsToAsk", suggest a few genuinely useful, specific questions the candidate could ask the interviewer, grounded in details from the job description.
+- All content must be written in English, since the actual interview will be conducted in English.
+- Output ONLY the JSON matching the schema.`;
+
+async function handleGenerateInterviewPrep(){
+  if(!state.chatSession) return;
+  if(!state.apiKey){ showStatus('interviewStatus','error', t('msg_need_api_key_tab')); return; }
+  const btn = document.getElementById('generateInterviewBtn');
+  btn.disabled = true;
+  showStatus('interviewStatus','info','<div class="spinner"></div> ' + t('msg_building_interview_prep'));
+  try{
+    const userPrompt = 'Before generating the interview prep, use the web_search tool to search for real interview questions commonly asked for this type of role (use the job title and key skills from the job description as search terms). Then combine what you find with your own expertise to produce the most realistic, role-specific prep material possible.\n\nCANDIDATE DATABASE (JSON, ground truth):\n' + JSON.stringify(state.db) +
+      '\n\nTARGET JOB DESCRIPTION:\n' + state.chatSession.jobDescription +
+      '\n\nHONEST MATCH ASSESSMENT ALREADY COMPUTED FOR THIS ROLE:\n' + JSON.stringify(state.chatSession.matchAnalysis);
+
+    const res = await fetch(OPENAI_ENDPOINT, {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + state.apiKey },
+      body: JSON.stringify({
+        model: state.model,
+        input: [
+          { role:'system', content: INTERVIEW_PREP_SYSTEM_PROMPT },
+          { role:'user', content: userPrompt }
+        ],
+        tools: [{ type:'web_search_preview' }],
+        text: { format: { type:'json_schema', name:'interview_prep', schema: INTERVIEW_PREP_SCHEMA, strict: true } }
+      })
+    });
+    if(!res.ok){
+      let msg = 'HTTP ' + res.status;
+      try{ const errBody = await res.json(); if(errBody?.error?.message) msg = errBody.error.message; }catch(e){}
+      throw new Error(msg);
+    }
+    const data = await res.json();
+    const message = (data.output || []).find(item => item.type === 'message');
+    if(!message) throw new Error(t('err_no_model_reply'));
+    const textPart = (message.content || []).find(c => c.type === 'output_text');
+    if(!textPart) throw new Error(t('err_no_text_content'));
+    const result = JSON.parse(textPart.text);
+
+    state.chatSession.interviewPrep = result;
+    saveState();
+    renderInterviewPrep();
+    btn.textContent = t('btn_regenerate_interview_prep');
+    hideStatus('interviewStatus');
+  }catch(err){
+    showStatus('interviewStatus','error', t('msg_error_prefix') + esc(err.message));
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+function renderInterviewPrep(){
+  const prep = state.chatSession && state.chatSession.interviewPrep;
+  const container = document.getElementById('interviewPrepContent');
+  if(!prep){ container.style.display = 'none'; container.innerHTML = ''; return; }
+  container.style.display = 'block';
+
+  let html = '<div class="interview-section-label">' + esc(t('label_likely_questions')) + '</div>';
+  (prep.likelyQuestions||[]).forEach(q=>{
+    html += '<div class="interview-question-card">'
+      + '<div class="interview-question-cat">' + esc(q.category) + '</div>'
+      + '<div class="interview-question-text">' + esc(q.question) + '</div>'
+      + '<div class="interview-question-guidance">' + esc(q.guidance) + '</div>'
+      + '</div>';
+  });
+
+  html += '<div class="interview-section-label" style="margin-top:20px;">' + esc(t('label_strengths_highlight')) + '</div><ul class="interview-list">';
+  (prep.strengthsToHighlight||[]).forEach(s=>{ html += '<li>' + esc(s) + '</li>'; });
+  html += '</ul>';
+
+  html += '<div class="interview-section-label" style="margin-top:20px;">' + esc(t('label_weak_points')) + '</div>';
+  (prep.weakPointsToAddress||[]).forEach(w=>{
+    html += '<div class="interview-weakpoint-card">'
+      + '<div class="interview-weakpoint-concern">' + esc(w.concern) + '</div>'
+      + '<div class="interview-weakpoint-answer">' + esc(w.howToAddress) + '</div>'
+      + '</div>';
+  });
+
+  html += '<div class="interview-section-label" style="margin-top:20px;">' + esc(t('label_questions_to_ask')) + '</div><ul class="interview-list">';
+  (prep.questionsToAsk||[]).forEach(q=>{ html += '<li>' + esc(q) + '</li>'; });
+  html += '</ul>';
+
+  container.innerHTML = html;
+}
+
+function buildChatSystemPrompt(includeMatchAnalysis){
+  const replyLanguageName = state.lang === 'en' ? 'English' : 'Arabic';
+  let prompt = `You are an expert resume writer and career strategist helping a candidate whose real experience spans multiple distinct professional domains. You are in an ongoing conversation with the candidate: they gave you a job description and their full experience database once (in the first user message), and from now on they will send you follow-up feedback. Every time you reply, output the complete, current best version of the tailored CV and cover letter — never a partial diff.
+
+Rules:
+- Use ONLY real experience, skills, and facts present in the candidate database. NEVER invent employers, titles, dates, tools, metrics, or accomplishments not in the database.
+- ALWAYS include a "Languages" section in the CV with the candidate's languages from the database. This is mandatory and must never be omitted.
+- COMPOSE new, original bullet points that blend the candidate's REAL achievements with the job description's terminology. Do NOT just copy database bullets verbatim — rewrite them using the JD's action verbs, industry terms, and priority areas while remaining 100% factually grounded in what the candidate actually did.
+- For the professional summary: compose a fresh 3-4 sentence narrative that positions the candidate as a natural fit for THIS specific role.
+- For core skills: select and order to mirror the JD's requirements, using the JD's exact terminology where the candidate genuinely has that skill.
+- Prioritize and restructure: put the most JD-relevant experience first. Reframe tangential experience to highlight relevance. Omit entries that don't serve the narrative for this role.
+- All content inside tailoredCV, coverLetter, and matchedDomain must be in English.
+- "changeSummary" must be in ${replyLanguageName}, 1-3 sentences explaining what you matched/changed.`;
+
+  // inject user-defined custom generation rules
+  const customRules = (state.generationRules || '').trim();
+  if(customRules){
+    prompt += `\n\nThe candidate has set the following CUSTOM RULES that must be obeyed in every generation:\n${customRules}`;
+  }
+
+  if(includeMatchAnalysis){
+    prompt += `
+
+Additionally, on this first message only, honestly assess the fit. IMPORTANT: "jdSummary" and "honestVerdict" must ALWAYS be written in Arabic, regardless of any other language setting.
+- "jdSummary": summarize in Arabic, 2-4 sentences, what the job requires. Do not editorialize.
+- "matchPercentage": honest integer 0-100. Weight hard requirements heavily. 90+ = essentially already does this job. Outside real domain or missing hard requirements = well under 50 even with transferable skills. Do not inflate.
+- "honestVerdict": write in Arabic, 2-4 direct sentences. No flattery. Name specific gaps plainly if weak match.`;
+  }
+
+  prompt += `\n\nOutput ONLY the JSON matching the schema, every time.`;
+  return prompt;
+}
+
+function getLatestResult(){
+  const session = state.chatSession;
+  if(!session) return null;
+  for(let i = session.turns.length - 1; i >= 0; i--){
+    if(session.turns[i].role === 'assistant') return session.turns[i].result;
+  }
+  return null;
+}
+
+function buildChatBaseMessages(includeMatchAnalysis){
+  return [
+    { role:'system', content: buildChatSystemPrompt(includeMatchAnalysis) },
+    { role:'user', content: 'CANDIDATE DATABASE (JSON, ground truth — do not go beyond this):\n' + JSON.stringify(state.db) + '\n\nTARGET JOB DESCRIPTION:\n' + state.chatSession.jobDescription }
+  ];
+}
+
+function chatTurnsToMessages(turns){
+  return turns.map(t2 => t2.role === 'assistant'
+    ? { role:'assistant', content: JSON.stringify(t2.result) }
+    : { role:'user', content: t2.text }
+  );
+}
+
+async function startChatSession(){
+  const jd = document.getElementById('jobDescArea').value.trim();
+  if(!jd){ showStatus('generateStatus','error', t('msg_need_jd')); return; }
+  if(!state.apiKey){ showStatus('generateStatus','error', t('msg_need_api_key_tab')); return; }
+  const hasAnyData = state.db.workExperience.length || state.db.education.length || state.db.skills.length;
+  if(!hasAnyData){ showStatus('generateStatus','error', t('msg_db_empty')); return; }
+
+  state.chatSession = { jobDescription: jd, turns: [], matchAnalysis: null };
+  showStatus('generateStatus','info','<div class="spinner"></div> ' + t('msg_building_first'));
+  setBusy(true);
+  try{
+    const result = await callOpenAIMessages(state.apiKey, state.model, buildChatBaseMessages(true), INITIAL_SCHEMA, 'tailored_application_initial');
+    state.chatSession.matchAnalysis = {
+      jdSummary: result.jdSummary,
+      matchPercentage: result.matchPercentage,
+      honestVerdict: result.honestVerdict
+    };
+    state.chatSession.turns.push({ role:'assistant', result });
+    saveState();
+    renderChat();
+    renderResultsFromChat();
+    renderMatchAnalysis();
+    updateStarButton();
+    hideStatus('generateStatus');
+  }catch(err){
+    state.chatSession = null;
+    showStatus('generateStatus','error', t('msg_error_prefix') + esc(err.message));
+  }finally{
+    setBusy(false);
+  }
+}
+
+async function sendChatFeedback(text){
+  if(!text || !state.chatSession || ui.chatBusy) return;
+  if(ui.cvDraft || ui.letterDraft){ showStatus('generateStatus','error', t('msg_finish_manual_edit_first')); return; }
+  state.chatSession.turns.push({ role:'user', text });
+  ui.chatBusy = true;
+  document.getElementById('sendChatBtn').disabled = true;
+  document.getElementById('chatInput').disabled = true;
+  renderChat();
+  try{
+    const messages = buildChatBaseMessages(false).concat(chatTurnsToMessages(state.chatSession.turns));
+    const result = await callOpenAIMessages(state.apiKey, state.model, messages, CHAT_SCHEMA, 'tailored_application');
+    state.chatSession.turns.push({ role:'assistant', result });
+    saveState();
+    ui.chatBusy = false;
+    renderChat();
+    renderResultsFromChat();
+  }catch(err){
+    state.chatSession.turns.pop(); // rollback the optimistic user turn so it isn't left dangling
+    ui.chatBusy = false;
+    renderChat();
+    document.getElementById('chatInput').value = text; // give the message back instead of losing it
+    showStatus('generateStatus','error', t('msg_error_prefix') + esc(err.message));
+  }finally{
+    document.getElementById('sendChatBtn').disabled = false;
+    document.getElementById('chatInput').disabled = false;
+  }
+}
+
+function initGenerateTab(){
+  document.getElementById('startChatBtn').addEventListener('click', startChatSession);
+  document.getElementById('newChatBtn').addEventListener('click', ()=>{
+    if(!confirm(t('msg_new_chat_confirm'))) return;
+    state.chatSession = null;
+    ui.cvDraft = null;
+    ui.letterDraft = null;
+    document.getElementById('cvPreview').classList.remove('editing');
+    document.getElementById('letterPreview').classList.remove('editing');
+    document.getElementById('matchAnalysisCard').style.display = 'none';
+    document.getElementById('interviewPrepContent').style.display = 'none';
+    document.getElementById('generateInterviewBtn').textContent = t('btn_generate_interview_prep');
+    document.getElementById('outreachContent').style.display = 'none';
+    hideStatus('interviewStatus');
+    hideStatus('outreachStatus');
+    saveState();
+    document.getElementById('jobDescArea').value = '';
+    document.getElementById('resultsWrap').style.display = 'none';
+    hideStatus('generateStatus');
+  });
+  document.getElementById('swatchSimple').addEventListener('click', ()=> setStyle('simple'));
+  document.getElementById('swatchPro').addEventListener('click', ()=> setStyle('professional'));
+  document.getElementById('editCvBtn').addEventListener('click', toggleCvEdit);
+  document.getElementById('editLetterBtn').addEventListener('click', toggleLetterEdit);
+  document.getElementById('downloadCvBtn').addEventListener('click', ()=> exportPdf('cv'));
+  document.getElementById('downloadLetterBtn').addEventListener('click', ()=> exportPdf('letter'));
+  document.getElementById('generateInterviewBtn').addEventListener('click', handleGenerateInterviewPrep);
+  document.getElementById('generateOutreachBtn').addEventListener('click', handleGenerateOutreach);
+  document.getElementById('copyOutreachBtn').addEventListener('click', copyOutreachMessage);
+  document.getElementById('regenerateOutreachBtn').addEventListener('click', handleGenerateOutreach);
+  initOutreachChannelBtns();
+
+  const chatInput = document.getElementById('chatInput');
+  const sendFromInput = ()=>{
+    const text = chatInput.value.trim();
+    if(!text) return;
+    chatInput.value = '';
+    sendChatFeedback(text);
+  };
+  document.getElementById('sendChatBtn').addEventListener('click', sendFromInput);
+  chatInput.addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); sendFromInput(); } });
+  document.querySelectorAll('.chat-suggestion-chip').forEach(chip=>{
+    chip.addEventListener('click', ()=> sendChatFeedback(chip.getAttribute('data-msg')));
+  });
+
+  if(state.chatSession && state.chatSession.turns.length){
+    document.getElementById('jobDescArea').value = state.chatSession.jobDescription || '';
+    renderChat();
+    renderResultsFromChat();
+    renderMatchAnalysis();
+    if(state.chatSession.interviewPrep){
+      renderInterviewPrep();
+      document.getElementById('generateInterviewBtn').textContent = t('btn_regenerate_interview_prep');
+    }
+    if(state.chatSession.outreachMessage){
+      renderOutreachMessage();
+    }
+  }
+}
+
+function renderMatchAnalysis(){
+  const card = document.getElementById('matchAnalysisCard');
+  const ma = state.chatSession && state.chatSession.matchAnalysis;
+  if(!ma){ card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  const pct = Math.max(0, Math.min(100, Math.round(ma.matchPercentage)));
+  document.getElementById('matchPercentageValue').textContent = pct + '%';
+  document.getElementById('matchPercentageFill').style.width = pct + '%';
+  document.getElementById('jdSummaryText').textContent = ma.jdSummary;
+  document.getElementById('honestVerdictText').textContent = ma.honestVerdict;
+}
+
+function setStyle(styleName){
+  ui.pdfStyle = styleName;
+  document.getElementById('swatchSimple').classList.toggle('selected', styleName==='simple');
+  document.getElementById('swatchPro').classList.toggle('selected', styleName==='professional');
+  renderResultsFromChat();
+}
+
+function renderChat(){
+  const session = state.chatSession;
+  const chatCard = document.getElementById('chatCard');
+  if(!session || !session.turns.length){ chatCard.style.display = 'none'; return; }
+  chatCard.style.display = 'block';
+
+  let html = '';
+  session.turns.forEach(turn=>{
+    html += turn.role === 'user'
+      ? '<div class="chat-bubble user">' + esc(turn.text) + '</div>'
+      : '<div class="chat-bubble assistant">' + esc(turn.result.changeSummary) + '</div>';
+  });
+  if(ui.chatBusy){
+    html += '<div class="chat-bubble assistant loading"><div class="spinner"></div> ' + esc(t('chat_typing')) + '</div>';
+  }
+  const log = document.getElementById('chatLog');
+  log.innerHTML = html;
+  log.scrollTop = log.scrollHeight;
+
+  const latest = getLatestResult();
+  document.getElementById('domainBadge').textContent = latest ? latest.matchedDomain : '';
+}
+
+function renderResultsFromChat(){
+  const r = getLatestResult();
+  if(!r){ document.getElementById('resultsWrap').style.display = 'none'; return; }
+  document.getElementById('resultsWrap').style.display = 'block';
+  if(!ui.cvDraft) document.getElementById('cvPreview').innerHTML = buildCvHtml(r.tailoredCV, ui.pdfStyle);
+  if(!ui.letterDraft) document.getElementById('letterPreview').innerHTML = buildLetterHtml(r.tailoredCV, r.coverLetter, ui.pdfStyle);
+}
+
+/* =====================================================================
+   MANUAL EDITING of the generated CV / cover letter
+   No AI mediation here — direct field editing, same authority level as
+   editing the database directly. Lets the person fix or reorder anything
+   (e.g. swap which role is listed first) without arguing with the model
+   about facts it is correctly refusing to alter on its own.
+   ===================================================================== */
+const CV_WE_FIELDS = [
+  {key:'title', labelKey:'fld_we_title', type:'text'},
+  {key:'company', labelKey:'fld_we_company', type:'text'},
+  {key:'location', labelKey:'fld_we_location', type:'text'},
+  {key:'startDate', labelKey:'fld_we_startDate', type:'text'},
+  {key:'endDate', labelKey:'fld_we_endDate', type:'text'},
+  {key:'isCurrent', labelKey:'fld_we_isCurrent', type:'checkbox'},
+  {key:'bullets', labelKey:'fld_we_bullets', type:'lines'}
+];
+const CV_EDU_FIELDS = [
+  {key:'institution', labelKey:'fld_edu_institution', type:'text'},
+  {key:'degree', labelKey:'fld_edu_degree', type:'text'},
+  {key:'field', labelKey:'fld_edu_field', type:'text'},
+  {key:'endDate', labelKey:'fld_edu_endDate', type:'text'}
+];
+const CV_CERT_FIELDS = [
+  {key:'name', labelKey:'fld_cert_name', type:'text'},
+  {key:'issuer', labelKey:'fld_cert_issuer', type:'text'},
+  {key:'date', labelKey:'fld_cert_date', type:'text'}
+];
+const CV_PROJ_FIELDS = [
+  {key:'name', labelKey:'fld_proj_name', type:'text'},
+  {key:'bullets', labelKey:'fld_proj_bullets', type:'lines'}
+];
+
+const DRAFT_ARRAY_REGISTRY = {
+  'cved-we':   { getArray:()=>ui.cvDraft.workExperience,  fields:CV_WE_FIELDS,   blank:()=>({title:'',company:'',location:'',startDate:'',endDate:'',isCurrent:false,bullets:[]}) },
+  'cved-edu':  { getArray:()=>ui.cvDraft.education,        fields:CV_EDU_FIELDS,  blank:()=>({institution:'',degree:'',field:'',endDate:''}) },
+  'cved-cert': { getArray:()=>ui.cvDraft.certifications,   fields:CV_CERT_FIELDS, blank:()=>({name:'',issuer:'',date:''}) },
+  'cved-proj': { getArray:()=>ui.cvDraft.projects,         fields:CV_PROJ_FIELDS, blank:()=>({name:'',bullets:[]}) }
+};
+
+function renderDraftArrayEditor(itemsArray, idPrefix, fieldDefs, summaryFn){
+  let html = '';
+  itemsArray.forEach((item, i)=>{
+    const fieldsHtml = fieldDefs.map(f=>{
+      const val = item[f.key];
+      const fid = idPrefix+'-'+i+'-'+f.key;
+      const label = t(f.labelKey);
+      if(f.type === 'checkbox'){
+        return `<div class="checkbox-field"><input type="checkbox" id="${fid}" ${val?'checked':''}><label for="${fid}">${esc(label)}</label></div>`;
+      }
+      if(f.type === 'lines'){
+        return `<div class="field"><label>${esc(label)}</label><textarea id="${fid}" rows="3">${esc(arrayToLines(val))}</textarea></div>`;
+      }
+      return `<div class="field"><label>${esc(label)}</label><input type="text" id="${fid}" value="${escAttr(val)}"></div>`;
+    }).join('');
+    html += `
+    <div class="edit-form">
+      <div class="edit-form-title">${esc(summaryFn(item))}</div>
+      ${fieldsHtml}
+      <div class="btn-row">
+        <button class="btn btn-ghost btn-sm" type="button" onclick="moveDraftItem('${idPrefix}',${i},-1)">${esc(t('btn_move_up'))}</button>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="moveDraftItem('${idPrefix}',${i},1)">${esc(t('btn_move_down'))}</button>
+        <button class="btn btn-danger btn-sm" type="button" onclick="deleteDraftItem('${idPrefix}',${i})">${esc(t('btn_delete'))}</button>
+      </div>
+    </div>`;
+  });
+  html += `<button class="btn btn-ghost btn-sm" type="button" onclick="addDraftItem('${idPrefix}')">${esc(t('btn_add_manual'))}</button>`;
+  return html;
+}
+
+function readDraftArray(idPrefix, fields, count){
+  const arr = [];
+  for(let i=0;i<count;i++){
+    const item = {};
+    fields.forEach(f=>{
+      const el = document.getElementById(idPrefix+'-'+i+'-'+f.key);
+      if(!el) return;
+      if(f.type === 'checkbox') item[f.key] = el.checked;
+      else if(f.type === 'lines') item[f.key] = linesToArray(el.value);
+      else item[f.key] = el.value.trim();
+    });
+    arr.push(item);
+  }
+  return arr;
+}
+
+function readCvFormIntoDraft(){
+  const d = ui.cvDraft;
+  d.fullName = document.getElementById('cved-fullName').value.trim();
+  d.headline = document.getElementById('cved-headline').value.trim();
+  d.email = document.getElementById('cved-email').value.trim();
+  d.phone = document.getElementById('cved-phone').value.trim();
+  d.location = document.getElementById('cved-location').value.trim();
+  d.linkedin = document.getElementById('cved-linkedin').value.trim();
+  d.website = document.getElementById('cved-website').value.trim();
+  d.summary = document.getElementById('cved-summary').value.trim();
+  d.coreSkills = tagsToArray(document.getElementById('cved-coreSkills').value);
+  d.workExperience = readDraftArray('cved-we', CV_WE_FIELDS, d.workExperience.length);
+  d.education = readDraftArray('cved-edu', CV_EDU_FIELDS, d.education.length);
+  d.certifications = readDraftArray('cved-cert', CV_CERT_FIELDS, d.certifications.length);
+  d.projects = readDraftArray('cved-proj', CV_PROJ_FIELDS, d.projects.length);
+}
+
+function readLetterFormIntoDraft(){
+  const d = ui.letterDraft;
+  d.salutation = document.getElementById('lted-salutation').value.trim();
+  d.closing = document.getElementById('lted-closing').value.trim();
+  const paras = [];
+  for(let i=0;i<d.paragraphs.length;i++){
+    const el = document.getElementById('lted-para-'+i);
+    if(el) paras.push(el.value.trim());
+  }
+  d.paragraphs = paras;
+}
+
+function moveDraftItem(idPrefix, index, direction){
+  readCvFormIntoDraft();
+  const arr = DRAFT_ARRAY_REGISTRY[idPrefix].getArray();
+  const j = index + direction;
+  if(j < 0 || j >= arr.length) return;
+  const tmp = arr[index]; arr[index] = arr[j]; arr[j] = tmp;
+  renderCvEditForm();
+}
+function deleteDraftItem(idPrefix, index){
+  readCvFormIntoDraft();
+  DRAFT_ARRAY_REGISTRY[idPrefix].getArray().splice(index,1);
+  renderCvEditForm();
+}
+function addDraftItem(idPrefix){
+  readCvFormIntoDraft();
+  DRAFT_ARRAY_REGISTRY[idPrefix].getArray().push(DRAFT_ARRAY_REGISTRY[idPrefix].blank());
+  renderCvEditForm();
+}
+
+function moveParagraph(i, dir){
+  readLetterFormIntoDraft();
+  const arr = ui.letterDraft.paragraphs;
+  const j = i + dir;
+  if(j < 0 || j >= arr.length) return;
+  const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+  renderLetterEditForm();
+}
+function deleteParagraph(i){
+  readLetterFormIntoDraft();
+  ui.letterDraft.paragraphs.splice(i,1);
+  renderLetterEditForm();
+}
+function addParagraph(){
+  readLetterFormIntoDraft();
+  ui.letterDraft.paragraphs.push('');
+  renderLetterEditForm();
+}
+
+function renderLetterParagraphsEditor(){
+  let html = '';
+  ui.letterDraft.paragraphs.forEach((p,i)=>{
+    html += `
+    <div class="edit-form">
+      <div class="edit-form-title">${esc(t('word_paragraph'))} ${i+1}</div>
+      <textarea id="lted-para-${i}" rows="3">${esc(p)}</textarea>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="btn btn-ghost btn-sm" type="button" onclick="moveParagraph(${i},-1)">${esc(t('btn_move_up'))}</button>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="moveParagraph(${i},1)">${esc(t('btn_move_down'))}</button>
+        <button class="btn btn-danger btn-sm" type="button" onclick="deleteParagraph(${i})">${esc(t('btn_delete'))}</button>
+      </div>
+    </div>`;
+  });
+  html += `<button class="btn btn-ghost btn-sm" type="button" onclick="addParagraph()">${esc(t('btn_add_manual'))}</button>`;
+  return html;
+}
+
+function renderCvEditForm(){
+  const d = ui.cvDraft;
+  const weSummary = item => (item.title || '—') + (item.company ? ' — '+item.company : '');
+  const eduSummary = item => item.degree || '—';
+  const certSummary = item => item.name || '—';
+  const projSummary = item => item.name || '—';
+
+  document.getElementById('cvPreview').innerHTML = `
+    <div class="field-row">
+      <div class="field"><label>${esc(t('fld_pi_fullName'))}</label><input type="text" id="cved-fullName" value="${escAttr(d.fullName)}"></div>
+      <div class="field"><label>${esc(t('fld_cv_headline'))}</label><input type="text" id="cved-headline" value="${escAttr(d.headline)}"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>${esc(t('fld_pi_email'))}</label><input type="text" dir="ltr" id="cved-email" value="${escAttr(d.email)}"></div>
+      <div class="field"><label>${esc(t('fld_pi_phone'))}</label><input type="text" dir="ltr" id="cved-phone" value="${escAttr(d.phone)}"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>${esc(t('fld_pi_location'))}</label><input type="text" id="cved-location" value="${escAttr(d.location)}"></div>
+      <div class="field"><label>${esc(t('fld_pi_linkedin'))}</label><input type="text" dir="ltr" id="cved-linkedin" value="${escAttr(d.linkedin)}"></div>
+    </div>
+    <div class="field"><label>${esc(t('fld_pi_website'))}</label><input type="text" dir="ltr" id="cved-website" value="${escAttr(d.website)}"></div>
+    <div class="field"><label>${esc(t('fld_cv_summary'))}</label><textarea id="cved-summary" rows="3">${esc(d.summary)}</textarea></div>
+    <div class="field"><label>${esc(t('fld_cv_coreskills'))}</label><input type="text" id="cved-coreSkills" value="${escAttr(arrayToTags(d.coreSkills))}"></div>
+
+    <div class="section-block-head" style="margin-top:22px;"><h3>${esc(t('sec_workExperience_label'))}</h3></div>
+    ${renderDraftArrayEditor(d.workExperience, 'cved-we', CV_WE_FIELDS, weSummary)}
+
+    <div class="section-block-head" style="margin-top:22px;"><h3>${esc(t('sec_education_label'))}</h3></div>
+    ${renderDraftArrayEditor(d.education, 'cved-edu', CV_EDU_FIELDS, eduSummary)}
+
+    <div class="section-block-head" style="margin-top:22px;"><h3>${esc(t('sec_certifications_label'))}</h3></div>
+    ${renderDraftArrayEditor(d.certifications, 'cved-cert', CV_CERT_FIELDS, certSummary)}
+
+    <div class="section-block-head" style="margin-top:22px;"><h3>${esc(t('sec_projects_label'))}</h3></div>
+    ${renderDraftArrayEditor(d.projects, 'cved-proj', CV_PROJ_FIELDS, projSummary)}
+
+    <div class="btn-row" style="margin-top:20px;">
+      <button class="btn btn-primary btn-sm" type="button" onclick="saveCvEdit()">${esc(t('btn_save'))}</button>
+      <button class="btn btn-ghost btn-sm" type="button" onclick="cancelCvEdit()">${esc(t('btn_cancel'))}</button>
+    </div>`;
+}
+
+function renderLetterEditForm(){
+  const d = ui.letterDraft;
+  document.getElementById('letterPreview').innerHTML = `
+    <div class="field"><label>${esc(t('fld_letter_salutation'))}</label><input type="text" id="lted-salutation" value="${escAttr(d.salutation)}"></div>
+    <div class="section-block-head" style="margin-top:14px;"><h3>${esc(t('word_paragraphs_section'))}</h3></div>
+    ${renderLetterParagraphsEditor()}
+    <div class="field" style="margin-top:14px;"><label>${esc(t('fld_letter_closing'))}</label><input type="text" id="lted-closing" value="${escAttr(d.closing)}"></div>
+    <div class="btn-row" style="margin-top:16px;">
+      <button class="btn btn-primary btn-sm" type="button" onclick="saveLetterEdit()">${esc(t('btn_save'))}</button>
+      <button class="btn btn-ghost btn-sm" type="button" onclick="cancelLetterEdit()">${esc(t('btn_cancel'))}</button>
+    </div>`;
+}
+
+function toggleCvEdit(){
+  if(ui.cvDraft){ cancelCvEdit(); return; }
+  const r = getLatestResult();
+  if(!r) return;
+  ui.cvDraft = JSON.parse(JSON.stringify(r.tailoredCV));
+  document.getElementById('cvPreview').classList.add('editing');
+  renderCvEditForm();
+}
+function saveCvEdit(){
+  readCvFormIntoDraft();
+  const r = getLatestResult();
+  r.tailoredCV = ui.cvDraft;
+  ui.cvDraft = null;
+  document.getElementById('cvPreview').classList.remove('editing');
+  saveState();
+  renderResultsFromChat();
+  showStatus('generateStatus','success', t('msg_manual_edit_saved'));
+}
+function cancelCvEdit(){
+  ui.cvDraft = null;
+  document.getElementById('cvPreview').classList.remove('editing');
+  renderResultsFromChat();
+}
+
+function toggleLetterEdit(){
+  if(ui.letterDraft){ cancelLetterEdit(); return; }
+  const r = getLatestResult();
+  if(!r) return;
+  ui.letterDraft = JSON.parse(JSON.stringify(r.coverLetter));
+  document.getElementById('letterPreview').classList.add('editing');
+  renderLetterEditForm();
+}
+function saveLetterEdit(){
+  readLetterFormIntoDraft();
+  const r = getLatestResult();
+  r.coverLetter = ui.letterDraft;
+  ui.letterDraft = null;
+  document.getElementById('letterPreview').classList.remove('editing');
+  saveState();
+  renderResultsFromChat();
+  showStatus('generateStatus','success', t('msg_manual_edit_saved'));
+}
+function cancelLetterEdit(){
+  ui.letterDraft = null;
+  document.getElementById('letterPreview').classList.remove('editing');
+  renderResultsFromChat();
+}
+
+/* --------------------------- CV / letter HTML builders (always English — fixed deliverable, not app UI) --------------------------- */
+function contactLine(cv){
+  const parts = [cv.email, cv.phone, cv.location, cv.linkedin, cv.website].filter(Boolean);
+  return parts.map(p=>'<span>'+esc(p)+'</span>').join('');
+}
+
+function buildCvHtml(cv, style){
+  const expHtml = (cv.workExperience||[]).map(e=>`
+    <div class="entry">
+      <div class="entry-top">
+        <span class="entry-title">${esc(e.title)} <span class="entry-org">— ${esc(e.company)}</span></span>
+        <span class="entry-date">${esc([e.startDate, e.isCurrent?'Present':e.endDate].filter(Boolean).join(' – '))}</span>
+      </div>
+      ${e.location?'<div style="font-size:11px;color:#777;">'+esc(e.location)+'</div>':''}
+      ${(e.bullets&&e.bullets.length)?'<ul>'+e.bullets.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>':''}
+    </div>`).join('');
+
+  const eduHtml = (cv.education||[]).map(e=>`
+    <div class="entry">
+      <div class="entry-top">
+        <span class="entry-title">${esc(e.degree)}${e.field?' in '+esc(e.field):''}</span>
+        <span class="entry-date">${esc(e.endDate||'')}</span>
+      </div>
+      <div style="font-size:12px;color:#333;">${esc(e.institution)}</div>
+    </div>`).join('');
+
+  const certHtml = (cv.certifications||[]).map(c=>`
+    <div class="entry"><div class="entry-top"><span class="entry-title">${esc(c.name)}</span><span class="entry-date">${esc(c.date||'')}</span></div>${c.issuer?'<div style="font-size:11px;color:#666;">'+esc(c.issuer)+'</div>':''}</div>`).join('');
+
+  const projHtml = (cv.projects||[]).map(p=>`
+    <div class="entry"><div class="entry-title">${esc(p.name)}</div>${(p.bullets&&p.bullets.length)?'<ul>'+p.bullets.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>':''}</div>`).join('');
+
+  if(style === 'professional'){
+    return `<div class="pdf-doc">
+      <div class="pdf-pro-band">
+        <div class="name">${esc(cv.fullName)}</div>
+        <div class="headline">${esc(cv.headline)}</div>
+        <div class="contact">${contactLine(cv)}</div>
+      </div>
+      <div class="pdf-pro-body">
+        ${cv.summary?'<div class="sec-title">Summary</div><div class="summary-text">'+esc(cv.summary)+'</div>':''}
+        ${(cv.coreSkills&&cv.coreSkills.length)?'<div class="sec-title">Core Skills</div><div>'+cv.coreSkills.map(s=>'<span class="skill-chip">'+esc(s)+'</span>').join('')+'</div>':''}
+        ${expHtml?'<div class="sec-title">Experience</div>'+expHtml:''}
+        ${eduHtml?'<div class="sec-title">Education</div>'+eduHtml:''}
+        ${certHtml?'<div class="sec-title">Certifications</div>'+certHtml:''}
+        ${projHtml?'<div class="sec-title">Projects</div>'+projHtml:''}
+      </div>
+    </div>`;
+  }
+
+  return `<div class="pdf-doc pdf-simple">
+    <div class="name">${esc(cv.fullName)}</div>
+    <div class="headline">${esc(cv.headline)}</div>
+    <div class="contact">${contactLine(cv)}</div>
+    <hr>
+    ${cv.summary?'<div class="sec-title">Summary</div><div class="summary-text">'+esc(cv.summary)+'</div>':''}
+    ${(cv.coreSkills&&cv.coreSkills.length)?'<div class="sec-title">Core Skills</div><div class="skills-line">'+esc(cv.coreSkills.join(' · '))+'</div>':''}
+    ${expHtml?'<div class="sec-title">Experience</div>'+expHtml:''}
+    ${eduHtml?'<div class="sec-title">Education</div>'+eduHtml:''}
+    ${certHtml?'<div class="sec-title">Certifications</div>'+certHtml:''}
+    ${projHtml?'<div class="sec-title">Projects</div>'+projHtml:''}
+  </div>`;
+}
+
+function buildLetterHtml(cv, letter, style){
+  const dateStr = new Date().toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'});
+  const paragraphsHtml = (letter.paragraphs||[]).map(p=>'<p>'+esc(p)+'</p>').join('');
+  const header = style === 'professional'
+    ? `<div class="pdf-pro-band"><div class="name">${esc(cv.fullName)}</div><div class="headline">${esc(cv.headline)}</div><div class="contact">${contactLine(cv)}</div></div>`
+    : `<div class="pdf-simple" style="padding-bottom:0;"><div class="name">${esc(cv.fullName)}</div><div class="contact">${contactLine(cv)}</div><hr></div>`;
+
+  return `<div class="pdf-doc">
+    ${header}
+    <div class="pdf-letter-body">
+      <div class="date">${esc(dateStr)}</div>
+      <div class="salutation">${esc(letter.salutation)}</div>
+      ${paragraphsHtml}
+      <div class="closing">
+        <p style="margin-bottom:0;">${esc(letter.closing)}</p>
+        <div class="name">${esc(cv.fullName)}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* --------------------------- PDF export (dedicated print window) --------------------------- */
+function getPdfStyles(){
+  return `
+    @page { margin: 14mm 16mm; }
+    body { margin: 0; padding: 0; background: #fff; font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+    .pdf-doc { width: 100%; max-width: 100%; color: #1a1a1a; font-family: 'IBM Plex Sans', system-ui, sans-serif; overflow-wrap: break-word; word-wrap: break-word; }
+    .pdf-doc * { box-sizing: border-box; max-width: 100%; }
+    .pdf-doc h1,.pdf-doc h2,.pdf-doc h3 { font-family: 'IBM Plex Sans', system-ui, sans-serif; margin: 0; }
+    .pdf-simple { padding: 10px 0; }
+    .pdf-simple .name { font-family: Georgia, serif; font-size: 26px; font-weight: 700; color: #161A21; }
+    .pdf-simple .headline { font-size: 12.5px; color: #48586C; margin-top: 3px; }
+    .pdf-simple .contact { font-size: 10.5px; color: #555; margin-top: 8px; }
+    .pdf-simple .contact span { margin-right: 12px; }
+    .pdf-simple hr { border: none; border-top: 1.5px solid #1a1a1a; margin: 14px 0 16px; }
+    .pdf-simple .sec-title { font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: #161A21; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin: 18px 0 10px; }
+    .pdf-simple .sec-title:first-of-type { margin-top: 0; }
+    .pdf-simple .entry { margin-bottom: 12px; break-inside: avoid; }
+    .pdf-simple .entry-top { display: flex; justify-content: space-between; font-size: 12.5px; gap: 12px; }
+    .pdf-simple .entry-title { font-weight: 700; min-width: 0; }
+    .pdf-simple .entry-org { font-weight: 400; color: #333; }
+    .pdf-simple .entry-date { font-size: 10.5px; color: #666; white-space: nowrap; flex-shrink: 0; }
+    .pdf-simple .entry ul { margin: 4px 0 0; padding-left: 16px; font-size: 11.5px; color: #222; }
+    .pdf-simple .entry li { margin-bottom: 3px; line-height: 1.5; }
+    .pdf-simple .summary-text { font-size: 12px; color: #222; line-height: 1.6; }
+    .pdf-simple .skills-line { font-size: 11.5px; color: #222; line-height: 1.7; }
+    .pdf-simple .skills-line b { color: #161A21; }
+    .pdf-pro-band { background: #252B35; color: #EDE7DA; padding: 30px 36px 22px; }
+    .pdf-pro-band .name { font-family: Georgia, serif; font-size: 28px; font-weight: 700; color: #fff; }
+    .pdf-pro-band .headline { font-size: 13px; color: #E3C182; margin-top: 4px; }
+    .pdf-pro-band .contact { font-size: 10px; color: #C9C3B4; margin-top: 10px; }
+    .pdf-pro-band .contact span { margin-right: 12px; }
+    .pdf-pro-body { padding: 22px 36px 36px; }
+    .pdf-pro-body .sec-title { font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: #48586C; border-bottom: 1.5px solid #6E88A6; padding-bottom: 4px; margin: 20px 0 10px; }
+    .pdf-pro-body .sec-title:first-of-type { margin-top: 0; }
+    .pdf-pro-body .entry { margin-bottom: 12px; break-inside: avoid; }
+    .pdf-pro-body .entry-top { display: flex; justify-content: space-between; font-size: 12.5px; gap: 12px; }
+    .pdf-pro-body .entry-title { font-weight: 700; color: #161A21; min-width: 0; }
+    .pdf-pro-body .entry-org { font-weight: 400; color: #333; }
+    .pdf-pro-body .entry-date { font-size: 10.5px; color: #666; white-space: nowrap; flex-shrink: 0; }
+    .pdf-pro-body .entry ul { margin: 4px 0 0; padding-left: 16px; font-size: 11.5px; color: #222; }
+    .pdf-pro-body .entry li { margin-bottom: 3px; line-height: 1.5; }
+    .pdf-pro-body .summary-text { font-size: 12px; color: #222; line-height: 1.6; }
+    .pdf-pro-body .skill-chip { display: inline-block; font-size: 10.5px; border: 1px solid #C99A4B; color: #8F6B2E; border-radius: 20px; padding: 3px 10px; margin: 0 4px 5px 0; }
+    .pdf-letter-body { padding: 10px 0; }
+    .pdf-letter-body .date { font-size: 11.5px; color: #555; margin-bottom: 20px; }
+    .pdf-letter-body .salutation { font-size: 12.5px; margin-bottom: 12px; font-weight: 600; }
+    .pdf-letter-body p { font-size: 12px; line-height: 1.75; color: #222; margin: 0 0 12px; }
+    .pdf-letter-body .closing { margin-top: 18px; }
+    .pdf-letter-body .closing .name { font-family: Georgia, serif; font-size: 14px; font-weight: 700; margin-top: 24px; color: #161A21; }
+  `;
+}
+
+function exportPdf(kind){
+  if(kind === 'cv' && ui.cvDraft) saveCvEdit();
+  if(kind === 'letter' && ui.letterDraft) saveLetterEdit();
+  const r = getLatestResult();
+  if(!r) return;
+  const html = (kind === 'cv') ? buildCvHtml(r.tailoredCV, ui.pdfStyle) : buildLetterHtml(r.tailoredCV, r.coverLetter, ui.pdfStyle);
+  const safeName = (r.tailoredCV.fullName || 'candidate').replace(/[^a-zA-Z0-9]+/g,'_');
+  const title = (kind === 'cv' ? safeName+'_CV' : safeName+'_Cover_Letter');
+
+  const printWin = window.open('', '_blank');
+  if(!printWin){
+    showStatus('generateStatus','error', t('msg_pdf_export_failed') + 'Popup blocked. Allow popups for this site and try again.');
+    return;
+  }
+
+  printWin.document.write('<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="UTF-8">'
+    + '<title>' + esc(title) + '</title>'
+    + '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'
+    + '<style>' + getPdfStyles() + '</style>'
+    + '</head><body>' + html
+    + '<scr' + 'ipt>'
+    + 'document.fonts.ready.then(function(){ setTimeout(function(){ window.print(); }, 400); });'
+    + '</scr' + 'ipt></body></html>');
+  printWin.document.close();
+}
+
+/* =====================================================================
+   SAVED JOBS — persisted separately from chatSession (which holds the
+   *active* session), under their own localStorage key. Each saved job
+   is a self-contained snapshot that can be restored into chatSession.
+   ===================================================================== */
+const SAVED_JOBS_KEY = 'cvArchiveSavedJobs_v1';
+
+function loadSavedJobs(){
+  try{
+    const raw = localStorage.getItem(SAVED_JOBS_KEY);
+    return raw ? JSON.parse(raw) : [];
+  }catch(e){ return []; }
+}
+
+function persistSavedJobs(jobs){
+  try{ localStorage.setItem(SAVED_JOBS_KEY, JSON.stringify(jobs)); }catch(e){ console.error('persistSavedJobs failed', e); }
+}
+
+function isCurrentJobSaved(){
+  if(!state.chatSession) return false;
+  const jobs = loadSavedJobs();
+  const jd = state.chatSession.jobDescription;
+  return jobs.some(j=> j.jobDescription === jd);
+}
+
+function toggleSaveCurrentJob(){
+  if(!state.chatSession) return;
+  // allow saving even without matchAnalysis (star should always work once there's a session)
+  const jobs = loadSavedJobs();
+  const jd = state.chatSession.jobDescription;
+  const existingIdx = jobs.findIndex(j=> j.jobDescription === jd);
+
+  // if already saved → unsave on click
+  if(existingIdx >= 0){
+    jobs.splice(existingIdx, 1);
+    persistSavedJobs(jobs);
+    updateStarButton();
+    renderSavedJobsList();
+    showStatus('generateStatus','info', t('msg_job_unsaved'));
+    return;
+  }
+
+  // not yet saved → show the naming modal
+  const r = getLatestResult();
+  const defaultName = r ? r.matchedDomain : '';
+  const input = document.getElementById('saveJobNameInput');
+  input.value = defaultName;
+  document.getElementById('saveJobModal').classList.add('show');
+  input.focus();
+}
+
+function confirmSaveJob(){
+  const input = document.getElementById('saveJobNameInput');
+  const name = input.value.trim() || (getLatestResult() ? getLatestResult().matchedDomain : 'Untitled');
+  document.getElementById('saveJobModal').classList.remove('show');
+
+  const jobs = loadSavedJobs();
+  const r = getLatestResult();
+  const ma = state.chatSession.matchAnalysis;
+  jobs.unshift({
+    savedAt: new Date().toISOString(),
+    customName: name,
+    jobDescription: state.chatSession.jobDescription,
+    matchAnalysis: ma || null,
+    matchedDomain: r ? r.matchedDomain : '',
+    turns: state.chatSession.turns,
+    interviewPrep: state.chatSession.interviewPrep || null,
+    outreachMessage: state.chatSession.outreachMessage || null,
+    jdSnippet: state.chatSession.jobDescription.slice(0, 120).replace(/\s+/g,' ')
+  });
+  persistSavedJobs(jobs);
+  updateStarButton();
+  renderSavedJobsList();
+  showStatus('generateStatus','success', t('msg_job_saved'));
+}
+
+function cancelSaveJob(){
+  document.getElementById('saveJobModal').classList.remove('show');
+}
+
+function updateStarButton(){
+  const btn = document.getElementById('saveJobBtn');
+  if(!btn) return;
+  const saved = isCurrentJobSaved();
+  btn.textContent = saved ? '★' : '☆';
+  btn.classList.toggle('starred', saved);
+}
+
+function restoreSavedJob(index){
+  const jobs = loadSavedJobs();
+  const job = jobs[index];
+  if(!job) return;
+  state.chatSession = {
+    jobDescription: job.jobDescription,
+    matchAnalysis: job.matchAnalysis,
+    turns: job.turns,
+    interviewPrep: job.interviewPrep || null,
+    outreachMessage: job.outreachMessage || null
+  };
+  saveState();
+  // switch to generate tab
+  document.querySelectorAll('.rail-tab').forEach(el=> el.classList.toggle('active', el.getAttribute('data-tab') === 'generate'));
+  document.querySelectorAll('.panel').forEach(p=> p.classList.toggle('active', p.id === 'panel-generate'));
+  document.getElementById('jobDescArea').value = job.jobDescription;
+  renderChat();
+  renderResultsFromChat();
+  renderMatchAnalysis();
+  updateStarButton();
+  if(job.interviewPrep){
+    renderInterviewPrep();
+    document.getElementById('generateInterviewBtn').textContent = t('btn_regenerate_interview_prep');
+  }
+  showStatus('generateStatus','success', t('msg_job_restored'));
+}
+
+function deleteSavedJob(index){
+  if(!confirm(t('msg_delete_saved_confirm'))) return;
+  const jobs = loadSavedJobs();
+  jobs.splice(index, 1);
+  persistSavedJobs(jobs);
+  renderSavedJobsList();
+  updateStarButton();
+}
+
+function renderSavedJobsList(){
+  const container = document.getElementById('savedJobsList');
+  if(!container) return;
+  const jobs = loadSavedJobs();
+  if(jobs.length === 0){
+    container.innerHTML = '<div class="empty-note">' + esc(t('saved_empty')) + '</div>';
+    return;
+  }
+  container.innerHTML = jobs.map((job, i)=>{
+    const pct = job.matchAnalysis ? job.matchAnalysis.matchPercentage : '?';
+    const pctColor = pct >= 70 ? 'var(--good-300)' : pct >= 40 ? 'var(--paper-300)' : 'var(--bad-300)';
+    const dateStr = job.savedAt ? new Date(job.savedAt).toLocaleDateString() : '';
+    const displayName = job.customName || job.matchedDomain || job.jdSnippet || '';
+    return `<div class="saved-job-card">
+      <div class="saved-job-info">
+        <div class="saved-job-domain">${esc(job.matchedDomain || '')}</div>
+        <div class="saved-job-title">${esc(displayName)}</div>
+        <div class="saved-job-match" style="color:${pctColor};">${pct}% ${t('match_analysis_title').toLowerCase()}</div>
+        <div class="saved-job-date">${esc(dateStr)}</div>
+      </div>
+      <div class="saved-job-actions">
+        <button class="btn btn-ghost btn-sm" onclick="restoreSavedJob(${i})">${esc(t('btn_restore'))}</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteSavedJob(${i})">${esc(t('btn_delete'))}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* =====================================================================
+   LANDING PAGE — shown once (or on first visit), then hidden on click.
+   ===================================================================== */
+function initLandingPage(){
+  const landing = document.getElementById('landingPage');
+  const appShell = document.querySelector('.app-shell');
+  landing.classList.add('hidden');
+  appShell.style.display = 'flex';
+  localStorage.setItem('cvArchiveVisited', '1');
+  document.getElementById('landingStartBtn').addEventListener('click', ()=>{
+    landing.classList.add('hidden');
+    appShell.style.display = 'flex';
+    localStorage.setItem('cvArchiveVisited', '1');
+  });
+}
+
+/* =====================================================================
+   BOOT
+   ===================================================================== */
+function boot(){
+  loadState();
+  applyThemeColor(state.themeColor);
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('.lang-btn').forEach(b=> b.classList.toggle('active', b.getAttribute('data-lang') === state.lang));
+  const chatInputEl = document.getElementById('chatInput');
+  if(chatInputEl) chatInputEl.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+  applyStaticTranslations();
+  initLangSwitch();
+  initThemePicker();
+  initTabs();
+  initSettingsTab();
+  initDatabaseTab();
+  initGenerateTab();
+  document.getElementById('saveJobBtn').addEventListener('click', toggleSaveCurrentJob);
+  document.getElementById('saveJobConfirmBtn').addEventListener('click', confirmSaveJob);
+  document.getElementById('saveJobCancelBtn').addEventListener('click', cancelSaveJob);
+  document.getElementById('saveJobNameInput').addEventListener('keydown', e=>{ if(e.key === 'Enter'){ e.preventDefault(); confirmSaveJob(); } });
+  renderSavedJobsList();
+  renderDashboard();
+  renderReadiness();
+  initLandingPage();
+}
+document.addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>
