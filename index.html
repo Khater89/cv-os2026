@@ -2292,7 +2292,22 @@ function parseJsonLoose(text){
   throw new Error(t('err_invalid_json_reply'));
 }
 
+/* one request; a server-tool turn that pauses (stop_reason 'pause_turn', e.g. a long web search)
+   is continued by sending its content back unchanged as the assistant turn */
 async function claudeRequest(apiKey, model, body){
+  let data = await claudeRequestOnce(apiKey, model, body);
+  for(let i = 0; i < 5 && data.stop_reason === 'pause_turn'; i++){
+    const msgs = body.messages.slice();
+    const lastMsg = msgs[msgs.length - 1];
+    if(lastMsg.role === 'assistant') msgs[msgs.length - 1] = { role:'assistant', content: lastMsg.content.concat(data.content) };
+    else msgs.push({ role:'assistant', content: data.content });
+    body = Object.assign({}, body, { messages: msgs });
+    data = await claudeRequestOnce(apiKey, model, body);
+  }
+  return data;
+}
+
+async function claudeRequestOnce(apiKey, model, body){
   const res = await fetch(CLAUDE_ENDPOINT, { method:'POST', headers: claudeHeaders(apiKey, model), body: JSON.stringify(body) });
   if(!res.ok){
     let msg = 'HTTP ' + res.status;
