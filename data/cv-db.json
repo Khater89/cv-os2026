@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-20",
+  "note": "Master CV database, maintained by Claude from the Sanam PV project. The site loads it when the local database is empty, and offers it when the version goes up.",
+  "db": {
+    "personalInfo": {
+      "fullName": "Abdelrahman Khater",
+      "email": "abdelrahman.khater.elc@gmail.com",
+      "phone": "+962 79 093 1706",
+      "location": "Amman (Tla' Al-Ali), Jordan",
+      "linkedin": "linkedin.com/in/abdel-rahman-elc",
+      "website": "khater89.github.io/The-dynamic-cv-2026/",
+      "summary": "Electrical power engineer (BSc, Yarmouk University) with 7+ years of engineering and technical field experience: MV/HV cable testing and quality control to IEC standards, leading 15+ technicians on maintenance and fault-finding, and remote monitoring of critical systems. Since 2025 focused on solar PV design, with certified training in PV design and in PV testing & commissioning (CPVSP, CSPTC). Designs PV systems end to end: load studies, string sizing (cold Voc / hot Vmp), DC/AC cable sizing, protection and earthing, PVsyst-checked yield, layouts and single-line diagrams. Built his own PV design software (Sanam PV) covering rooftop to utility-scale plants, including 33 kV collection, transformers, protection coordination and DXF export of SLDs."
+    },
+    "workExperience": [
+      {
+        "company": "Freelance",
+        "title": "Solar PV System Designer",
+        "domainTag": "Solar PV Design",
+        "location": "Amman, Jordan",
+        "startDate": "2026",
+        "endDate": null,
+        "isCurrent": true,
+        "bullets": [
+          "Design PV systems end to end: load assessment, string configuration, cable sizing, protection, earthing, yield estimate and construction documents.",
+          "Designed a 68.4 kWp off-grid canopy system (design study): 116 x 590 W modules, 50 kW hybrid inverter, 184-246 kWh LFP battery, 8 strings on 4 MPPTs verified for cold Voc, hot Vmp and current limits.",
+          "Built an hourly energy model calibrated against PVsyst to size the battery, quantify winter deficits and set a staged load-shedding strategy by state of charge.",
+          "Sized DC/AC cables, breakers, SPDs and earthing to IEC 60364 and IEC 62548; designed the 9.4 t steel canopy (23 columns, IPE members) and produced a SketchUp model, drawings and a calculation report over 20+ revisions."
+        ],
+        "technologies": ["PVsyst", "SketchUp", "IEC 60364", "IEC 62548", "LFP batteries", "Hybrid inverters"]
+      },
+      {
+        "company": "Acuative Corporation",
+        "title": "NOC Circuit Support Analyst",
+        "domainTag": "Network Operations",
+        "location": "Amman, Jordan",
+        "startDate": "01/2024",
+        "endDate": null,
+        "isCurrent": true,
+        "bullets": [
+          "Monitor critical infrastructure 24/7, diagnose faults and escalate per SLA; cut incident-resolution time by 20% through structured troubleshooting.",
+          "Guide field teams and vendors remotely through fault-finding, and keep root-cause records, shift handovers and weekly performance reports."
+        ],
+        "technologies": ["24/7 monitoring", "SLA escalation", "Routers", "Switches", "VPN", "VLAN"]
+      },
+      {
+        "company": "Acuative Corporation",
+        "title": "Vendor & Resource Allocation Coordinator",
+        "domainTag": "Field Service Coordination",
+        "location": "Amman, Jordan",
+        "startDate": "02/2023",
+        "endDate": "01/2024",
+        "isCurrent": false,
+        "bullets": [
+          "Planned field technicians, tools and vendors for installation and maintenance jobs; improved response times by 20% and service efficiency by 15%.",
+          "Coordinated international vendors against schedules and SLAs, and prepared monthly technical and progress reports."
+        ],
+        "technologies": ["Vendor management", "Scheduling", "Reporting"]
+      },
+      {
+        "company": "Al Faytri Trading & Building Maintenance Co.",
+        "title": "HVAC Maintenance Supervisor",
+        "domainTag": "Electromechanical Maintenance",
+        "location": "Doha, Qatar",
+        "startDate": "12/2018",
+        "endDate": "08/2022",
+        "isCurrent": false,
+        "bullets": [
+          "Led 15+ technicians on site in preventive, corrective and emergency maintenance; diagnosed electrical, control and mechanical faults.",
+          "Delivered 100% of projects on time by coordinating crews, schedules, spare parts and vendors under outdoor site conditions.",
+          "Recommended equipment upgrades and selection, prepared quotations and technical reports, and enforced safety procedures; contributed to a 30% increase in sales."
+        ],
+        "technologies": ["HVAC", "Electrical fault-finding", "Controls", "Team leadership"]
+      },
+      {
+        "company": "Al MESC for MV & HV Cables Co.",
+        "title": "QC & Technical Engineer",
+        "domainTag": "MV/HV Cable Testing",
+        "location": "Mafraq, Jordan",
+        "startDate": "02/2015",
+        "endDate": "05/2017",
+        "isCurrent": false,
+        "bullets": [
+          "Ran inspection and test plans for MV/HV cables: HV withstand, partial discharge, insulation and conductor resistance, heat-cycle and dimensional tests against IEC 60502 and IEC 60228.",
+          "Issued compliance documents and NCRs, led root-cause analysis with production, and raised product reliability by 15% while cutting waste by 15%.",
+          "Led QC technicians and kept test equipment calibrated for accurate, repeatable results."
+        ],
+        "technologies": ["IEC 60502", "IEC 60228", "HV testing", "Partial discharge", "ITP", "NCR"]
+      }
+    ],
+    "education": [
+      {
+        "institution": "Yarmouk University",
+        "degree": "BSc",
+        "field": "Electrical Power and Machinery Engineering",
+        "startDate": null,
+        "endDate": "2014",
+        "details": "Irbid, Jordan"
+      }
+    ],
+    "skills": [
+      { "category": "PV Design", "items": ["On-grid, off-grid and hybrid systems", "Rooftop and ground-mounted layouts", "Utility-scale PV", "String sizing (cold Voc, hot Vmp, MPPT current)", "Inverter and module selection", "DC/AC ratio", "Walkways, cable routes and structures", "Energy yield assessment", "PVsyst", "Performance ratio and loss analysis"] },
+      { "category": "Electrical Calculations", "items": ["DC and AC cable sizing with derating and voltage drop (IEC 60364-5-52, EN 50618)", "Short-circuit withstand", "String fuses and combiners (IEC 62548)", "Breakers, SPDs and earthing", "LV short circuit (IEC 60909)"] },
+      { "category": "MV and Grid Connection", "items": ["33 kV collection feeders", "Transformer sizing and derating (IEC 60076)", "RMU and switchgear ratings", "Protection coordination with time-current curves", "NEPCO / EMRC grid requirements", "Jordan net metering / wheeling rules"] },
+      { "category": "Battery Storage", "items": ["LFP battery sizing", "Hybrid inverters", "State-of-charge based load shedding", "BESS"] },
+      { "category": "Testing and Commissioning", "items": ["IEC 62446 tests: I-V curve, Voc, Isc, insulation resistance, polarity, continuity", "HV withstand and partial-discharge testing (IEC 60502)", "Inspection and test plans", "NCRs", "Root-cause analysis"] },
+      { "category": "Drawings and Tools", "items": ["Single-line diagrams", "DXF export (AutoCAD-compatible)", "SketchUp 3D", "BOQ / BOM", "Technical reports", "Microsoft Office"] },
+      { "category": "Software Built", "items": ["Sanam PV design tool (own project)", "Hourly simulation with PVGIS / TMY data", "3D plant model (three.js)", "LCOE-based design optimisation", "AI design assistant integration"] },
+      { "category": "Monitoring and Operations", "items": ["24/7 system monitoring", "Alarm handling", "SLA-based escalation", "Network basics (routers, switches, VPN, VLAN)"] },
+      { "category": "Leadership", "items": ["Led 15+ technicians", "Vendor and crew coordination", "Safety procedures", "Technical reporting"] }
+    ],
+    "certifications": [
+      { "name": "Certified Photovoltaic Systems Professional (CPVSP)", "issuer": "The CPD Certification Service", "date": "07/2025" },
+      { "name": "Certified Solar PV Testing & Commissioning (CSPTC)", "issuer": "PRE Institute", "date": "07/2025" },
+      { "name": "Solar Energy and Electrical System Design; Solar Energy Systems Overview", "issuer": "University at Buffalo", "date": "2025" },
+      { "name": "PV Systems Design; Complete Solar PV Design (Zero to Hero); Electrical Systems Design", "issuer": "Udemy", "date": "2025" },
+      { "name": "Introduction to PV On-Grid Systems; Foundations of AI in Solar Energy", "issuer": "Taqa Space", "date": "2025" },
+      { "name": "ISO 9001:2015 Quality Management", "issuer": null, "date": null }
+    ],
+    "projects": [
+      {
+        "name": "Sanam PV - PV design software (own project, in development, 2026)",
+        "domainTag": "Solar PV Software",
+        "role": "Designer and builder",
+        "bullets": [
+          "Web tool designed and built for Jordanian PV projects, rooftop to utility scale (1-200 MW), following IEC and EMRC/NEPCO rules.",
+          "Hourly yield simulation (PVsyst constants, PVGIS/TMY with built-in TMY for 13 Jordanian cities), string sizing, DC/AC/MV cable sizing with derating, voltage drop and short-circuit checks.",
+          "Transformer derating (IEC 60076), LV board short circuit (IEC 60909), RMU/switchgear ratings and protection coordination with time-current curves.",
+          "Plant single-line diagrams for every block, MV feeder and string, with phases/poles on every cable and protection, exported as DXF.",
+          "2D layouts and a clickable 3D model: every DC/AC/MV cable on its own route, protections with ratings, string tracing from module to grid point, terminal-to-terminal wiring of combiners, transformers and switchgear.",
+          "Execution report with cable cross-sections at real size, cable schedule, BOQ, fixing method (ballast on roofs, driven piles on ground), and a 3D day-by-day construction plan per crew.",
+          "LCOE-based design optimisation (string vs central inverters, 400 V vs 1500 V, economic cable sizing, battery dispatch, crew scheduling, zero-export sizing).",
+          "Client quotation, well water-pumping systems, Jordanian grid-connection rules (phase limits, net metering, wheeling), and an AI design assistant."
+        ],
+        "technologies": ["React / Next.js", "three.js", "Supabase", "PVGIS", "DXF", "IEC 62548", "IEC 60909", "IEC 60076", "Claude API"]
+      },
+      {
+        "name": "50 MW ground-mounted plant, Ma'an - design study (test case)",
+        "domainTag": "Utility-Scale PV Design",
+        "role": "Designer",
+        "bullets": [
+          "48.7 MWp / 41.5 MWac layout with whole-string tables, roads, 33 kV collection by station, transformers, switchgear and grid point.",
+          "Compared string and central inverter options on LCOE; the optimiser lowered the estimated LCOE from 13.89 to 12.48 fils/kWh.",
+          "Checked LV board fault levels and flagged where the 400 V ACB rating is exceeded; protection coordination with time-current curves.",
+          "Built the construction plan block by block in 3D, with crews, days and string-by-string progress."
+        ],
+        "technologies": ["Sanam PV", "33 kV collection", "Protection coordination", "LCOE"]
+      },
+      {
+        "name": "68.4 kWp off-grid canopy - design study",
+        "domainTag": "Off-Grid PV Design",
+        "role": "Designer",
+        "bullets": [
+          "116 x 590 W modules, 50 kW hybrid inverter, 184-246 kWh LFP battery, 8 strings on 4 MPPTs checked for cold Voc, hot Vmp and current limits.",
+          "Hourly energy model calibrated against PVsyst to size the battery and set a staged load-shedding strategy by state of charge.",
+          "Designed the 9.4 t steel canopy (23 columns, IPE members); SketchUp model, drawings and calculation report."
+        ],
+        "technologies": ["PVsyst", "SketchUp", "LFP", "IEC 62548"]
+      },
+      {
+        "name": "Hybrid home / farm system 12.3 kWp - test example",
+        "domainTag": "Hybrid PV Design",
+        "role": "Designer",
+        "bullets": [
+          "12.3 kWp DC / 12 kW AC hybrid rooftop system: 20 x 615 W modules, 12 kW three-phase hybrid inverter, 19.2 kWh LFP storage.",
+          "Produced a full client quotation and a construction & installation report (materials list, 2D/3D drawings, strings table, inspection and commissioning steps)."
+        ],
+        "technologies": ["Sanam PV", "Hybrid inverter", "LFP", "Quotation"]
+      },
+      {
+        "name": "Well water-pumping PV system - test example",
+        "domainTag": "Solar Water Pumping",
+        "role": "Designer",
+        "bullets": [
+          "Sized a solar well pump from total dynamic head and flow, then the PV array and VFD, with daytime-only pumping or a battery for night pumping."
+        ],
+        "technologies": ["Sanam PV", "VFD", "TDH"]
+      }
+    ],
+    "languages": [
+      { "language": "Arabic", "proficiency": "Native" },
+      { "language": "English", "proficiency": "Professional working proficiency" }
+    ]
+  }
+}

@@ -1176,6 +1176,7 @@ input::placeholder,textarea::placeholder{color:#96A1B2;}
 
     <!-- ===================== DASHBOARD ===================== -->
     <section class="panel active" id="panel-dashboard">
+      <div class="status" id="masterBannerDash"></div>
       <div id="dashboardContent"></div>
     </section>
 
@@ -1243,6 +1244,16 @@ input::placeholder,textarea::placeholder{color:#96A1B2;}
         <p data-i18n="db_desc"></p>
       </div>
       <div id="databaseReadiness"></div>
+
+      <div class="card" id="masterSyncCard">
+        <div class="card-title" data-i18n="master_card_title"></div>
+        <p data-i18n="master_card_desc" style="margin:0 0 10px;opacity:.75;font-size:14px;"></p>
+        <div id="masterSyncInfo" style="margin-bottom:10px;"></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="masterLoadBtn" data-i18n="btn_master_load"></button>
+        </div>
+        <div class="status" id="masterStatus"></div>
+      </div>
 
       <div class="card">
         <div class="card-title" data-i18n="db_card_add"></div>
@@ -1577,6 +1588,17 @@ const I18N = {
   db_card_backup:            { ar:'نسخ احتياطي للقاعدة', en:'Database backup' },
   btn_export_json:           { ar:'تصدير JSON', en:'Export JSON' },
   btn_import_json:           { ar:'استيراد JSON', en:'Import JSON' },
+  master_card_title:         { ar:'القاعدة الرئيسية (يحدّثها Claude)', en:'Master database (kept up to date by Claude)' },
+  master_card_desc:          { ar:'نسخة رئيسية من خبراتك محفوظة بالموقع نفسه (data/cv-db.json). Claude بيحدّثها كل ما يصير عندك شغل جديد، وانت بتحمّلها هون بكبسة.', en:'A master copy of your experience stored with the site (data/cv-db.json). Claude updates it whenever you have new work, and you load it here with one click.' },
+  btn_master_load:           { ar:'تحميل آخر نسخة', en:'Load latest version' },
+  master_info:               { ar:'آخر نسخة: رقم {v} بتاريخ {d}. اللي عندك بالمتصفح: {local}.', en:'Latest: version {v} from {d}. In this browser: {local}.' },
+  master_local_none:         { ar:'ما تم تحميلها بعد', en:'not loaded yet' },
+  master_local_v:            { ar:'رقم {v}', en:'version {v}' },
+  master_new_banner:         { ar:'في نسخة جديدة من خبراتك (رقم {v}، {d}) من Claude. <a href="#" id="{id}">حمّلها الآن</a> (بنزل نسخة احتياطية من القديمة أول).', en:'A new version of your experience (version {v}, {d}) is ready from Claude. <a href="#" id="{id}">Load it now</a> (a backup of the old one downloads first).' },
+  master_confirm:            { ar:'تحميل النسخة الرئيسية بيستبدل القاعدة الحالية بالمتصفح. بننزّل نسخة احتياطية JSON من الحالية أول. نكمل؟', en:'Loading the master copy replaces the database in this browser. A JSON backup of the current one downloads first. Continue?' },
+  master_loaded:             { ar:'تم تحميل القاعدة الرئيسية ✓', en:'Master database loaded ✓' },
+  master_auto_loaded:        { ar:'تم تعبئة القاعدة تلقائياً من النسخة الرئيسية ✓', en:'Database filled automatically from the master copy ✓' },
+  master_unavailable:        { ar:'ما قدرت أوصل للنسخة الرئيسية (لازم الموقع يكون منشور على GitHub Pages).', en:'Could not reach the master copy (the site must be served from GitHub Pages).' },
   btn_clear_db:              { ar:'تفريغ القاعدة', en:'Clear database' },
 
   msg_analyzing:             { ar:'جاري التحليل والدمج بقاعدة البيانات...', en:'Analyzing and merging into the database...' },
@@ -1769,6 +1791,7 @@ function setLanguage(lang){
   renderChat();
   renderResultsFromChat();
   saveState();
+  renderMasterSync();
 }
 
 function initLangSwitch(){
@@ -1906,6 +1929,7 @@ let state = {
   themeColor: DEFAULT_THEME_COLOR,
   generationRules: 'Always include a Languages section in every CV.\nNever include the Partner Coordinator experience unless I explicitly ask for it.',
   db: emptyDb(),
+  masterVersion: 0,   // version of data/cv-db.json last loaded into this browser
   chatSession: null   // { jobDescription, turns:[{role:'assistant',result}|{role:'user',text}] }
 };
 
@@ -1923,7 +1947,7 @@ let ui = {
 function saveState(){
   try{
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      apiKey: state.apiKey, model: state.model, lang: state.lang, themeColor: state.themeColor, generationRules: state.generationRules, db: state.db, chatSession: state.chatSession
+      apiKey: state.apiKey, model: state.model, lang: state.lang, themeColor: state.themeColor, generationRules: state.generationRules, db: state.db, chatSession: state.chatSession, masterVersion: state.masterVersion
     }));
   }catch(e){ console.error('saveState failed', e); }
   if(document.getElementById('dashboardContent')) renderDashboard();
@@ -1942,6 +1966,7 @@ function loadState(){
       state.generationRules = parsed.generationRules || '';
       state.db = parsed.db || emptyDb();
       state.chatSession = parsed.chatSession || null;
+      state.masterVersion = Number(parsed.masterVersion) || 0;
     }
   }catch(e){ console.error('loadState failed', e); }
 }
@@ -3888,6 +3913,78 @@ function initLandingPage(){
 }
 
 /* =====================================================================
+   MASTER DATABASE (data/cv-db.json in the repo, maintained by Claude)
+   ===================================================================== */
+const MASTER_DB_URL = 'data/cv-db.json';
+let masterDb = null;
+
+function dbIsEmpty(db){
+  if(!db) return true;
+  const p = db.personalInfo || {};
+  const lists = ['workExperience','education','skills','certifications','projects','languages'];
+  return !p.fullName && lists.every(k=> !(db[k] && db[k].length));
+}
+function fillTpl(str, vars){ return str.replace(/\{(\w+)\}/g, (m,k)=> vars[k] !== undefined ? vars[k] : m); }
+
+function applyMasterDb(auto){
+  if(!masterDb) return;
+  if(!auto){
+    if(!confirm(t('master_confirm'))) return;
+    if(!dbIsEmpty(state.db)) downloadJson(state.db, 'cv-database-before-v' + masterDb.version + '.json');
+  }
+  state.db = Object.assign(emptyDb(), JSON.parse(JSON.stringify(masterDb.db)));
+  state.masterVersion = masterDb.version;
+  saveState();
+  renderDatabaseTab();
+  renderMasterSync();
+  const st = document.getElementById('masterStatus');
+  if(st) showStatus('masterStatus','success', t(auto ? 'master_auto_loaded' : 'master_loaded'));
+}
+
+function renderMasterSync(){
+  const info = document.getElementById('masterSyncInfo');
+  const btn = document.getElementById('masterLoadBtn');
+  const dash = document.getElementById('masterBannerDash');
+  if(!masterDb){
+    if(info) info.textContent = '';
+    if(btn) btn.disabled = true;
+    if(dash) hideStatus('masterBannerDash');
+    return;
+  }
+  if(btn) btn.disabled = false;
+  const local = state.masterVersion ? fillTpl(t('master_local_v'), {v: state.masterVersion}) : t('master_local_none');
+  if(info) info.textContent = fillTpl(t('master_info'), {v: masterDb.version, d: masterDb.updatedAt || '', local});
+  if(dash){
+    if(masterDb.version > state.masterVersion){
+      showStatus('masterBannerDash','info', fillTpl(t('master_new_banner'), {v: masterDb.version, d: esc(masterDb.updatedAt || ''), id: 'masterBannerLoad'}));
+      const a = document.getElementById('masterBannerLoad');
+      if(a) a.addEventListener('click', e=>{ e.preventDefault(); applyMasterDb(false); });
+    }else{
+      hideStatus('masterBannerDash');
+    }
+  }
+}
+
+async function initMasterSync(){
+  document.getElementById('masterLoadBtn').addEventListener('click', ()=> applyMasterDb(false));
+  try{
+    const res = await fetch(MASTER_DB_URL + '?t=' + Date.now(), {cache:'no-store'});
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    if(!json || !json.db) throw new Error('bad file');
+    json.version = Number(json.version) || 0;
+    masterDb = json;
+  }catch(err){
+    masterDb = null;
+    renderMasterSync();
+    showStatus('masterStatus','error', t('master_unavailable'));
+    return;
+  }
+  if(dbIsEmpty(state.db)){ applyMasterDb(true); return; }
+  renderMasterSync();
+}
+
+/* =====================================================================
    BOOT
    ===================================================================== */
 function boot(){
@@ -3913,6 +4010,7 @@ function boot(){
   renderDashboard();
   renderReadiness();
   initLandingPage();
+  initMasterSync();
 }
 document.addEventListener('DOMContentLoaded', boot);
 </script>
