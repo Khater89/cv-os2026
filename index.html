@@ -1192,13 +1192,13 @@ input::placeholder,textarea::placeholder{color:#96A1B2;}
         <div class="field">
           <label for="apiKeyInput" data-i18n="label_api_key"></label>
           <div class="pw-wrap" dir="ltr">
-            <input type="password" id="apiKeyInput" placeholder="sk-..." autocomplete="off">
+            <input type="password" id="apiKeyInput" placeholder="sk-ant-..." autocomplete="off">
             <button class="pw-toggle" id="pwToggleBtn" type="button" data-i18n="pw_show"></button>
           </div>
         </div>
         <div class="field">
           <label for="modelInput" data-i18n="label_model"></label>
-          <input type="text" id="modelInput" dir="ltr" placeholder="gpt-5.6-sol">
+          <input type="text" id="modelInput" dir="ltr" placeholder="claude-opus-5-5">
           <p class="hint" data-i18n="model_hint"></p>
         </div>
         <div class="btn-row">
@@ -1501,8 +1501,8 @@ input::placeholder,textarea::placeholder{color:#96A1B2;}
 
 /* --------------------------- constants --------------------------- */
 const STORAGE_KEY = 'cvArchiveState_v1';
-const OPENAI_ENDPOINT = 'https://api.openai.com/v1/responses';
-const DEFAULT_MODEL = 'gpt-5.6-sol';
+const CLAUDE_ENDPOINT = 'https://api.anthropic.com/v1/messages';
+const DEFAULT_MODEL = 'claude-opus-5-5';
 const DEFAULT_THEME_COLOR = '#245BFF';
 
 /* --------------------------- i18n --------------------------- */
@@ -1540,13 +1540,13 @@ const I18N = {
   rail_foot:                 { ar:'يعمل بالكامل من متصفحك.<br>لا سيرفر، لا رفع بيانات.', en:'Runs entirely in your browser.<br>No server, no data upload.' },
 
   settings_heading:          { ar:'الإعدادات', en:'Settings' },
-  settings_desc:             { ar:'اربط الأداة بحساب OpenAI الخاص فيك. المفتاح بيتخزن محلياً بمتصفحك بس، وما بينرسل لأي جهة غير OpenAI مباشرة.', en:'Connect the tool to your own OpenAI account. The key is stored locally in your browser only, and is never sent anywhere except directly to OpenAI.' },
-  settings_card_connection:  { ar:'اتصال OpenAI API', en:'OpenAI API connection' },
-  label_api_key:             { ar:'OpenAI API Key', en:'OpenAI API Key' },
+  settings_desc:             { ar:'اربط الأداة بحساب Claude (Anthropic) الخاص فيك. المفتاح بيتخزن محلياً بمتصفحك بس، وما بينرسل لأي جهة غير Anthropic مباشرة. بتطلع المفتاح من console.anthropic.com.', en:'Connect the tool to your own Claude (Anthropic) account. The key is stored locally in your browser only, and is never sent anywhere except directly to Anthropic. Get a key at console.anthropic.com.' },
+  settings_card_connection:  { ar:'اتصال Claude API', en:'Claude API connection' },
+  label_api_key:             { ar:'Claude API Key (يبدأ بـ sk-ant-)', en:'Claude API Key (starts with sk-ant-)' },
   pw_show:                   { ar:'إظهار', en:'Show' },
   pw_hide:                   { ar:'إخفاء', en:'Hide' },
   label_model:               { ar:'الموديل', en:'Model' },
-  model_hint:                { ar:'افتراضياً gpt-5.6-sol — أقوى موديل نصي عند OpenAI حالياً (صدر 9 يوليو 2026)، أفضل خيار لفهم دقيق للوصف الوظيفي وقاعدة بياناتك. بديل أرخص وشبه بنفس الجودة: gpt-5.6-terra. للاستخدام العالي الحجم فقط: gpt-5.6-luna.', en:'Default is gpt-5.6-sol — OpenAI\'s most capable text model right now (released July 9, 2026), the best choice for precisely understanding the job description and your database. A cheaper, nearly-as-good alternative: gpt-5.6-terra. For high-volume use only: gpt-5.6-luna.' },
+  model_hint:                { ar:'افتراضياً claude-opus-5-5 — موديل Claude الأساسي، الأفضل لفهم دقيق للوصف الوظيفي وقاعدة بياناتك. أرخص: claude-sonnet-5-5. أرخص بكثير للاستخدام الكبير: claude-haiku-5-5.', en:'Default is claude-opus-5-5, Claude\'s main model and the best for precisely understanding the job description and your database. Cheaper: claude-sonnet-5-5. Much cheaper for high volume: claude-haiku-5-5.' },
   btn_save_settings:         { ar:'حفظ الإعدادات', en:'Save settings' },
   btn_test_connection:       { ar:'اختبار الاتصال', en:'Test connection' },
   settings_card_theme:       { ar:'لون الواجهة', en:'Interface color' },
@@ -1757,7 +1757,9 @@ const I18N = {
   err_no_model_reply:        { ar:'ما رجع رد من الموديل.', en:'The model did not return a reply.' },
   err_model_refused:         { ar:'الموديل رفض الطلب: ', en:'The model refused the request: ' },
   err_no_text_content:       { ar:'ما في محتوى نصي بالرد.', en:'No text content in the reply.' },
-  err_invalid_json_reply:    { ar:'الرد مش JSON صالح.', en:'The reply was not valid JSON.' }
+  err_invalid_json_reply:    { ar:'الرد مش JSON صالح.', en:'The reply was not valid JSON.' },
+  err_need_claude_key:       { ar:'المفتاح لازم يكون مفتاح Claude (بيبدأ بـ sk-ant-). مفتاح OpenAI القديم ما بيشتغل، حط مفتاح Claude من الإعدادات.', en:'The key must be a Claude key (starting with sk-ant-). The old OpenAI key no longer works; add a Claude key in Settings.' },
+  err_reply_too_long:        { ar:'الرد كان طويل كتير وانقطع. جرّب مرة ثانية أو اختصر الطلب.', en:'The reply was too long and got cut off. Try again or shorten the request.' }
 };
 
 function t(key){
@@ -1961,6 +1963,7 @@ function loadState(){
       const parsed = JSON.parse(raw);
       state.apiKey = parsed.apiKey || '';
       state.model = parsed.model || DEFAULT_MODEL;
+      if(!/^claude-/.test(state.model)) state.model = DEFAULT_MODEL;   // old OpenAI model names from before the switch to Claude
       state.lang = parsed.lang === 'en' ? 'en' : 'ar';
       state.themeColor = parsed.themeColor || DEFAULT_THEME_COLOR;
       state.generationRules = parsed.generationRules || '';
@@ -2226,7 +2229,7 @@ async function testConnection(){
   showStatus('settingsStatus','info','<div class="spinner"></div> ' + t('msg_testing'));
   setBusy(true);
   try{
-    await callOpenAI(apiKey, model,
+    await callAI(apiKey, model,
       'You are a connectivity test endpoint.',
       'Reply with a JSON object confirming the connection works.',
       { type:'object', properties:{ ok:{type:'boolean'}, message:{type:'string'} }, required:['ok','message'], additionalProperties:false },
@@ -2250,46 +2253,110 @@ function downloadJson(obj, filename){
 }
 
 /* =====================================================================
-   OPENAI CALL (Responses API, structured output)
+   CLAUDE CALL (Anthropic Messages API, structured JSON output)
+   Called straight from the browser with the user's own key, so it sends
+   the 'anthropic-dangerous-direct-browser-access' header (CORS opt-in).
    ===================================================================== */
-async function callOpenAIMessages(apiKey, model, messages, jsonSchema, schemaName){
-  const res = await fetch(OPENAI_ENDPOINT, {
-    method:'POST',
-    headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + apiKey },
-    body: JSON.stringify({
-      model: model,
-      input: messages,
-      text: { format: { type:'json_schema', name: schemaName, schema: jsonSchema, strict: true } }
-    })
-  });
+function claudeHeaders(apiKey, model){
+  const h = {
+    'Content-Type':'application/json',
+    'x-api-key': apiKey,
+    'anthropic-version':'2026-10-21',
+    'anthropic-dangerous-direct-browser-access':'true'
+  };
+  // a request the safety filter wrongly declines is re-run server-side on the recommended fallback model
+  if(/^claude-(opus-5|fable-5|sonnet-5-5)/.test(model)) h['anthropic-beta'] = 'server-side-fallback-2026-07-01';
+  return h;
+}
 
+/* OpenAI-style [{role:'system'|'user'|'assistant', content}] → Claude's system + messages */
+function toClaudeMessages(messages){
+  const system = [];
+  const out = [];
+  (messages || []).forEach(m=>{
+    if(m.role === 'system'){ system.push(m.content); return; }
+    const role = m.role === 'assistant' ? 'assistant' : 'user';
+    const last = out[out.length - 1];
+    if(last && last.role === role) last.content += '\n\n' + m.content;   // keep turns alternating
+    else out.push({ role, content: String(m.content) });
+  });
+  if(!out.length || out[0].role !== 'user') out.unshift({ role:'user', content:'(start)' });
+  return { system: system.join('\n\n'), messages: out };
+}
+
+/* first {...} JSON object in a text (used when the schema had to be sent as instructions) */
+function parseJsonLoose(text){
+  try{ return JSON.parse(text); }catch(e){}
+  const a = text.indexOf('{'), b = text.lastIndexOf('}');
+  if(a >= 0 && b > a){ try{ return JSON.parse(text.slice(a, b + 1)); }catch(e){} }
+  throw new Error(t('err_invalid_json_reply'));
+}
+
+/* one request; a server-tool turn that pauses (stop_reason 'pause_turn', e.g. a long web search)
+   is continued by sending its content back unchanged as the assistant turn */
+async function claudeRequest(apiKey, model, body){
+  let data = await claudeRequestOnce(apiKey, model, body);
+  for(let i = 0; i < 5 && data.stop_reason === 'pause_turn'; i++){
+    const msgs = body.messages.slice();
+    const lastMsg = msgs[msgs.length - 1];
+    if(lastMsg.role === 'assistant') msgs[msgs.length - 1] = { role:'assistant', content: lastMsg.content.concat(data.content) };
+    else msgs.push({ role:'assistant', content: data.content });
+    body = Object.assign({}, body, { messages: msgs });
+    data = await claudeRequestOnce(apiKey, model, body);
+  }
+  return data;
+}
+
+async function claudeRequestOnce(apiKey, model, body){
+  const res = await fetch(CLAUDE_ENDPOINT, { method:'POST', headers: claudeHeaders(apiKey, model), body: JSON.stringify(body) });
   if(!res.ok){
     let msg = 'HTTP ' + res.status;
     try{ const errBody = await res.json(); if(errBody?.error?.message) msg = errBody.error.message; }catch(e){}
-    throw new Error(msg);
+    const err = new Error(msg); err.status = res.status; throw err;
   }
-
-  const data = await res.json();
-  const message = (data.output || []).find(item => item.type === 'message');
-  if(!message) throw new Error(t('err_no_model_reply'));
-  const textPart = (message.content || []).find(c => c.type === 'output_text');
-  if(!textPart){
-    const refusal = (message.content || []).find(c => c.type === 'refusal');
-    if(refusal) throw new Error(t('err_model_refused') + refusal.refusal);
-    throw new Error(t('err_no_text_content'));
-  }
-  try{
-    return JSON.parse(textPart.text);
-  }catch(e){
-    throw new Error(t('err_invalid_json_reply'));
-  }
+  return res.json();
 }
 
-async function callOpenAI(apiKey, model, systemPrompt, userPrompt, jsonSchema, schemaName){
-  return callOpenAIMessages(apiKey, model, [
+/* opts.webSearch: let Claude search the web first (server tool) */
+async function callAIMessages(apiKey, model, messages, jsonSchema, schemaName, opts){
+  opts = opts || {};
+  if(!/^sk-ant-/.test(apiKey || '')) throw new Error(t('err_need_claude_key'));
+  const conv = toClaudeMessages(messages);
+  const base = { model: model, max_tokens: 32000, messages: conv.messages, output_config: { effort: 'medium' } };
+  if(conv.system) base.system = conv.system;
+  if(/^claude-(opus-5|fable-5|sonnet-5-5)/.test(model)) base.fallbacks = 'default';
+  if(opts.webSearch) base.tools = [{ type:'web_search_20260318', name:'web_search', max_uses: 5 }];
+
+  let data;
+  try{
+    data = await claudeRequest(apiKey, model, Object.assign({}, base, { output_config: { effort:'medium', format: { type:'json_schema', schema: jsonSchema } } }));
+  }catch(err){
+    if(err.status !== 400) throw err;
+    // schema or tool combination not accepted: ask for the JSON in the prompt instead
+    const fb = Object.assign({}, base);
+    fb.system = (base.system ? base.system + '\n\n' : '') + 'Reply with ONLY one JSON object (no prose, no code fences) that matches this JSON schema named "' + schemaName + '":\n' + JSON.stringify(jsonSchema);
+    try{ data = await claudeRequest(apiKey, model, fb); }
+    catch(err2){
+      if(err2.status === 400 && fb.tools){ delete fb.tools; data = await claudeRequest(apiKey, model, fb); }
+      else throw err2;
+    }
+  }
+
+  if(data.stop_reason === 'refusal'){
+    const cat = data.stop_details && data.stop_details.category ? ' (' + data.stop_details.category + ')' : '';
+    throw new Error(t('err_model_refused') + cat);
+  }
+  if(data.stop_reason === 'max_tokens') throw new Error(t('err_reply_too_long'));
+  const text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+  if(!text.trim()) throw new Error(t('err_no_text_content'));
+  return parseJsonLoose(text);
+}
+
+async function callAI(apiKey, model, systemPrompt, userPrompt, jsonSchema, schemaName, opts){
+  return callAIMessages(apiKey, model, [
     { role:'system', content: systemPrompt },
     { role:'user', content: userPrompt }
-  ], jsonSchema, schemaName);
+  ], jsonSchema, schemaName, opts);
 }
 
 /* =====================================================================
@@ -2657,7 +2724,7 @@ async function handleAnalyzeCv(){
   setBusy(true);
   try{
     const userPrompt = 'EXISTING DATABASE (JSON):\n' + JSON.stringify(state.db) + '\n\nNEW CV TEXT TO INCORPORATE:\n' + cvText;
-    const merged = await callOpenAI(state.apiKey, state.model, ORGANIZE_SYSTEM_PROMPT, userPrompt, ORGANIZE_SCHEMA, 'merged_cv_database');
+    const merged = await callAI(state.apiKey, state.model, ORGANIZE_SYSTEM_PROMPT, userPrompt, ORGANIZE_SCHEMA, 'merged_cv_database');
     state.db = merged;
     saveState();
     renderDatabaseTab();
@@ -2905,7 +2972,7 @@ async function handleGenerateOutreach(){
     const userPrompt = 'CANDIDATE DATABASE (JSON):\n' + JSON.stringify(state.db) +
       '\n\nTARGET JOB DESCRIPTION:\n' + state.chatSession.jobDescription +
       '\n\nCHANNEL: ' + outreachChannel;
-    const result = await callOpenAI(state.apiKey, state.model, getOutreachSystemPrompt(outreachChannel), userPrompt, OUTREACH_SCHEMA, 'outreach_message');
+    const result = await callAI(state.apiKey, state.model, getOutreachSystemPrompt(outreachChannel), userPrompt, OUTREACH_SCHEMA, 'outreach_message');
     state.chatSession.outreachMessage = { channel: outreachChannel, subject: result.subject, body: result.body };
     saveState();
     renderOutreachMessage();
@@ -3012,30 +3079,7 @@ async function handleGenerateInterviewPrep(){
       '\n\nTARGET JOB DESCRIPTION:\n' + state.chatSession.jobDescription +
       '\n\nHONEST MATCH ASSESSMENT ALREADY COMPUTED FOR THIS ROLE:\n' + JSON.stringify(state.chatSession.matchAnalysis);
 
-    const res = await fetch(OPENAI_ENDPOINT, {
-      method:'POST',
-      headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + state.apiKey },
-      body: JSON.stringify({
-        model: state.model,
-        input: [
-          { role:'system', content: INTERVIEW_PREP_SYSTEM_PROMPT },
-          { role:'user', content: userPrompt }
-        ],
-        tools: [{ type:'web_search_preview' }],
-        text: { format: { type:'json_schema', name:'interview_prep', schema: INTERVIEW_PREP_SCHEMA, strict: true } }
-      })
-    });
-    if(!res.ok){
-      let msg = 'HTTP ' + res.status;
-      try{ const errBody = await res.json(); if(errBody?.error?.message) msg = errBody.error.message; }catch(e){}
-      throw new Error(msg);
-    }
-    const data = await res.json();
-    const message = (data.output || []).find(item => item.type === 'message');
-    if(!message) throw new Error(t('err_no_model_reply'));
-    const textPart = (message.content || []).find(c => c.type === 'output_text');
-    if(!textPart) throw new Error(t('err_no_text_content'));
-    const result = JSON.parse(textPart.text);
+    const result = await callAI(state.apiKey, state.model, INTERVIEW_PREP_SYSTEM_PROMPT, userPrompt, INTERVIEW_PREP_SCHEMA, 'interview_prep', { webSearch: true });
 
     state.chatSession.interviewPrep = result;
     saveState();
@@ -3150,7 +3194,7 @@ async function startChatSession(){
   showStatus('generateStatus','info','<div class="spinner"></div> ' + t('msg_building_first'));
   setBusy(true);
   try{
-    const result = await callOpenAIMessages(state.apiKey, state.model, buildChatBaseMessages(true), INITIAL_SCHEMA, 'tailored_application_initial');
+    const result = await callAIMessages(state.apiKey, state.model, buildChatBaseMessages(true), INITIAL_SCHEMA, 'tailored_application_initial');
     state.chatSession.matchAnalysis = {
       jdSummary: result.jdSummary,
       matchPercentage: result.matchPercentage,
@@ -3181,7 +3225,7 @@ async function sendChatFeedback(text){
   renderChat();
   try{
     const messages = buildChatBaseMessages(false).concat(chatTurnsToMessages(state.chatSession.turns));
-    const result = await callOpenAIMessages(state.apiKey, state.model, messages, CHAT_SCHEMA, 'tailored_application');
+    const result = await callAIMessages(state.apiKey, state.model, messages, CHAT_SCHEMA, 'tailored_application');
     state.chatSession.turns.push({ role:'assistant', result });
     saveState();
     ui.chatBusy = false;
