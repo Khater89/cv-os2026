@@ -2209,7 +2209,8 @@ function initSettingsTab(){
     localStorage.removeItem(STORAGE_KEY);
     const keepLang = state.lang;
     const keepTheme = state.themeColor;
-    state = { apiKey:'', model:DEFAULT_MODEL, lang:keepLang, themeColor:keepTheme, db: emptyDb(), chatSession:null };
+    state = { apiKey:'', model:DEFAULT_MODEL, lang:keepLang, themeColor:keepTheme, db: emptyDb(), chatSession:null, masterVersion:-1 };
+    saveState();   // remember the clear, so the master copy is not auto-loaded again
     document.getElementById('apiKeyInput').value='';
     document.getElementById('modelInput').value=DEFAULT_MODEL;
     renderDatabaseTab();
@@ -3922,7 +3923,8 @@ function dbIsEmpty(db){
   if(!db) return true;
   const p = db.personalInfo || {};
   const lists = ['workExperience','education','skills','certifications','projects','languages'];
-  return !p.fullName && lists.every(k=> !(db[k] && db[k].length));
+  const pEmpty = Object.keys(p).every(k=> !(p[k] && String(p[k]).trim()));
+  return pEmpty && lists.every(k=> !(db[k] && db[k].length));
 }
 function fillTpl(str, vars){ return str.replace(/\{(\w+)\}/g, (m,k)=> vars[k] !== undefined ? vars[k] : m); }
 
@@ -3952,7 +3954,7 @@ function renderMasterSync(){
     return;
   }
   if(btn) btn.disabled = false;
-  const local = state.masterVersion ? fillTpl(t('master_local_v'), {v: state.masterVersion}) : t('master_local_none');
+  const local = state.masterVersion > 0 ? fillTpl(t('master_local_v'), {v: state.masterVersion}) : t('master_local_none');
   if(info) info.textContent = fillTpl(t('master_info'), {v: masterDb.version, d: masterDb.updatedAt || '', local});
   if(dash){
     if(masterDb.version > state.masterVersion){
@@ -3980,7 +3982,9 @@ async function initMasterSync(){
     showStatus('masterStatus','error', t('master_unavailable'));
     return;
   }
-  if(dbIsEmpty(state.db)){ applyMasterDb(true); return; }
+  // Auto-fill only a browser that never loaded the master copy (masterVersion 0).
+  // A database the user cleared keeps its version (or -1 after 'clear everything'), so it stays empty.
+  if(state.masterVersion === 0 && dbIsEmpty(state.db)){ applyMasterDb(true); return; }
   renderMasterSync();
 }
 
