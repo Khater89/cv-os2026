@@ -2,7 +2,14 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#245BFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CV-OS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>أرشيف السيرة الذاتية · CV Archive</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -457,6 +464,7 @@ input:focus,textarea:focus,select:focus{
   border:1px solid var(--ink-700);
   transition:border-color .2s ease;
 }
+.preview-frame .pdf-doc{direction:ltr;text-align:left;}   /* the CV and letter are always English */
 .preview-frame.editing{
   background:var(--ink-900);
   color:var(--paper-100);
@@ -598,6 +606,7 @@ input:focus,textarea:focus,select:focus{
 .pdf-pro-band .headline{font-size:13.5px;color:#E3C182;margin-top:4px;}
 .pdf-pro-band .contact{font-size:10.5px;color:#C9C3B4;margin-top:12px;}
 .pdf-pro-band .contact span{margin-inline-end:14px;}
+.pdf-doc .contact.portfolio-line{margin-top:3px;}
 .pdf-pro-body{padding:28px 50px 46px;}
 .pdf-pro-body .sec-title{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:#48586C;border-bottom:1.5px solid #6E88A6;padding-bottom:4px;margin:22px 0 10px;}
 .pdf-pro-body .sec-title:first-of-type{margin-top:0;}
@@ -1145,6 +1154,40 @@ input::placeholder,textarea::placeholder{color:#96A1B2;}
   .field-row,.field-row-3,.result-grid{grid-template-columns:1fr;}
   .btn-row,.hero-actions{align-items:stretch;}
   .btn-row .btn,.hero-actions .btn{flex:1;}
+}
+/* phone: brand + language on top, the five tabs as a fixed bar at the bottom (thumb reach) */
+@media(max-width:640px){
+  .rail{min-height:60px;padding:8px 14px;overflow:visible;justify-content:space-between;backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;}
+  .result-grid > *{min-width:0;}
+  .preview-frame{max-height:none;}
+  .preview-frame .pdf-simple,.preview-frame .pdf-pro-body,.preview-frame .pdf-letter-body{padding:22px 16px;}
+  .preview-frame .pdf-pro-band{padding:22px 16px 18px;}
+  .preview-frame .entry-top{flex-wrap:wrap;gap:2px 10px;}
+  .preview-frame .pdf-doc{overflow-wrap:anywhere;}
+  .preview-frame .contact span{display:inline-block;}
+  .rail-brand{min-width:0;}
+  .rail-brand h1{display:none;}
+  .rail-foot{display:none;}
+  .lang-switch{position:static;}
+  .rail-tab{
+    position:fixed;bottom:0;z-index:60;width:20%;height:calc(58px + env(safe-area-inset-bottom));
+    padding:6px 2px calc(6px + env(safe-area-inset-bottom));margin:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    background:#fff;border-top:1px solid rgba(15,23,42,.10);
+    font-size:11.5px;line-height:1.2;text-align:center;white-space:normal;
+  }
+  .rail-tab .tab-num{font-size:10px;opacity:.6;}
+  .rail .rail-tab.active{position:fixed;background:#fff;color:var(--accent-600,#245BFF);font-weight:700;margin:0;}
+  .rail-tab.active::after{bottom:auto;top:0;}
+  .rail-tab[data-tab="dashboard"]{inset-inline-start:0;}
+  .rail-tab[data-tab="database"]{inset-inline-start:20%;}
+  .rail-tab[data-tab="generate"]{inset-inline-start:40%;}
+  .rail-tab[data-tab="saved"]{inset-inline-start:60%;}
+  .rail-tab[data-tab="settings"]{inset-inline-start:80%;}
+  .main{padding:18px 12px calc(84px + env(safe-area-inset-bottom));}
+  .dashboard-hero h2{font-size:34px;}
+  .card{padding:18px 16px;}
+  textarea,input,select{font-size:16px;}   /* stops iOS zooming into fields */
 }
 </style>
 </head>
@@ -2725,6 +2768,7 @@ async function handleAnalyzeCv(){
   try{
     const userPrompt = 'EXISTING DATABASE (JSON):\n' + JSON.stringify(state.db) + '\n\nNEW CV TEXT TO INCORPORATE:\n' + cvText;
     const merged = await callAI(state.apiKey, state.model, ORGANIZE_SYSTEM_PROMPT, userPrompt, ORGANIZE_SCHEMA, 'merged_cv_database');
+    if(state.db.portfolioLinks) merged.portfolioLinks = state.db.portfolioLinks;   // not in the merge schema: keep them
     state.db = merged;
     saveState();
     renderDatabaseTab();
@@ -3139,6 +3183,7 @@ Rules:
 - For core skills: select and order to mirror the JD's requirements, using the JD's exact terminology where the candidate genuinely has that skill.
 - Prioritize and restructure: put the most JD-relevant experience first. Reframe tangential experience to highlight relevance. Omit entries that don't serve the narrative for this role.
 - All content inside tailoredCV, coverLetter, and matchedDomain must be in English.
+- The candidate's portfolio links (database field portfolioLinks) are added to the CV header and a 'Projects & Portfolio' section automatically by the app: do not repeat the URLs in tailoredCV. Present every PV project as a design study or test example, never as an executed client project.
 - "changeSummary" must be in ${replyLanguageName}, 1-3 sentences explaining what you matched/changed.`;
 
   // inject user-defined custom generation rules
@@ -3632,6 +3677,26 @@ function contactLine(cv){
   return parts.map(p=>'<span>'+esc(p)+'</span>').join('');
 }
 
+/* Portfolio links (db.portfolioLinks, from data/cv-db.json) are added to EVERY generated CV and letter
+   by the code itself, not by the model: a "Portfolio" line under the contact line, and a
+   "Projects & Portfolio" section listing each link. */
+function portfolioLinks(){
+  return ((state.db && state.db.portfolioLinks) || []).filter(l=> l && /^https?:\/\//.test(l.url || ''));
+}
+function linkHtml(url){ return '<a href="' + escAttr(url) + '" style="color:inherit;">' + esc(url.replace(/^https?:\/\//,'')) + '</a>'; }
+function portfolioLine(){
+  const links = portfolioLinks();
+  if(!links.length) return '';
+  return '<div class="contact portfolio-line"><span>Portfolio: ' + linkHtml(links[0].url) + '</span></div>';
+}
+function portfolioSectionHtml(){
+  return portfolioLinks().map(l=>`
+    <div class="entry"><div class="entry-title">${esc(l.label || 'Portfolio')}</div>
+      <div style="font-size:12px;">${linkHtml(l.url)}</div>
+      ${l.note?'<div style="font-size:11px;color:#666;">'+esc(l.note)+'</div>':''}
+    </div>`).join('');
+}
+
 function buildCvHtml(cv, style){
   const expHtml = (cv.workExperience||[]).map(e=>`
     <div class="entry">
@@ -3656,14 +3721,15 @@ function buildCvHtml(cv, style){
     <div class="entry"><div class="entry-top"><span class="entry-title">${esc(c.name)}</span><span class="entry-date">${esc(c.date||'')}</span></div>${c.issuer?'<div style="font-size:11px;color:#666;">'+esc(c.issuer)+'</div>':''}</div>`).join('');
 
   const projHtml = (cv.projects||[]).map(p=>`
-    <div class="entry"><div class="entry-title">${esc(p.name)}</div>${(p.bullets&&p.bullets.length)?'<ul>'+p.bullets.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>':''}</div>`).join('');
+    <div class="entry"><div class="entry-title">${esc(p.name)}</div>${(p.bullets&&p.bullets.length)?'<ul>'+p.bullets.map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul>':''}</div>`).join('') + portfolioSectionHtml();
+  const projTitle = portfolioLinks().length ? 'Projects &amp; Portfolio' : 'Projects';
 
   if(style === 'professional'){
     return `<div class="pdf-doc">
       <div class="pdf-pro-band">
         <div class="name">${esc(cv.fullName)}</div>
         <div class="headline">${esc(cv.headline)}</div>
-        <div class="contact">${contactLine(cv)}</div>
+        <div class="contact">${contactLine(cv)}</div>${portfolioLine()}
       </div>
       <div class="pdf-pro-body">
         ${cv.summary?'<div class="sec-title">Summary</div><div class="summary-text">'+esc(cv.summary)+'</div>':''}
@@ -3671,7 +3737,7 @@ function buildCvHtml(cv, style){
         ${expHtml?'<div class="sec-title">Experience</div>'+expHtml:''}
         ${eduHtml?'<div class="sec-title">Education</div>'+eduHtml:''}
         ${certHtml?'<div class="sec-title">Certifications</div>'+certHtml:''}
-        ${projHtml?'<div class="sec-title">Projects</div>'+projHtml:''}
+        ${projHtml?'<div class="sec-title">'+projTitle+'</div>'+projHtml:''}
       </div>
     </div>`;
   }
@@ -3679,14 +3745,14 @@ function buildCvHtml(cv, style){
   return `<div class="pdf-doc pdf-simple">
     <div class="name">${esc(cv.fullName)}</div>
     <div class="headline">${esc(cv.headline)}</div>
-    <div class="contact">${contactLine(cv)}</div>
+    <div class="contact">${contactLine(cv)}</div>${portfolioLine()}
     <hr>
     ${cv.summary?'<div class="sec-title">Summary</div><div class="summary-text">'+esc(cv.summary)+'</div>':''}
     ${(cv.coreSkills&&cv.coreSkills.length)?'<div class="sec-title">Core Skills</div><div class="skills-line">'+esc(cv.coreSkills.join(' · '))+'</div>':''}
     ${expHtml?'<div class="sec-title">Experience</div>'+expHtml:''}
     ${eduHtml?'<div class="sec-title">Education</div>'+eduHtml:''}
     ${certHtml?'<div class="sec-title">Certifications</div>'+certHtml:''}
-    ${projHtml?'<div class="sec-title">Projects</div>'+projHtml:''}
+    ${projHtml?'<div class="sec-title">'+projTitle+'</div>'+projHtml:''}
   </div>`;
 }
 
@@ -3694,8 +3760,8 @@ function buildLetterHtml(cv, letter, style){
   const dateStr = new Date().toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'});
   const paragraphsHtml = (letter.paragraphs||[]).map(p=>'<p>'+esc(p)+'</p>').join('');
   const header = style === 'professional'
-    ? `<div class="pdf-pro-band"><div class="name">${esc(cv.fullName)}</div><div class="headline">${esc(cv.headline)}</div><div class="contact">${contactLine(cv)}</div></div>`
-    : `<div class="pdf-simple" style="padding-bottom:0;"><div class="name">${esc(cv.fullName)}</div><div class="contact">${contactLine(cv)}</div><hr></div>`;
+    ? `<div class="pdf-pro-band"><div class="name">${esc(cv.fullName)}</div><div class="headline">${esc(cv.headline)}</div><div class="contact">${contactLine(cv)}</div>${portfolioLine()}</div>`
+    : `<div class="pdf-simple" style="padding-bottom:0;"><div class="name">${esc(cv.fullName)}</div><div class="contact">${contactLine(cv)}</div>${portfolioLine()}<hr></div>`;
 
   return `<div class="pdf-doc">
     ${header}
@@ -3742,6 +3808,7 @@ function getPdfStyles(){
     .pdf-pro-band .headline { font-size: 13px; color: #E3C182; margin-top: 4px; }
     .pdf-pro-band .contact { font-size: 10px; color: #C9C3B4; margin-top: 10px; }
     .pdf-pro-band .contact span { margin-right: 12px; }
+    .pdf-doc .contact.portfolio-line { margin-top: 3px; }
     .pdf-pro-body { padding: 22px 36px 36px; }
     .pdf-pro-body .sec-title { font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: #48586C; border-bottom: 1.5px solid #6E88A6; padding-bottom: 4px; margin: 20px 0 10px; }
     .pdf-pro-body .sec-title:first-of-type { margin-top: 0; }
