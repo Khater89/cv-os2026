@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "updatedAt": "2026-12-22",
   "note": "Master CV database, maintained by Claude from the Sanam PV project. The site loads it when the local database is empty, and offers it when the version goes up.",
   "db": {
@@ -265,8 +265,8 @@
       },
       {
         "name": "ISO 9001:2015 Quality Management",
-        "issuer": null,
-        "date": null
+        "issuer": "Caravan Academy",
+        "date": "08/2016"
       },
       {
         "name": "IBM Data Engineering Professional Certificate",
@@ -347,6 +347,136 @@
         "name": "Solar PV: NABCEP Associate exam preparation",
         "issuer": "Udemy",
         "date": "08/2025"
+      },
+      {
+        "name": "Generative AI: Elevate Your Data Engineering Career",
+        "issuer": "IBM / Coursera",
+        "date": "01/2025"
+      },
+      {
+        "name": "Machine Learning with Apache Spark",
+        "issuer": "IBM / Coursera",
+        "date": "01/2025"
+      },
+      {
+        "name": "Data Engineering Career Guide and Interview Preparation",
+        "issuer": "IBM / Coursera",
+        "date": "01/2025"
+      },
+      {
+        "name": "BI Dashboards with IBM Cognos Analytics and Google Looker",
+        "issuer": "IBM / Coursera",
+        "date": "01/2025"
+      },
+      {
+        "name": "Relational Database Administration (DBA)",
+        "issuer": "IBM / Coursera",
+        "date": "12/2024"
+      },
+      {
+        "name": "Hands-on Introduction to Linux Commands and Shell Scripting",
+        "issuer": "IBM / Coursera",
+        "date": "12/2024"
+      },
+      {
+        "name": "Databases and SQL for Data Science with Python",
+        "issuer": "IBM / Coursera",
+        "date": "12/2024"
+      },
+      {
+        "name": "Python Project for Data Engineering",
+        "issuer": "IBM / Coursera",
+        "date": "11/2024"
+      },
+      {
+        "name": "Python for Data Science, AI & Development",
+        "issuer": "IBM / Coursera",
+        "date": "11/2024"
+      },
+      {
+        "name": "Introduction to Data Engineering",
+        "issuer": "IBM / Coursera",
+        "date": "11/2024"
+      },
+      {
+        "name": "Tools for Data Science",
+        "issuer": "IBM / Coursera",
+        "date": null
+      },
+      {
+        "name": "Fortinet NSE 4 course",
+        "issuer": "Udemy",
+        "date": null
+      },
+      {
+        "name": "ITIL Foundation 4 First Look",
+        "issuer": "LinkedIn Learning",
+        "date": null
+      },
+      {
+        "name": "Troubleshooting Network Connectivity",
+        "issuer": "LinkedIn Learning",
+        "date": null
+      },
+      {
+        "name": "Artificial Neural Networks Using Python",
+        "issuer": "Golden Brain Academy",
+        "date": null
+      },
+      {
+        "name": "Low Voltage Systems",
+        "issuer": "Engineers Training Center",
+        "date": null
+      },
+      {
+        "name": "Low Current Systems",
+        "issuer": "Engineers Training Center",
+        "date": "05/2016"
+      },
+      {
+        "name": "Technical Writing",
+        "issuer": "Engineers Training Center",
+        "date": "07/2018"
+      },
+      {
+        "name": "MS Excel",
+        "issuer": "Engineers Training Center",
+        "date": "03/2016"
+      },
+      {
+        "name": "PVsyst Design",
+        "issuer": "AMC Academy",
+        "date": "06/2018"
+      },
+      {
+        "name": "Classic Control Course",
+        "issuer": "Udemy",
+        "date": null
+      },
+      {
+        "name": "Advanced Transformer Testing & Analysis",
+        "issuer": null,
+        "date": null
+      },
+      {
+        "name": "Industrial Automation & SCADA Systems",
+        "issuer": null,
+        "date": null
+      },
+      {
+        "name": "CompTIA A+ (Operating Systems)",
+        "issuer": "CompTIA",
+        "date": null
+      },
+      {
+        "name": "Maintenance Coordinator Experience Certificate",
+        "issuer": "Al Faytri Trading & Building Maintenance",
+        "date": "2022"
+      },
+      {
+        "name": "Technical & QC Engineer Experience Certificate",
+        "issuer": "Al MESC for MV & HV Cables",
+        "date": "2017"
       }
     ],
     "projects": [
