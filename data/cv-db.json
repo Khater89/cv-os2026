@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "updatedAt": "2026-12-22",
   "note": "Master CV database, maintained by Claude from the Sanam PV project. The site loads it when the local database is empty, and offers it when the version goes up.",
   "db": {
@@ -46,7 +46,21 @@
         "isCurrent": true,
         "bullets": [
           "Monitor critical infrastructure 24/7, diagnose faults and escalate per SLA; cut incident-resolution time by 20% through structured troubleshooting.",
-          "Guide field teams and vendors remotely through fault-finding, and keep root-cause records, shift handovers and weekly performance reports."
+          "Guide field teams and vendors remotely through fault-finding, and keep root-cause records, shift handovers and weekly performance reports.",
+          "Monitored enterprise network infrastructure, servers, and critical systems using CA monitoring tools to detect outages and performance issues.",
+          "Responded to network alerts, performed initial investigation and troubleshooting, and escalated unresolved incidents according to SLA protocols.",
+          "Managed incidents and service requests in Cherwell, maintaining documentation, incident logs, and shift handovers.",
+          "Diagnosed and resolved Level 1 and Level 2 connectivity, system access, security, and device performance issues.",
+          "Configured and troubleshot routers, switches, firewalls, wireless access points, and VPN technologies.",
+          "Used routing and switching knowledge including OSPF, EIGRP, VLANs, Spanning Tree, TCP/IP, DNS, and DHCP.",
+          "Coordinated with L2/L3 engineers, vendors, service providers, GCC teams, and ISPs for incident resolution and configuration tasks.",
+          "Contacted service providers through phone, email, and online portals and arranged vendor meetings and site access when required.",
+          "Supported internal IT teams and users with connectivity, software application, and hardware device issues.",
+          "Documented network configurations, troubleshooting procedures, incident resolutions, and root cause analysis.",
+          "Followed predefined NOC procedures and escalation matrices.",
+          "Prepared weekly reports covering network performance, incident trends, and SLA adherence.",
+          "Increased network uptime by 15% through proactive monitoring and timely incident resolution.",
+          "Resolved 99% of connectivity issues within SLA timelines and improved ticket resolution efficiency by 20% through process optimization."
         ],
         "technologies": [
           "24/7 monitoring",
@@ -54,7 +68,29 @@
           "Routers",
           "Switches",
           "VPN",
-          "VLAN"
+          "VLAN",
+          "CA Tools",
+          "Cherwell",
+          "InsidEdge",
+          "Cisco",
+          "Fortinet",
+          "OSPF",
+          "EIGRP",
+          "Spanning Tree",
+          "TCP/IP",
+          "DNS",
+          "DHCP",
+          "Wireshark",
+          "SNMP",
+          "BGP",
+          "STP",
+          "PVST",
+          "MST",
+          "VTP",
+          "DTP",
+          "EtherChannel",
+          "Windows",
+          "Linux"
         ]
       },
       {
@@ -67,12 +103,33 @@
         "isCurrent": false,
         "bullets": [
           "Planned field technicians, tools and vendors for installation and maintenance jobs; improved response times by 20% and service efficiency by 15%.",
-          "Coordinated international vendors against schedules and SLAs, and prepared monthly technical and progress reports."
+          "Coordinated international vendors against schedules and SLAs, and prepared monthly technical and progress reports.",
+          "Act as the primary liaison between vendors and clients, ensuring smooth communication and service delivery.",
+          "Coordinate service agreements and monitor compliance with client expectations, contractual obligations, and SLAs.",
+          "Monitor vendor performance, address service-related issues, implement corrective actions, and provide performance insights to management.",
+          "Optimize resource allocation and coordinate logistics, routes, and schedules for field service teams and international contractors.",
+          "Coordinate vendor teams for network installations, upgrades, troubleshooting, and routine maintenance.",
+          "Monitor work queues and service tickets to prioritize and assign labor according to urgency and resource allocation guidelines.",
+          "Provide contractors with required documentation and follow up on code-offs, deliverables, ticket closures, and invoice approvals.",
+          "Track and process invoices, prepare contractor transmittal sheets, and maintain accurate vendor and performance records.",
+          "Facilitate contract renewals and negotiations and support vendor selection, evaluation, onboarding, and research.",
+          "Coordinate project timelines and vendor deliverables with internal teams and client objectives.",
+          "Communicate with international vendors and providers and support scheduling needs in the US, Canada, and other regions.",
+          "Use dispatch and ERP systems to allocate resources, update orders, and coordinate service operations."
         ],
         "technologies": [
           "Vendor management",
           "Scheduling",
-          "Reporting"
+          "Reporting",
+          "ServiceNow",
+          "Dispatch Track",
+          "ARS 360",
+          "Titan GPS",
+          "InsidEdge",
+          "Cherwell",
+          "ERP Systems",
+          "CRM",
+          "Microsoft Office"
         ]
       },
       {
@@ -86,13 +143,66 @@
         "bullets": [
           "Led 15+ technicians on site in preventive, corrective and emergency maintenance; diagnosed electrical, control and mechanical faults.",
           "Delivered 100% of projects on time by coordinating crews, schedules, spare parts and vendors under outdoor site conditions.",
-          "Recommended equipment upgrades and selection, prepared quotations and technical reports, and enforced safety procedures; contributed to a 30% increase in sales."
+          "Recommended equipment upgrades and selection, prepared quotations and technical reports, and enforced safety procedures; contributed to a 30% increase in sales.",
+          "Coordinated and supervised preventive and corrective maintenance for HVAC systems, electrical wiring, plumbing, and other building infrastructure.",
+          "Scheduled and dispatched technicians for daily service calls, preventive maintenance, emergency repairs, and installation activities.",
+          "Led and managed a maintenance team of 15 or more technicians, assigning work according to priority, workload, and skill level.",
+          "Coordinated emergency responses during unexpected breakdowns to mitigate risks to personnel safety and production timelines.",
+          "Reviewed maintenance programs for efficiency, accuracy, and timeliness and provided improvement feedback to company leadership.",
+          "Developed preventive maintenance plans and managed work orders from submission through completion.",
+          "Diagnosed HVAC, electrical circuit, plumbing, airflow, and thermostat issues and provided technical guidance to technicians.",
+          "Managed vendor relationships and coordinated procurement and delivery of equipment, maintenance materials, tools, consumables, and spare parts.",
+          "Prepared purchase orders, cost estimates, sales offers, and quotations for maintenance, repairs, equipment, and new installations.",
+          "Developed and managed maintenance contracts and monitored compliance with client requirements and SLAs.",
+          "Conducted inspections of building systems and tracked maintenance activity to ensure compliance with safety standards, local building codes, industry requirements, and client requirements.",
+          "Maintained detailed maintenance records and produced daily, weekly, and management reports on activities, costs, equipment performance, and maintenance program success.",
+          "Managed customer service requests, complaints, appointments, invoicing questions, and escalated maintenance issues.",
+          "Provided technical support and after-sales service for HVAC and electromechanical systems.",
+          "Supported the sales and promotion of HVAC systems, spare parts, and maintenance services.",
+          "Coordinated large-scale maintenance initiatives and upgrades according to project schedules and client specifications.",
+          "Improved task efficiency by 20% and enhanced repair scheduling by 30% while managing the maintenance team.",
+          "Directed maintenance upgrades that achieved a 10% reduction in operational costs.",
+          "Achieved 100% on-time project completion through maintenance schedule optimization.",
+          "Increased HVAC sales by 30% through targeted promotion strategies."
         ],
         "technologies": [
           "HVAC",
           "Electrical fault-finding",
           "Controls",
-          "Team leadership"
+          "Team leadership",
+          "HVAC Systems",
+          "Electrical Systems",
+          "Plumbing Systems",
+          "Microsoft Excel",
+          "Microsoft Word",
+          "Microsoft Outlook",
+          "ERP Systems"
+        ]
+      },
+      {
+        "company": "Crystel Call",
+        "title": "Customer Service Representative / Customer Service Advisor",
+        "domainTag": "Customer Service Operations",
+        "location": "Amman, Jordan",
+        "startDate": "07/2018",
+        "endDate": "07/2020",
+        "isCurrent": false,
+        "bullets": [
+          "Followed up on customer orders and provided feedback and order details.",
+          "Responded to customer emails, telephone calls, chats, and social media inquiries concerning orders, delivery, payments, exchanges, and refunds.",
+          "Handled customer complaints promptly and provided solutions in accordance with company quality procedures.",
+          "Supported appointment booking and made outbound follow-up calls when required.",
+          "Explained technical and service information in understandable terms to customers from different backgrounds.",
+          "Processed client payments, updated accounts, adjusted bills, and handled refunds for service or billing complaints.",
+          "Provided post-sales support and recommended additional services and products.",
+          "Worked toward customer satisfaction, quality, productivity, and other key performance goals."
+        ],
+        "technologies": [
+          "Email",
+          "Telephone Support",
+          "Social Media",
+          "Ticketing Systems",
+          "Microsoft Office"
         ]
       },
       {
@@ -106,7 +216,27 @@
         "bullets": [
           "Ran inspection and test plans for MV/HV cables: HV withstand, partial discharge, insulation and conductor resistance, heat-cycle and dimensional tests against IEC 60502 and IEC 60228.",
           "Issued compliance documents and NCRs, led root-cause analysis with production, and raised product reliability by 15% while cutting waste by 15%.",
-          "Led QC technicians and kept test equipment calibrated for accurate, repeatable results."
+          "Led QC technicians and kept test equipment calibrated for accurate, repeatable results.",
+          "Developed and implemented Quality Control Inspection and Test Plans for medium-voltage and low-voltage cable production.",
+          "Developed customized testing protocols to ensure adherence to industry standards and regulations.",
+          "Inspected raw materials, in-process products, semi-finished products, and final cables for compliance with technical specifications and quality requirements.",
+          "Conducted routine, type, and sample tests including high-voltage withstand, insulation resistance, partial discharge, conductor resistance, dielectric, tensile, elongation, heat-cycle, hot-set, aging, sheath-integrity, and dimensional tests.",
+          "Performed routine and type tests on medium-voltage cables from 6 to 45 kV and low-voltage cables from 450 V to 3 kV.",
+          "Ensured compliance with IEC 60502, IEC 60228, ISO 9001, IEEE, customer-specific requirements, and other applicable standards.",
+          "Supervised electrical and sample laboratories and led quality control technicians during inspections and testing.",
+          "Analyzed laboratory and production data, interpreted quality results, and reported findings to production, engineering, and management teams.",
+          "Issued NCRs for nonconforming materials and products and participated in root cause analysis, corrective actions, and preventive actions.",
+          "Used statistical process control methods to analyze manufacturing processes and recommend process changes.",
+          "Conducted internal audits, production audits, and pre-production supply-chain audits and prepared documentation for internal and external audits.",
+          "Monitored production workflows, production orders, material availability, and online inspection reports against design sheets.",
+          "Collaborated with production, design, engineering, procurement, and quality teams to resolve defects and manufacturing issues.",
+          "Prepared daily, weekly, and monthly quality reports, test certificates, inspection records, equipment logs, and audit documentation.",
+          "Calibrated, validated, maintained, and monitored laboratory and electrical testing equipment.",
+          "Coordinated external calibration activities and followed up on instrument calibration dates.",
+          "Developed and updated quality procedures and standard operating procedures and trained technicians on testing protocols and report generation.",
+          "Enhanced cable testing accuracy by 25% through updated diagnostic tools and methodologies.",
+          "Reduced defective products by 15% through raw-material inspection and disposal of non-compliant items.",
+          "Streamlined inspection processes, reducing production waste by 25%."
         ],
         "technologies": [
           "IEC 60502",
@@ -114,7 +244,21 @@
           "HV testing",
           "Partial discharge",
           "ITP",
-          "NCR"
+          "NCR",
+          "ISO 9001",
+          "SPC",
+          "High Voltage Dielectric Test Sets",
+          "Megger",
+          "Partial Discharge Measurement Systems",
+          "Tan Delta Test Equipment",
+          "Conductor Resistance Testers",
+          "VLF",
+          "HV DC Testing",
+          "Fault Locator",
+          "Resonance HV Testing System",
+          "DDX Device",
+          "Seflic Device",
+          "Tensile Machine"
         ]
       }
     ],
@@ -234,6 +378,242 @@
           "Data science methodology",
           "Big data with Spark and Hadoop",
           "Relational (SQL) and NoSQL databases"
+        ]
+      },
+      {
+        "category": "Networking & Security",
+        "items": [
+          "Network Monitoring",
+          "Incident Management",
+          "Ticket Management",
+          "TCP/IP",
+          "DNS",
+          "DHCP",
+          "VLANs",
+          "Routing & Switching",
+          "OSPF",
+          "EIGRP",
+          "BGP",
+          "Spanning Tree",
+          "STP",
+          "PVST",
+          "MST",
+          "VTP",
+          "DTP",
+          "EtherChannel",
+          "SNMP",
+          "LAN",
+          "WAN",
+          "Wireless Networks",
+          "VPN",
+          "Site-to-Site VPN",
+          "Remote Access Concepts",
+          "Firewall Configuration",
+          "Fortinet",
+          "Cisco Environments",
+          "Wireshark",
+          "Network Troubleshooting",
+          "SLA & Escalation Handling",
+          "CCNA-level Networking",
+          "CCNP-level Networking"
+        ]
+      },
+      {
+        "category": "Vendor, Logistics & Project Coordination",
+        "items": [
+          "Vendor Relationship Management",
+          "Vendor & Supplier Coordination",
+          "Service-Based Partnership Management",
+          "Contract & SLA Management",
+          "Procurement Negotiation",
+          "Vendor Performance Analysis",
+          "Vendor Selection and Onboarding",
+          "Logistics Coordination",
+          "Resource Allocation",
+          "Dispatch Operations",
+          "Service Scheduling",
+          "Work Order Management",
+          "Invoice Processing",
+          "Purchase Orders",
+          "Customer Relationship Management",
+          "Project Coordination",
+          "Process Optimization",
+          "Maintenance Planning",
+          "Preventive Maintenance",
+          "Emergency Maintenance",
+          "Team Management"
+        ]
+      },
+      {
+        "category": "Data Engineering & Programming",
+        "items": [
+          "Python",
+          "SQL",
+          "RDBMS",
+          "MySQL",
+          "PostgreSQL",
+          "MongoDB",
+          "NoSQL",
+          "ETL",
+          "Data Pipelines",
+          "Shell Scripting",
+          "Apache Airflow",
+          "Apache Kafka",
+          "Apache Spark",
+          "PySpark",
+          "Spark ML",
+          "Hadoop",
+          "Machine Learning with Apache Spark",
+          "Data Warehousing",
+          "Database Administration",
+          "Data Analysis with Python",
+          "Data Science",
+          "Deep Learning",
+          "Artificial Neural Networks",
+          "Generative AI",
+          "JavaScript",
+          "HTML",
+          "Git",
+          "Full-Stack Development",
+          "Vibe Coding"
+        ]
+      },
+      {
+        "category": "Cloud & Analytics",
+        "items": [
+          "Google Cloud Platform",
+          "GCP Data Engineering",
+          "Streaming Analytics Systems",
+          "Google Looker Visualization",
+          "IBM Cognos Analytics",
+          "Google Looker"
+        ]
+      },
+      {
+        "category": "Tools & Platforms",
+        "items": [
+          "CA Tools",
+          "Cherwell",
+          "ServiceNow",
+          "Dispatch Track",
+          "ARS 360",
+          "Titan GPS",
+          "InsidEdge",
+          "ERP Systems",
+          "CRM",
+          "Linux",
+          "Windows",
+          "Microsoft Office",
+          "Microsoft Excel",
+          "Microsoft Word",
+          "Microsoft PowerPoint",
+          "Microsoft Outlook",
+          "ETAP",
+          "Packet Tracer",
+          "SketchUp"
+        ]
+      },
+      {
+        "category": "Electrical Engineering & Quality",
+        "items": [
+          "Electrical Power Engineering",
+          "Electrical Systems Design",
+          "Industrial Control Systems",
+          "Classic Control",
+          "Low Voltage Systems",
+          "Low Current Systems",
+          "Electrical Circuit Design",
+          "Electrical Inspection",
+          "HV/MV Cable Testing",
+          "High Voltage Testing",
+          "Transformer Testing",
+          "Motor Testing",
+          "Electrical Instruments",
+          "Testing Equipment Calibration",
+          "Quality Control",
+          "Quality Assurance",
+          "Quality Management Systems",
+          "QCITP",
+          "Inspection and Test Plans",
+          "Statistical Process Control",
+          "Root Cause Analysis",
+          "NCR Reporting",
+          "IEC Standards",
+          "IEC 60502",
+          "IEC 60228",
+          "IEEE Standards",
+          "ANSI Standards",
+          "ISO 9001-2015",
+          "Technical Writing",
+          "Production Monitoring",
+          "Raw Material Inspection"
+        ]
+      },
+      {
+        "category": "Maintenance, HVAC & Technical Sales",
+        "items": [
+          "Facilities Maintenance",
+          "MEP Maintenance",
+          "HVAC Maintenance",
+          "Split AC Systems",
+          "Packaged Rooftop Units",
+          "Cassette-Type AC",
+          "Ducted Systems",
+          "HVAC Fault Diagnosis",
+          "Electrical Maintenance",
+          "Plumbing Maintenance",
+          "Preventive and Corrective Maintenance",
+          "Spare Parts Logistics",
+          "Technical Support",
+          "After-Sales Support",
+          "Technical Sales",
+          "Pre-Sales",
+          "HVAC Systems and Spare Parts Sales",
+          "Sales Offers and Quotations",
+          "Customer Communication"
+        ]
+      },
+      {
+        "category": "Photovoltaic Systems",
+        "items": [
+          "PV On-Grid Design",
+          "PV Off-Grid Design",
+          "Hybrid PV Systems",
+          "PVSyst",
+          "PV Testing and Commissioning",
+          "I-V Curve Testing",
+          "Insulation Testing",
+          "PV System Design",
+          "SketchUp",
+          "Batteries"
+        ]
+      },
+      {
+        "category": "Professional Skills",
+        "items": [
+          "Problem-Solving",
+          "Analytical Skills",
+          "Communication",
+          "Leadership",
+          "Professional Development Programs",
+          "Multitasking",
+          "Prioritization",
+          "Scheduling",
+          "Documentation",
+          "Reporting",
+          "Customer Support",
+          "Customer Interaction",
+          "Negotiation",
+          "Teamwork",
+          "Attention to Detail",
+          "Crisis Management"
+        ]
+      },
+      {
+        "category": "Currently Advancing",
+        "items": [
+          "Palo Alto Systems",
+          "ACI Architecture"
         ]
       }
     ],
@@ -565,6 +945,26 @@
           "Sanam PV",
           "VFD",
           "TDH"
+        ]
+      },
+      {
+        "name": "Data Engineering Capstone Project",
+        "domainTag": "Data Engineering Platform",
+        "role": "Learner",
+        "bullets": [
+          "Completed a capstone project involving the design, deployment, and management of a complete data engineering platform inspired by a real-world data analytics requirements scenario."
+        ],
+        "technologies": [
+          "Python",
+          "SQL",
+          "RDBMS",
+          "ETL",
+          "Data Pipelines",
+          "Data Warehousing",
+          "NoSQL",
+          "Apache Spark",
+          "Hadoop",
+          "BI Tools"
         ]
       }
     ],
