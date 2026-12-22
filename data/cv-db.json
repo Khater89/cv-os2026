@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updatedAt": "2026-12-21",
+  "version": 3,
+  "updatedAt": "2026-12-22",
   "note": "Master CV database, maintained by Claude from the Sanam PV project. The site loads it when the local database is empty, and offers it when the version goes up.",
   "db": {
     "personalInfo": {
@@ -222,6 +222,17 @@
           "Safety procedures",
           "Technical reporting"
         ]
+      },
+      {
+        "category": "Data Engineering",
+        "items": [
+          "ETL and data pipelines (Shell, Apache Airflow, Apache Kafka)",
+          "Google Cloud Platform batch and streaming pipelines",
+          "Data warehousing",
+          "Spark ML with PySpark",
+          "Google Looker visualisation",
+          "Data science methodology"
+        ]
       }
     ],
     "certifications": [
@@ -253,6 +264,36 @@
       {
         "name": "ISO 9001:2015 Quality Management",
         "issuer": null,
+        "date": null
+      },
+      {
+        "name": "IBM Data Engineering Professional Certificate",
+        "issuer": "IBM (Coursera)",
+        "date": null
+      },
+      {
+        "name": "ETL and Data Pipelines with Shell, Airflow and Kafka",
+        "issuer": "IBM (Coursera)",
+        "date": null
+      },
+      {
+        "name": "Data Warehouse Fundamentals",
+        "issuer": "IBM (Coursera)",
+        "date": null
+      },
+      {
+        "name": "Data Science Methodology",
+        "issuer": "IBM (Coursera)",
+        "date": null
+      },
+      {
+        "name": "Building Batch Data Pipelines on Google Cloud",
+        "issuer": "Google Cloud (Coursera)",
+        "date": null
+      },
+      {
+        "name": "Streaming Analytics on Google Cloud",
+        "issuer": "Google Cloud (Coursera)",
         "date": null
       }
     ],
