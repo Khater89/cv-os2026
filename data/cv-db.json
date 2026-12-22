@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "updatedAt": "2026-12-22",
   "note": "Master CV database, maintained by Claude from the Sanam PV project. The site loads it when the local database is empty, and offers it when the version goes up.",
   "db": {
@@ -211,7 +211,7 @@
           "24/7 system monitoring",
           "Alarm handling",
           "SLA-based escalation",
-          "Network basics (routers, switches, VPN, VLAN)"
+          "Networking: routers, switches, VPN, VLAN; Cisco CCNA 200-301 and ENCOR 350-401 course training"
         ]
       },
       {
@@ -231,7 +231,9 @@
           "Data warehousing",
           "Spark ML with PySpark",
           "Google Looker visualisation",
-          "Data science methodology"
+          "Data science methodology",
+          "Big data with Spark and Hadoop",
+          "Relational (SQL) and NoSQL databases"
         ]
       }
     ],
@@ -272,11 +274,6 @@
         "date": null
       },
       {
-        "name": "ETL and Data Pipelines with Shell, Airflow and Kafka",
-        "issuer": "IBM (Coursera)",
-        "date": null
-      },
-      {
         "name": "Data Warehouse Fundamentals",
         "issuer": "IBM (Coursera)",
         "date": null
@@ -292,9 +289,64 @@
         "date": null
       },
       {
-        "name": "Streaming Analytics on Google Cloud",
+        "name": "Preparing for your Professional Data Engineer Journey",
         "issuer": "Google Cloud (Coursera)",
-        "date": null
+        "date": "06/2025"
+      },
+      {
+        "name": "Smart Analytics, Machine Learning, and AI on Google Cloud",
+        "issuer": "Google Cloud (Coursera)",
+        "date": "06/2025"
+      },
+      {
+        "name": "Building Resilient Streaming Analytics Systems on Google Cloud",
+        "issuer": "Google Cloud (Coursera)",
+        "date": "05/2025"
+      },
+      {
+        "name": "Introduction to Big Data with Spark and Hadoop",
+        "issuer": "IBM (Coursera)",
+        "date": "01/2025"
+      },
+      {
+        "name": "Introduction to NoSQL Databases",
+        "issuer": "IBM (Coursera)",
+        "date": "01/2025"
+      },
+      {
+        "name": "Introduction to Relational Databases (RDBMS)",
+        "issuer": "IBM (Coursera)",
+        "date": "12/2024"
+      },
+      {
+        "name": "ETL and Data Pipelines with Shell, Airflow and Kafka",
+        "issuer": "IBM (Coursera)",
+        "date": "12/2024"
+      },
+      {
+        "name": "CCNP / CCIE Enterprise Core (ENCOR 350-401) training course",
+        "issuer": "Udemy",
+        "date": "04/2023"
+      },
+      {
+        "name": "Cisco CCNA 200-301 course",
+        "issuer": "Udemy",
+        "date": "11/2020"
+      },
+      {
+        "name": "Succeeding with an Ownership and Accountability Mindset",
+        "issuer": "Project Management Institute (PMI)",
+        "date": "07/2026"
+      },
+      {
+        "name": "Introduction to AI in Solar Energy",
+        "issuer": "Taqa Space",
+        "date": "12/2025"
+      },
+      {
+        "name": "Solar PV: NABCEP Associate exam preparation",
+        "issuer": "Udemy",
+        "date": "08/2025"
       }
     ],
     "projects": [
